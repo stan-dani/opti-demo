@@ -13,7 +13,9 @@ const { rankWithClaude, rankMock } = require("./src/ranker");
 loadEnv();
 const PORT = Number(process.env.PORT || 3000);
 const DEFAULT_MODEL = process.env.MODEL || "haiku";
-const MOCK = !process.env.ANTHROPIC_API_KEY;
+const VERTEX = process.env.PROVIDER === "vertex";
+if (VERTEX && !process.env.GCP_PROJECT) throw new Error("PROVIDER=vertex needs GCP_PROJECT in .env");
+const MOCK = !VERTEX && !process.env.ANTHROPIC_API_KEY;
 const USE_CACHE = process.env.ANSWER_CACHE !== "off";
 
 const games = loadDataset();
@@ -120,5 +122,5 @@ function loadEnv() {
 }
 
 server.listen(PORT, () => {
-  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY)" : "live Claude API"}  cache=${USE_CACHE ? "on" : "off"}`);
+  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY)" : VERTEX ? `Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : "live Claude API"}  cache=${USE_CACHE ? "on" : "off"}`);
 });

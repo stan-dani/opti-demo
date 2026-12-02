@@ -18,8 +18,10 @@ Without an API key the server runs in **mock mode** (random scores, estimated to
 With the server running:
 
 ```bash
-npm run test:price -- --model haiku
-npm run test:price -- --model sonnet
+npm run test:price                                 # all models, side-by-side table
+npm run test:price -- --model haiku,sonnet
+npm run test:price -- --per-day 200000             # different daily volume
+npm run test:price -- --cache-rate 0.5             # projection if 50% of answers hit the answer cache
 npm run test:price -- --model opus --limit 60      # cheaper partial run
 npm run test:price -- --samples rare               # only one sample type
 ```
@@ -53,6 +55,7 @@ Name an animal that lives in the ocean | dolphin | nudibranch | camel
 
 ## Config (`.env`)
 
+- `PROVIDER`: `anthropic` (default, needs `ANTHROPIC_API_KEY`) | `vertex` (Google Cloud Vertex AI, needs `GCP_PROJECT`, `gcloud auth login` and the Claude models enabled in Model Garden). `GCP_REGION`: `global` (same price as Anthropic) or a region like `europe-west1` (+10%).
 - `MODEL`: `haiku` (default) | `sonnet` | `opus`
 - `ANSWER_CACHE`: `on` (default) | `off`. Reuses the score when the same answer (normalized: case, diacritics, spaces) to the same question was already ranked. Repeated answers cost $0. This is the main cost saver in production.
 - Prices live in `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20).
