@@ -10,6 +10,7 @@
   .q { font-size: 22px; margin: 24px 0 12px; }
   input, select, button { font-size: 16px; padding: 8px 10px; }
   input[type=text] { width: 60%; }
+  #pick { max-width: 60%; }
   .result { margin-top: 16px; padding: 12px; border-radius: 8px; background: #f4f4f4; }
   .ok { background: #e7f6ea; } .bad { background: #fbe9e9; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 12px; }
@@ -24,6 +25,12 @@
 </div>
 
 <div id="play">
+  <p>
+    <button id="prev" title="Previous question">◀</button>
+    <select id="pick"></select>
+    <button id="next" title="Next question">▶</button>
+    <button id="finish">Finish</button>
+  </p>
   <div class="q" id="question">Loading…</div>
   <form id="form">
     <input type="text" id="answer" maxlength="40" placeholder="1–3 words" autocomplete="off" autofocus>
@@ -51,10 +58,18 @@ async function newGame() {
   show();
 }
 function show() {
-  $("progress").textContent = `Game ${game.game}, question ${idx + 1}/7`;
+  $("progress").textContent = `Game ${game.game}, question ${idx + 1}/${game.questions.length}`;
   $("question").textContent = game.questions[idx].text;
+  $("pick").innerHTML = game.questions.map((q, i) => `<option value="${i}"${i === idx ? " selected" : ""}>${i + 1}. ${esc(q.text)}</option>`).join("");
+  $("prev").disabled = idx === 0; $("next").disabled = idx === game.questions.length - 1;
   $("answer").value = ""; $("answer").focus();
 }
+// Switch questions freely; answering stays on the question so several answers can be tried.
+const go = (i) => { idx = i; $("result").innerHTML = ""; show(); };
+$("prev").onclick = () => go(idx - 1);
+$("next").onclick = () => go(idx + 1);
+$("pick").onchange = () => go(Number($("pick").value));
+$("finish").onclick = () => summary();
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   const answer = $("answer").value.trim();
@@ -72,8 +87,7 @@ $("form").onsubmit = async (e) => {
     ${groupLine(r)}<br>
     <span class="muted">${r.source !== "llm" ? `${r.source}, $0` : `LLM: ${r.usage.input} in / ${r.usage.output} out tokens · $${r.costUSD.toFixed(6)} · ${r.latencyMs} ms`}${r.mock ? " · MOCK" : ""}</span></div>`;
   refreshStats();
-  idx++;
-  if (idx < 7) setTimeout(show, 1200); else setTimeout(summary, 1200);
+  $("answer").value = ""; $("answer").focus();
 };
 function summary() {
   $("play").hidden = true; $("summary").hidden = false; $("final").textContent = score;
