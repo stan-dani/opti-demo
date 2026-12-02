@@ -61,6 +61,10 @@ Players typing the **same** new answer at the same moment cause one LLM call (st
 - **Real rarity**: blend the Opus rarity with how many players actually gave each answer, once a question has enough answers.
 - Fuzzy matching can confuse two real words one letter apart when only one is known (`moose` -> `mouse`).
 
+### Backlog
+
+- **Second game: distance between answers** (hot/cold). Show how close a typed word is to a target, e.g. the rarest group. Use embeddings rather than Opus: Opus can't give all ~11,000 pairwise distances between 150 groups consistently, and it has no distance for words that aren't on the list. Plan: embed the groups once a day (Vertex text embeddings, ~$0.000025 per 1,000 characters), embed each guess, cosine similarity in memory (~1 ms). Opus could optionally add sub-categories (orca -> toothed whales -> marine mammals) or a hot/warm/cold scale for the daily target. Open question: game A (find one daily target by hot/cold hints) or game B (after each answer, show how close it was to the rarest answers).
+
 ## Run
 
 ```bash
