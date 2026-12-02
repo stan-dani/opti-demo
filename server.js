@@ -90,6 +90,12 @@ async function judge(q, answer, model) {
   return { ...out, result: { ...pre.lookup(tables, q.id, answer), source: "llm" } }; // rarity from the group
 }
 
+// Games whose 7 questions all have a precomputed list; all games if none do (or PRECOMPUTED=off).
+function playableGames() {
+  const ready = games.filter((g) => g.every((q) => tables.questions[q.id]?.model));
+  return ready.length ? ready : games;
+}
+
 const view = (base, r, cost) => ({
   ...base, valid: r.valid, rarity: r.rarity, points: r.rarity, canonical: r.name, source: r.source,
   ...(r.reason && { reason: r.reason }), costUSD: cost,
@@ -111,7 +117,8 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
     if (req.method === "GET" && url.pathname === "/api/game") {
-      const g = games[Math.floor(Math.random() * games.length)];
+      const ready = playableGames();
+      const g = ready[Math.floor(Math.random() * ready.length)];
       return send(res, 200, { game: g[0].game, questions: g.map(({ id, text }) => ({ id, text })) });
     }
     if (req.method === "GET" && url.pathname === "/api/questions") return send(res, 200, games);
@@ -155,5 +162,5 @@ function loadEnv() {
 }
 
 server.listen(PORT, () => {
-  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY or GCP_PROJECT)" : `Claude via ${VERTEX ? "Vertex AI" : "Anthropic API"}${process.env.GCP_PROJECT ? `, Gemini via Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : ""}`}  precomputed=${USE_PRECOMPUTED ? `${Object.keys(tables.questions).length} questions` : "off"}`);
+  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY or GCP_PROJECT)" : `Claude via ${VERTEX ? "Vertex AI" : "Anthropic API"}${process.env.GCP_PROJECT ? `, Gemini via Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : ""}`}  precomputed=${USE_PRECOMPUTED ? `${Object.keys(tables.questions).length} questions, playable games: ${playableGames().map((g) => g[0].game).join(",")}` : "off"}`);
 });
