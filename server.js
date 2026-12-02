@@ -98,7 +98,7 @@ function playableGames() {
 }
 
 const view = (base, r, cost) => ({
-  ...base, valid: r.valid, rarity: r.rarity, points: r.rarity, canonical: r.name, source: r.source,
+  ...base, valid: r.valid, rarity: r.rarity, points: r.rarity, canonical: r.name, newGroup: r.newGroup, source: r.source,
   ...(r.reason && { reason: r.reason }), costUSD: cost,
 });
 

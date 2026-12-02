@@ -68,7 +68,8 @@ $("form").onsubmit = async (e) => {
   score += r.points; $("score").textContent = score;
   rows.push({ q: game.questions[idx].text, ...r });
   $("result").innerHTML = `<div class="result ${r.valid ? "ok" : "bad"}">
-    <b>${r.valid ? "+" + r.points + " points" : "Not valid"}</b>${r.canonical ? ` — as "${esc(r.canonical)}"` : ""}${r.reason ? ` — ${esc(r.reason)}` : ""}<br>
+    <b>${r.valid ? "+" + r.points + " points" : "Not valid"}</b>${r.reason ? ` — ${esc(r.reason)}` : ""}<br>
+    ${groupLine(r)}<br>
     <span class="muted">${r.source !== "llm" ? `${r.source}, $0` : `LLM: ${r.usage.input} in / ${r.usage.output} out tokens · $${r.costUSD.toFixed(6)} · ${r.latencyMs} ms`}${r.mock ? " · MOCK" : ""}</span></div>`;
   refreshStats();
   idx++;
@@ -78,6 +79,19 @@ function summary() {
   $("play").hidden = true; $("summary").hidden = false; $("final").textContent = score;
   $("table").innerHTML = "<tr><th>Question</th><th>Answer</th><th>Points</th></tr>" +
     rows.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.answer)}</td><td>${r.valid ? r.points : "✗"}</td></tr>`).join("");
+}
+// Which group the answer landed in, and how it got there.
+const HOW = {
+  list: "on the precomputed list",
+  fuzzy: "typo of a listed answer",
+  learned: "same as an earlier answer",
+  waited: "judged by the LLM for another player at the same moment",
+  llm: "judged by the LLM now",
+};
+function groupLine(r) {
+  if (!r.valid) return `<span class="muted">Not in any group (${HOW[r.source] || r.source})</span>`;
+  const group = r.newGroup ? `New group: <b>${esc(r.canonical)}</b>` : `Group: <b>${esc(r.canonical)}</b>`;
+  return `${group} <span class="muted">· ${HOW[r.source] || r.source}${r.newGroup && r.source !== "llm" ? " (group created by the LLM earlier)" : ""}</span>`;
 }
 async function refreshStats() {
   const s = await (await fetch("/api/stats")).json();
