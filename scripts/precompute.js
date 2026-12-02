@@ -69,6 +69,8 @@ async function main() {
         const c = costUSD(MODEL, r.usage.input, r.usage.output);
         cost += c; tokIn += r.usage.input; tokOut += r.usage.output;
         data.questions[q.id] = { question: q.text, model: MODEL, usage: r.usage, costUSD: c, ...pre.buildGroups(parseGroups(r.text)) };
+        data.generatedAt = new Date().toISOString();
+        pre.save(data); // after every question: Ctrl+C keeps what was already paid for
         process.stdout.write(r.stopReason === "max_tokens" ? "T" : ".");
       } catch (e) {
         process.stdout.write("E");
@@ -76,8 +78,6 @@ async function main() {
       }
     }
   }));
-  data.generatedAt = new Date().toISOString();
-  pre.save(data);
   console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)} s. Saved ${pre.FILE}`);
   console.log(`Tokens: ${tokIn} in / ${tokOut} out   cost: $${cost.toFixed(4)}   ($${(cost / (todo.length || 1)).toFixed(4)} per question)`);
   report(all, data);
