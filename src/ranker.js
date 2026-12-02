@@ -17,7 +17,7 @@ Return ONLY a JSON object, no other text, one of:
 // Verdict for an answer the alias table doesn't know. `known` = the question's canonical names (no variants,
 // those are matched in code). Returns { valid, canonical, rarity, usage } or { error, usage } (don't learn it).
 async function classify({ question, answer, known, model }) {
-  const r = await callClaude({
+  const r = await callModel({
     model,
     system: CLASSIFY_SYSTEM,
     // answer last: question + known list is a stable prefix per question (prompt-cacheable once it is long enough)
@@ -41,17 +41,23 @@ function parseVerdict(text) {
 
 const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
 
-// One Messages API call, via Anthropic or Vertex AI (PROVIDER=vertex). Returns { text, usage, stopReason }.
-async function callClaude({ model, system, user, maxTokens, params }) {
+// One model call: system prompt + one user message. `effort` (low/medium/high) overrides the model's
+// default thinking. Returns { text, usage: { input, output (incl. thinking) }, stopReason }.
+function callModel(opts) {
+  return MODELS[opts.model].api === "gemini" ? callGemini(opts) : callClaude(opts);
+}
+
+// Claude Messages API, via Anthropic or Vertex AI (PROVIDER=vertex).
+async function callClaude({ model, system, user, maxTokens, effort }) {
   const body = {
     max_tokens: maxTokens,
     ...MODELS[model].params,
-    ...params,
+    ...(effort && { output_config: { effort } }),
     system,
     messages: [{ role: "user", content: user }],
   };
   const res = process.env.PROVIDER === "vertex"
-    ? await fetch(vertexUrl(MODELS[model].id), {
+    ? await fetch(vertexUrl("anthropic", MODELS[model].id, "rawPredict"), {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${gcloudToken()}` },
         body: JSON.stringify({ anthropic_version: "vertex-2023-10-16", ...body }), // Vertex: model goes in the URL
@@ -74,11 +80,42 @@ async function callClaude({ model, system, user, maxTokens, params }) {
   };
 }
 
+// Gemini generateContent on Vertex AI. Thought parts (thought: true) are dropped from the text;
+// thinking tokens are billed as output, so they're added to usage.output.
+async function callGemini({ model, system, user, maxTokens, effort }) {
+  if (!process.env.GCP_PROJECT) throw new Error("Gemini models run on Vertex AI: set GCP_PROJECT in .env");
+  const m = MODELS[model];
+  const res = await fetch(vertexUrl("google", m.id, "generateContent"), {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${gcloudToken()}` },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig: {
+        maxOutputTokens: maxTokens, // includes thinking tokens
+        thinkingConfig: { thinkingLevel: effort ? effort.toUpperCase() : m.thinkingLevel },
+      },
+    }),
+  });
+  if (!res.ok) throw new Error(`Vertex AI (Gemini) ${res.status}: ${await res.text()}`);
+  return parseGemini(await res.json());
+}
+
+function parseGemini(data) {
+  const c = data.candidates?.[0];
+  const u = data.usageMetadata || {};
+  return {
+    text: (c?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join(""),
+    usage: { input: u.promptTokenCount || 0, output: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) },
+    stopReason: c?.finishReason === "MAX_TOKENS" ? "max_tokens" : c?.finishReason,
+  };
+}
+
 // Vertex AI: "global" endpoint, or a region like "europe-west1" (regional costs +10%, see pricing.js).
-function vertexUrl(modelId) {
+function vertexUrl(publisher, modelId, method) {
   const region = process.env.GCP_REGION || "global";
   const host = region === "global" ? "aiplatform.googleapis.com" : `${region}-aiplatform.googleapis.com`;
-  return `https://${host}/v1/projects/${process.env.GCP_PROJECT}/locations/${region}/publishers/anthropic/models/${modelId}:rawPredict`;
+  return `https://${host}/v1/projects/${process.env.GCP_PROJECT}/locations/${region}/publishers/${publisher}/models/${modelId}:${method}`;
 }
 
 // ponytail: shells out to gcloud (needs `gcloud auth login`), token reused for 45 min.
@@ -99,7 +136,7 @@ function classifyMock({ question, answer, known }) {
   return { ...(valid ? { valid, canonical: key(answer), rarity: h % 101 } : { valid }), usage: { input: inTok, output: 20 } };
 }
 
-module.exports = { classify, classifyMock, parseVerdict, callClaude };
+module.exports = { classify, classifyMock, parseVerdict, parseGemini, callModel };
 
 if (require.main === module) {
   const assert = require("assert");
@@ -109,5 +146,10 @@ if (require.main === module) {
   assert.deepEqual(parseVerdict('{"match": null, "valid": false}'), { valid: false });
   assert.ok(parseVerdict("I cannot help with that").error);
   assert.ok(parseVerdict('{"match": null}').error);
+  assert.deepEqual(parseGemini({
+    candidates: [{ finishReason: "STOP", content: { parts: [{ text: "thinking...", thought: true }, { text: '{"match": "orca"}' }] } }],
+    usageMetadata: { promptTokenCount: 700, candidatesTokenCount: 12, thoughtsTokenCount: 30 },
+  }), { text: '{"match": "orca"}', usage: { input: 700, output: 42 }, stopReason: "STOP" });
+  assert.equal(parseGemini({ candidates: [{ finishReason: "MAX_TOKENS" }] }).stopReason, "max_tokens");
   console.log("ranker.js ok");
 }

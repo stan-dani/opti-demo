@@ -3,12 +3,12 @@
 // translations), each group with a rarity. Saves to data/precomputed.json; the server matches player answers
 // against these groups in code for $0 and only asks a cheap model about answers it doesn't know.
 //
-// Usage: node scripts/precompute.js [--model opus|sonnet|haiku] [--max 150] [--effort medium]
+// Usage: node scripts/precompute.js [--model opus|sonnet|haiku|gemini-pro|gemini-flash|gemini-flash-lite] [--max 150] [--effort medium]
 //                                   [--only g01q1,g01q2] [--limit N] [--concurrency 5]
 try { process.loadEnvFile(".env"); } catch {} // ponytail: Node 21.7+, run from the repo root
 const { loadDataset } = require("../src/dataset");
 const { MODELS, costUSD } = require("../src/pricing");
-const { callClaude } = require("../src/ranker");
+const { callModel } = require("../src/ranker");
 const pre = require("../src/precomputed");
 
 const args = Object.fromEntries(
@@ -44,8 +44,9 @@ function parseGroups(text) {
 
 async function main() {
   if (!MODELS[MODEL]) throw new Error(`unknown model "${MODEL}"`);
-  if (process.env.PROVIDER !== "vertex" && !process.env.ANTHROPIC_API_KEY)
-    throw new Error("set ANTHROPIC_API_KEY (or PROVIDER=vertex + GCP_PROJECT) in .env");
+  const needsGcp = MODELS[MODEL].api === "gemini" || process.env.PROVIDER === "vertex";
+  if (needsGcp ? !process.env.GCP_PROJECT : !process.env.ANTHROPIC_API_KEY)
+    throw new Error(needsGcp ? "set GCP_PROJECT in .env (Vertex AI)" : "set ANTHROPIC_API_KEY (or PROVIDER=vertex + GCP_PROJECT) in .env");
 
   const all = loadDataset().flat();
   const todo = all.filter((q) => !ONLY || ONLY.has(q.id)).slice(0, LIMIT);
@@ -58,9 +59,8 @@ async function main() {
     while (next < todo.length) {
       const q = todo[next++];
       try {
-        const r = await callClaude({
-          model: MODEL, system: SYSTEM, user: `Question: ${q.text}`,
-          maxTokens: 16000, params: { output_config: { effort: EFFORT } },
+        const r = await callModel({
+          model: MODEL, system: SYSTEM, user: `Question: ${q.text}`, maxTokens: 16000, effort: EFFORT,
         });
         const c = costUSD(MODEL, r.usage.input, r.usage.output);
         cost += c; tokIn += r.usage.input; tokOut += r.usage.output;

@@ -16,7 +16,8 @@ const PORT = Number(process.env.PORT || 3000);
 const DEFAULT_MODEL = process.env.MODEL || "haiku"; // model that judges unknown answers
 const VERTEX = process.env.PROVIDER === "vertex";
 if (VERTEX && !process.env.GCP_PROJECT) throw new Error("PROVIDER=vertex needs GCP_PROJECT in .env");
-const MOCK = !VERTEX && !process.env.ANTHROPIC_API_KEY;
+// Mock only when there are no credentials at all. Claude models follow PROVIDER; Gemini models always use Vertex.
+const MOCK = !VERTEX && !process.env.ANTHROPIC_API_KEY && !process.env.GCP_PROJECT;
 const USE_PRECOMPUTED = process.env.PRECOMPUTED !== "off";
 
 const games = loadDataset();
@@ -153,5 +154,5 @@ function loadEnv() {
 }
 
 server.listen(PORT, () => {
-  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY)" : VERTEX ? `Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : "live Claude API"}  precomputed=${USE_PRECOMPUTED ? `${Object.keys(tables.questions).length} questions` : "off"}`);
+  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY or GCP_PROJECT)" : `Claude via ${VERTEX ? "Vertex AI" : "Anthropic API"}${process.env.GCP_PROJECT ? `, Gemini via Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : ""}`}  precomputed=${USE_PRECOMPUTED ? `${Object.keys(tables.questions).length} questions` : "off"}`);
 });

@@ -3,18 +3,19 @@
 // where each answer was resolved (list / fuzzy / LLM), judging accuracy, real tokens and cost, and a
 // projection to N answers/day.
 //
-// Usage: node scripts/run-test.js [--model all|haiku|sonnet|opus[,…]] [--samples common,rare,invalid,typo,synonym]
+// Usage: node scripts/run-test.js [--model claude|all|haiku|sonnet|opus|gemini-flash-lite|gemini-flash|gemini-pro[,…]] [--samples common,rare,invalid,typo,synonym]
 //                                 [--limit N] [--concurrency 5] [--per-day 140000] [--questions-per-day 7]
 //                                 [--miss-rate 0.05] [--url http://localhost:3000]
 const fs = require("fs");
-const { MODELS } = require("../src/pricing");
+const { MODELS, CLAUDE_MODELS } = require("../src/pricing");
 const pre = require("../src/precomputed");
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith("--") ? [...a, [v.slice(2), arr[i + 1]]] : a), [])
 );
 const URL_ = args.url || "http://localhost:3000";
-const RUN_MODELS = !args.model || args.model === "all" ? Object.keys(MODELS) : args.model.split(",");
+// default "claude" = haiku, sonnet, opus; "all" adds the Gemini models (need GCP_PROJECT on the server)
+const RUN_MODELS = !args.model || args.model === "claude" ? CLAUDE_MODELS : args.model === "all" ? Object.keys(MODELS) : args.model.split(",");
 // typo = common answer with two letters swapped (should hit fuzzy); synonym = other word/language (should need the LLM)
 const SAMPLES = (args.samples || "common,rare,invalid,typo,synonym").split(",");
 const typo = (s) => (s.length < 4 ? s : s.slice(0, 1) + s[2] + s[1] + s.slice(3));
@@ -101,12 +102,12 @@ function precomputePerDay() {
   const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   console.log(`\nProjection: ${PER_DAY.toLocaleString("en-US")} answers/day, ${Math.round(MISS_RATE * 100)}% reach the LLM (${misses.toLocaleString("en-US")} calls), ` +
     `lists ${listDay === null ? "not precomputed" : `${fmt(listDay)}/day (${Q_PER_DAY} questions)`}`);
-  console.log(`Model    test LLM calls  accuracy  avg in/out tok   test cost    cost/call    p50/p95 ms   LLM/day     total/day   per month (30d)`);
+  console.log(`${"Model".padEnd(18)} test LLM calls  accuracy  avg in/out tok   test cost    cost/call    p50/p95 ms   LLM/day     total/day   per month (30d)`);
   for (const r of rows) {
     const llmDay = r.perCall * misses;
     const day = llmDay + (listDay || 0);
     console.log(
-      `${r.model.padEnd(8)} ${`${r.calls}/${r.answers}`.padStart(14)}  ${(r.accuracy * 100).toFixed(1).padStart(7)}%  ` +
+      `${r.model.padEnd(18)} ${`${r.calls}/${r.answers}`.padStart(14)}  ${(r.accuracy * 100).toFixed(1).padStart(7)}%  ` +
       `${`${Math.round(r.avgIn)}/${Math.round(r.avgOut)}`.padStart(14)}   ${("$" + r.costUSD.toFixed(4)).padStart(9)}   ` +
       `${("$" + r.perCall.toFixed(6)).padStart(10)}   ${`${r.p50 ?? "-"}/${r.p95 ?? "-"}`.padStart(11)}   ` +
       `${fmt(llmDay).padStart(7)}   ${fmt(day).padStart(9)}   ${fmt(day * 30).padStart(14)}` + (r.errors ? `   (${r.errors} errors)` : "")

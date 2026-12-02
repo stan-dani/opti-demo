@@ -68,7 +68,7 @@ Players typing the **same** new answer at the same moment cause one LLM call (st
 ## Run
 
 ```bash
-cp .env.example .env        # ANTHROPIC_API_KEY, or PROVIDER=vertex + GCP_PROJECT
+cp .env.example .env        # ANTHROPIC_API_KEY, or PROVIDER=vertex + GCP_PROJECT; Gemini needs only GCP_PROJECT
 npm run precompute          # Opus answer groups -> data/precomputed.json (all 140 questions ≈ $10, once)
 npm start                   # http://localhost:3000
 npm test                    # self-checks: normalize, fuzzy, learning, verdict parsing
@@ -79,6 +79,7 @@ Without an API key the server runs in **mock mode** (random verdicts, estimated 
 ```bash
 npm run precompute -- --only g01q1          # one question first, check the groups by eye
 npm run precompute -- --max 50 --effort low # fewer groups, cheaper
+npm run precompute -- --model gemini-pro    # Gemini 3.1 Pro instead of Opus (no Anthropic approval on Vertex)
 ```
 
 The precompute prints its cost, groups per question (and how many hit the max), and coverage: how many of the dataset's common, rare and synonym answers are on the lists, and invalid ones that wrongly are.
@@ -89,6 +90,8 @@ With the server running:
 
 ```bash
 npm run test:price                          # haiku, sonnet, opus as the judge of unknown answers
+npm run test:price -- --model all           # + gemini-flash-lite, gemini-flash, gemini-pro
+npm run test:price -- --model haiku,gemini-flash-lite
 npm run test:price -- --model haiku --miss-rate 0.10
 npm run test:price -- --per-day 200000 --questions-per-day 7
 npm run test:price -- --samples synonym     # only one sample type
@@ -124,16 +127,17 @@ Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín
 ## Config (`.env`)
 
 - `PROVIDER`: `anthropic` (default, needs `ANTHROPIC_API_KEY`) or `vertex` (Google Cloud Vertex AI: needs `GCP_PROJECT`, `gcloud auth login` and the Claude models enabled in Model Garden). `GCP_REGION`: `global` (same price as Anthropic) or a region like `europe-west1` (+10%).
-- `MODEL`: model that judges unknown answers: `haiku` (default), `sonnet`, `opus`.
+- `MODEL`: model that judges unknown answers: `haiku` (default), `sonnet`, `opus`, `gemini-flash-lite`, `gemini-flash`, `gemini-pro`.
+- **Gemini models** always run on Vertex AI with `GCP_PROJECT` and `gcloud auth login`, whatever `PROVIDER` says. They need no access form (Claude on Vertex does). Thinking is billed as output; defaults: Flash-Lite `MINIMAL`, Flash and Pro `LOW`, overridden by precompute `--effort`.
 - `PRECOMPUTED`: `on` (default) or `off` (every question starts with an empty table, to compare).
-- Prices: `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20).
+- Prices: `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Gemini 3.1 Flash-Lite $0.25/$1.50, Gemini 3.8 Flash $0.75/$3.75 until 2026-12-31 then $1.50/$7.50, Gemini 3.1 Pro Preview $2/$12).
 
 ## Files
 
 ```
 server.js               HTTP server, the per-answer flow, stats
 src/precomputed.js      alias tables: normalize, fuzzy lookup, learning (+ self-check)
-src/ranker.js           LLM verdict prompt and parsing, Claude API call (Anthropic or Vertex) (+ self-check)
+src/ranker.js           LLM verdict prompt and parsing; Claude (Anthropic or Vertex) and Gemini (Vertex) calls (+ self-check)
 src/pricing.js          model ids, prices
 src/dataset.js          loads data/questions.txt
 scripts/precompute.js   Opus answer groups -> data/precomputed.json
