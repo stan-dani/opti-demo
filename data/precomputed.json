@@ -4,23 +4,16 @@
    "question": "Name an animal that lives in the ocean",
    "model": "gemini-pro",
    "usage": {
-    "input": 333,
-    "output": 5695
+    "input": 416,
+    "output": 4872
    },
-   "costUSD": 0.069006,
+   "costUSD": 0.059296,
    "groups": {
     "fish": {
      "name": "fish",
-     "rarity": 0,
+     "rarity": 5,
      "variants": [
       "ryba"
-     ]
-    },
-    "shark": {
-     "name": "shark",
-     "rarity": 0,
-     "variants": [
-      "zralok"
      ]
     },
     "whale": {
@@ -37,9 +30,16 @@
       "delfin"
      ]
     },
+    "shark": {
+     "name": "shark",
+     "rarity": 5,
+     "variants": [
+      "zralok"
+     ]
+    },
     "crab": {
      "name": "crab",
-     "rarity": 5,
+     "rarity": 10,
      "variants": [
       "krab"
      ]
@@ -58,1326 +58,990 @@
       "meduza"
      ]
     },
+    "starfish": {
+     "name": "starfish",
+     "rarity": 10,
+     "variants": [
+      "sea star",
+      "hvezdice"
+     ]
+    },
+    "seahorse": {
+     "name": "seahorse",
+     "rarity": 15,
+     "variants": [
+      "morsky konik"
+     ]
+    },
     "sea turtle": {
      "name": "sea turtle",
-     "rarity": 10,
+     "rarity": 15,
      "variants": [
       "turtle",
       "morska zelva",
       "zelva"
      ]
     },
-    "seahorse": {
-     "name": "seahorse",
-     "rarity": 10,
+    "squid": {
+     "name": "squid",
+     "rarity": 20,
      "variants": [
-      "morsky konik"
-     ]
-    },
-    "starfish": {
-     "name": "starfish",
-     "rarity": 10,
-     "variants": [
-      "sea star",
-      "hvezdice",
-      "morska hvezdice"
+      "krakatice",
+      "olihen"
      ]
     },
     "seal": {
      "name": "seal",
-     "rarity": 15,
+     "rarity": 20,
      "variants": [
       "tulen"
      ]
     },
-    "squid": {
-     "name": "squid",
-     "rarity": 15,
-     "variants": [
-      "olihen"
-     ]
-    },
-    "lobster": {
-     "name": "lobster",
-     "rarity": 15,
-     "variants": [
-      "humr"
-     ]
-    },
-    "shrimp": {
-     "name": "shrimp",
-     "rarity": 15,
-     "variants": [
-      "prawn",
-      "kreveta"
-     ]
-    },
     "orca": {
      "name": "orca",
-     "rarity": 15,
+     "rarity": 20,
      "variants": [
       "killer whale",
       "kosatka"
      ]
     },
+    "lobster": {
+     "name": "lobster",
+     "rarity": 25,
+     "variants": [
+      "humr"
+     ]
+    },
+    "penguin": {
+     "name": "penguin",
+     "rarity": 25,
+     "variants": [
+      "tucnak"
+     ]
+    },
     "walru": {
      "name": "walrus",
-     "rarity": 20,
+     "rarity": 25,
      "variants": [
       "mroz"
      ]
     },
+    "shrimp": {
+     "name": "shrimp",
+     "rarity": 30,
+     "variants": [
+      "prawn",
+      "kreveta"
+     ]
+    },
     "sea lion": {
      "name": "sea lion",
-     "rarity": 20,
+     "rarity": 30,
      "variants": [
       "lachtan"
      ]
     },
     "stingray": {
      "name": "stingray",
-     "rarity": 20,
+     "rarity": 30,
      "variants": [
       "ray",
       "rejnok"
      ]
     },
-    "penguin": {
-     "name": "penguin",
-     "rarity": 20,
+    "clownfish": {
+     "name": "clownfish",
+     "rarity": 35,
      "variants": [
-      "tucnak"
+      "nemo",
+      "klaun"
      ]
     },
     "tuna": {
      "name": "tuna",
-     "rarity": 20,
+     "rarity": 35,
      "variants": [
       "tunak"
      ]
     },
+    "sea otter": {
+     "name": "sea otter",
+     "rarity": 35,
+     "variants": [
+      "morska vydra",
+      "vydra"
+     ]
+    },
     "blue whale": {
      "name": "blue whale",
-     "rarity": 25,
+     "rarity": 40,
      "variants": [
-      "plejtvak obrovsky"
-     ]
-    },
-    "sperm whale": {
-     "name": "sperm whale",
-     "rarity": 25,
-     "variants": [
-      "vorvan"
-     ]
-    },
-    "great white shark": {
-     "name": "great white shark",
-     "rarity": 25,
-     "variants": [
-      "great white",
-      "zralok bily"
+      "plejtrak"
      ]
     },
     "manta ray": {
      "name": "manta ray",
-     "rarity": 25,
+     "rarity": 40,
      "variants": [
       "manta"
      ]
     },
-    "eel": {
-     "name": "eel",
-     "rarity": 25,
+    "narwhal": {
+     "name": "narwhal",
+     "rarity": 40,
      "variants": [
-      "uhor"
+      "narval"
      ]
     },
     "salmon": {
      "name": "salmon",
-     "rarity": 25,
+     "rarity": 40,
      "variants": [
       "losos"
      ]
     },
     "swordfish": {
      "name": "swordfish",
-     "rarity": 25,
+     "rarity": 40,
      "variants": [
       "mecoun"
      ]
     },
-    "clownfish": {
-     "name": "clownfish",
-     "rarity": 25,
+    "pufferfish": {
+     "name": "pufferfish",
+     "rarity": 40,
      "variants": [
-      "klaun",
-      "klaun ockaty"
-     ]
-    },
-    "coral": {
-     "name": "coral",
-     "rarity": 30,
-     "variants": [
-      "koral"
+      "blowfish",
+      "ctverzubec"
      ]
     },
     "sea urchin": {
      "name": "sea urchin",
-     "rarity": 30,
+     "rarity": 40,
      "variants": [
-      "jezovka"
-     ]
-    },
-    "clam": {
-     "name": "clam",
-     "rarity": 30,
-     "variants": [
-      "skeble"
+      "jezovka",
+      "morsky jezek"
      ]
     },
     "oyster": {
      "name": "oyster",
-     "rarity": 30,
+     "rarity": 40,
      "variants": [
       "ustrice"
      ]
     },
-    "sea otter": {
-     "name": "sea otter",
-     "rarity": 30,
+    "coral": {
+     "name": "coral",
+     "rarity": 40,
      "variants": [
-      "vydra morska"
+      "koral"
      ]
     },
-    "cod": {
-     "name": "cod",
-     "rarity": 30,
+    "seagull": {
+     "name": "seagull",
+     "rarity": 40,
      "variants": [
-      "treska"
+      "gull",
+      "racek"
      ]
     },
-    "hammerhead shark": {
-     "name": "hammerhead shark",
-     "rarity": 30,
+    "sperm whale": {
+     "name": "sperm whale",
+     "rarity": 45,
      "variants": [
-      "kladivoun"
+      "vorvan"
      ]
     },
     "humpback whale": {
      "name": "humpback whale",
-     "rarity": 30,
+     "rarity": 45,
      "variants": [
       "keporkak"
      ]
     },
-    "manatee": {
-     "name": "manatee",
-     "rarity": 35,
+    "moray eel": {
+     "name": "moray eel",
+     "rarity": 45,
      "variants": [
-      "sea cow",
-      "kapustnak"
+      "eel",
+      "murena",
+      "uhor"
      ]
     },
-    "cuttlefish": {
-     "name": "cuttlefish",
-     "rarity": 35,
+    "clam": {
+     "name": "clam",
+     "rarity": 45,
      "variants": [
-      "sepie"
+      "skeble",
+      "mlz"
      ]
     },
     "mussel": {
      "name": "mussel",
-     "rarity": 35,
+     "rarity": 45,
      "variants": [
       "slavka"
      ]
     },
-    "moray eel": {
-     "name": "moray eel",
-     "rarity": 35,
+    "great white shark": {
+     "name": "great white shark",
+     "rarity": 50,
      "variants": [
-      "moray",
-      "murena"
+      "great white",
+      "zralok bily"
+     ]
+    },
+    "hammerhead shark": {
+     "name": "hammerhead shark",
+     "rarity": 50,
+     "variants": [
+      "kladivoun"
+     ]
+    },
+    "beluga": {
+     "name": "beluga",
+     "rarity": 50,
+     "variants": [
+      "beluga whale",
+      "beluha"
+     ]
+    },
+    "sea anemone": {
+     "name": "sea anemone",
+     "rarity": 50,
+     "variants": [
+      "sasanka"
+     ]
+    },
+    "sea sponge": {
+     "name": "sea sponge",
+     "rarity": 50,
+     "variants": [
+      "sponge",
+      "morska houba"
+     ]
+    },
+    "cuttlefish": {
+     "name": "cuttlefish",
+     "rarity": 50,
+     "variants": [
+      "sepie"
+     ]
+    },
+    "cod": {
+     "name": "cod",
+     "rarity": 50,
+     "variants": [
+      "treska"
+     ]
+    },
+    "sardine": {
+     "name": "sardine",
+     "rarity": 50,
+     "variants": [
+      "sardinka"
+     ]
+    },
+    "pelican": {
+     "name": "pelican",
+     "rarity": 50,
+     "variants": [
+      "pelikan"
+     ]
+    },
+    "scallop": {
+     "name": "scallop",
+     "rarity": 55,
+     "variants": [
+      "hrebenatka"
+     ]
+    },
+    "manatee": {
+     "name": "manatee",
+     "rarity": 55,
+     "variants": [
+      "lamantin"
+     ]
+    },
+    "mackerel": {
+     "name": "mackerel",
+     "rarity": 55,
+     "variants": [
+      "makrela"
+     ]
+    },
+    "sea snake": {
+     "name": "sea snake",
+     "rarity": 55,
+     "variants": [
+      "morsky had"
+     ]
+    },
+    "giant squid": {
+     "name": "giant squid",
+     "rarity": 55,
+     "variants": [
+      "krakatice obrovska"
      ]
     },
     "tiger shark": {
      "name": "tiger shark",
-     "rarity": 35,
+     "rarity": 60,
      "variants": [
       "zralok tygri"
      ]
     },
     "whale shark": {
      "name": "whale shark",
-     "rarity": 35,
+     "rarity": 60,
      "variants": [
       "zralok obrovsky"
      ]
     },
-    "narwhal": {
-     "name": "narwhal",
-     "rarity": 35,
-     "variants": [
-      "narval"
-     ]
-    },
     "marlin": {
      "name": "marlin",
-     "rarity": 35,
+     "rarity": 60,
      "variants": [
       "plachetnik"
      ]
     },
-    "sardine": {
-     "name": "sardine",
-     "rarity": 35,
+    "sea cucumber": {
+     "name": "sea cucumber",
+     "rarity": 60,
      "variants": [
-      "sardinka"
-     ]
-    },
-    "mackerel": {
-     "name": "mackerel",
-     "rarity": 35,
-     "variants": [
-      "makrela"
-     ]
-    },
-    "pufferfish": {
-     "name": "pufferfish",
-     "rarity": 35,
-     "variants": [
-      "blowfish",
-      "cverzubec",
-      "fugu"
-     ]
-    },
-    "sponge": {
-     "name": "sponge",
-     "rarity": 40,
-     "variants": [
-      "sea sponge",
-      "houba",
-      "morska houba"
-     ]
-    },
-    "sea anemone": {
-     "name": "sea anemone",
-     "rarity": 40,
-     "variants": [
-      "anemone",
-      "sasanka"
-     ]
-    },
-    "scallop": {
-     "name": "scallop",
-     "rarity": 40,
-     "variants": [
-      "hrebenatka"
-     ]
-    },
-    "beluga whale": {
-     "name": "beluga whale",
-     "rarity": 40,
-     "variants": [
-      "beluga",
-      "beluha"
-     ]
-    },
-    "giant squid": {
-     "name": "giant squid",
-     "rarity": 40,
-     "variants": [
-      "krakatice",
-      "krakatice obrovska"
-     ]
-    },
-    "hermit crab": {
-     "name": "hermit crab",
-     "rarity": 40,
-     "variants": [
-      "poustevnicek"
-     ]
-    },
-    "herring": {
-     "name": "herring",
-     "rarity": 40,
-     "variants": [
-      "sled"
-     ]
-    },
-    "anglerfish": {
-     "name": "anglerfish",
-     "rarity": 40,
-     "variants": [
-      "das morsky"
-     ]
-    },
-    "barracuda": {
-     "name": "barracuda",
-     "rarity": 40,
-     "variants": [
-      "barakuda"
-     ]
-    },
-    "blobfish": {
-     "name": "blobfish",
-     "rarity": 40,
-     "variants": [
-      "sliznates"
+      "sumys",
+      "morska okurka"
      ]
     },
     "krill": {
      "name": "krill",
-     "rarity": 45,
-     "variants": []
+     "rarity": 60,
+     "variants": [
+      "kril"
+     ]
+    },
+    "flounder": {
+     "name": "flounder",
+     "rarity": 60,
+     "variants": [
+      "platys"
+     ]
+    },
+    "herring": {
+     "name": "herring",
+     "rarity": 60,
+     "variants": [
+      "sled"
+     ]
+    },
+    "barracuda": {
+     "name": "barracuda",
+     "rarity": 60,
+     "variants": [
+      "barakuda"
+     ]
+    },
+    "plankton": {
+     "name": "plankton",
+     "rarity": 60,
+     "variants": [
+      "plankton"
+     ]
+    },
+    "albatross": {
+     "name": "albatross",
+     "rarity": 60,
+     "variants": [
+      "albatros"
+     ]
+    },
+    "anglerfish": {
+     "name": "anglerfish",
+     "rarity": 65,
+     "variants": [
+      "das morsky"
+     ]
+    },
+    "lionfish": {
+     "name": "lionfish",
+     "rarity": 65,
+     "variants": [
+      "perutyn"
+     ]
     },
     "anchovy": {
      "name": "anchovy",
-     "rarity": 45,
+     "rarity": 65,
      "variants": [
       "sardel",
       "ancovicka"
      ]
     },
-    "flounder": {
-     "name": "flounder",
-     "rarity": 45,
-     "variants": [
-      "plates"
-     ]
-    },
-    "lionfish": {
-     "name": "lionfish",
-     "rarity": 45,
-     "variants": [
-      "perutyn"
-     ]
-    },
-    "sea snake": {
-     "name": "sea snake",
-     "rarity": 45,
-     "variants": [
-      "vodnar",
-      "morsky had"
-     ]
-    },
     "flying fish": {
      "name": "flying fish",
-     "rarity": 45,
+     "rarity": 65,
      "variants": [
-      "letoun"
+      "letajici ryba"
      ]
     },
-    "porpoise": {
-     "name": "porpoise",
-     "rarity": 45,
+    "puffin": {
+     "name": "puffin",
+     "rarity": 65,
      "variants": [
-      "svinucha"
+      "papuchalk"
      ]
     },
-    "dugong": {
-     "name": "dugong",
-     "rarity": 50,
-     "variants": []
-    },
-    "sea cucumber": {
-     "name": "sea cucumber",
-     "rarity": 50,
+    "sea snail": {
+     "name": "sea snail",
+     "rarity": 65,
      "variants": [
-      "sumys"
-     ]
-    },
-    "colossal squid": {
-     "name": "colossal squid",
-     "rarity": 50,
-     "variants": [
-      "kalmar obrovsky"
-     ]
-    },
-    "mantis shrimp": {
-     "name": "mantis shrimp",
-     "rarity": 50,
-     "variants": [
-      "strasek"
-     ]
-    },
-    "sea slug": {
-     "name": "sea slug",
-     "rarity": 50,
-     "variants": [
-      "nudibranch",
       "morsky plz"
-     ]
-    },
-    "sunfish": {
-     "name": "sunfish",
-     "rarity": 50,
-     "variants": [
-      "mola mola",
-      "mesicnik"
-     ]
-    },
-    "halibut": {
-     "name": "halibut",
-     "rarity": 50,
-     "variants": [
-      "platys"
-     ]
-    },
-    "angelfish": {
-     "name": "angelfish",
-     "rarity": 50,
-     "variants": [
-      "pomcek"
-     ]
-    },
-    "portuguese man o war": {
-     "name": "portuguese man o war",
-     "rarity": 50,
-     "variants": [
-      "man of war",
-      "mechyrovka portugalska"
-     ]
-    },
-    "horseshoe crab": {
-     "name": "horseshoe crab",
-     "rarity": 55,
-     "variants": [
-      "ostrorep"
-     ]
-    },
-    "box jellyfish": {
-     "name": "box jellyfish",
-     "rarity": 55,
-     "variants": [
-      "ctyrhranka"
-     ]
-    },
-    "sturgeon": {
-     "name": "sturgeon",
-     "rarity": 55,
-     "variants": [
-      "jeseter"
-     ]
-    },
-    "grouper": {
-     "name": "grouper",
-     "rarity": 55,
-     "variants": [
-      "kanic"
-     ]
-    },
-    "blue tang": {
-     "name": "blue tang",
-     "rarity": 55,
-     "variants": [
-      "bodlok pestry"
-     ]
-    },
-    "conch": {
-     "name": "conch",
-     "rarity": 60,
-     "variants": [
-      "kridlatec"
      ]
     },
     "barnacle": {
      "name": "barnacle",
-     "rarity": 60,
+     "rarity": 70,
      "variants": [
-      "svijonozec"
+      "vilejs"
+     ]
+    },
+    "blobfish": {
+     "name": "blobfish",
+     "rarity": 70,
+     "variants": [
+      "sliznata ryba"
+     ]
+    },
+    "halibut": {
+     "name": "halibut",
+     "rarity": 70,
+     "variants": [
+      "halibut"
+     ]
+    },
+    "porpoise": {
+     "name": "porpoise",
+     "rarity": 70,
+     "variants": [
+      "svinucha"
+     ]
+    },
+    "conch": {
+     "name": "conch",
+     "rarity": 70,
+     "variants": [
+      "morska musle"
+     ]
+    },
+    "blue tang": {
+     "name": "blue tang",
+     "rarity": 70,
+     "variants": [
+      "dory",
+      "bodlok"
+     ]
+    },
+    "bull shark": {
+     "name": "bull shark",
+     "rarity": 70,
+     "variants": [
+      "zralok byci"
+     ]
+    },
+    "cormorant": {
+     "name": "cormorant",
+     "rarity": 70,
+     "variants": [
+      "kormoran"
+     ]
+    },
+    "dugong": {
+     "name": "dugong",
+     "rarity": 75,
+     "variants": [
+      "dugong"
+     ]
+    },
+    "mahi mahi": {
+     "name": "mahi mahi",
+     "rarity": 75,
+     "variants": [
+      "zlak nachovy",
+      "mahi-mahi"
+     ]
+    },
+    "colossal squid": {
+     "name": "colossal squid",
+     "rarity": 75,
+     "variants": [
+      "kalmar obrovsky"
+     ]
+    },
+    "mola mola": {
+     "name": "mola mola",
+     "rarity": 75,
+     "variants": [
+      "ocean sunfish",
+      "mesicnik"
+     ]
+    },
+    "mako shark": {
+     "name": "mako shark",
+     "rarity": 75,
+     "variants": [
+      "zralok mako"
      ]
     },
     "nautilu": {
      "name": "nautilus",
-     "rarity": 60,
+     "rarity": 80,
      "variants": [
-      "lodienka"
-     ]
-    },
-    "sand dollar": {
-     "name": "sand dollar",
-     "rarity": 60,
-     "variants": [
-      "penizek"
-     ]
-    },
-    "stonefish": {
-     "name": "stonefish",
-     "rarity": 60,
-     "variants": [
-      "odranec"
-     ]
-    },
-    "haddock": {
-     "name": "haddock",
-     "rarity": 60,
-     "variants": [
-      "treska skvrnita"
-     ]
-    },
-    "seabass": {
-     "name": "seabass",
-     "rarity": 60,
-     "variants": [
-      "sea bass",
-      "morcak"
-     ]
-    },
-    "parrotfish": {
-     "name": "parrotfish",
-     "rarity": 60,
-     "variants": [
-      "ploskozubec"
-     ]
-    },
-    "seadragon": {
-     "name": "seadragon",
-     "rarity": 60,
-     "variants": [
-      "sea dragon",
-      "rasovnik"
-     ]
-    },
-    "sawfish": {
-     "name": "sawfish",
-     "rarity": 60,
-     "variants": [
-      "piloun"
+      "lodenka"
      ]
     },
     "marine iguana": {
      "name": "marine iguana",
-     "rarity": 60,
+     "rarity": 80,
      "variants": [
       "leguan morsky"
      ]
     },
-    "vampire squid": {
-     "name": "vampire squid",
-     "rarity": 65,
+    "stonefish": {
+     "name": "stonefish",
+     "rarity": 80,
      "variants": [
-      "vampyrovka"
+      "odranec"
      ]
     },
-    "greenland shark": {
-     "name": "greenland shark",
-     "rarity": 65,
+    "sturgeon": {
+     "name": "sturgeon",
+     "rarity": 80,
      "variants": [
-      "zralok gronsky"
+      "jeseter"
      ]
     },
-    "pilot whale": {
-     "name": "pilot whale",
-     "rarity": 65,
+    "horseshoe crab": {
+     "name": "horseshoe crab",
+     "rarity": 80,
      "variants": [
-      "kulohlavec"
+      "ostrorep"
      ]
     },
-    "hagfish": {
-     "name": "hagfish",
-     "rarity": 65,
+    "lemon shark": {
+     "name": "lemon shark",
+     "rarity": 80,
      "variants": [
-      "sliznatka"
+      "zralok citronovy"
      ]
     },
-    "pollock": {
-     "name": "pollock",
-     "rarity": 65,
+    "nurse shark": {
+     "name": "nurse shark",
+     "rarity": 80,
      "variants": [
-      "treska tmava"
-     ]
-    },
-    "monkfish": {
-     "name": "monkfish",
-     "rarity": 65,
-     "variants": [
-      "das"
-     ]
-    },
-    "triggerfish": {
-     "name": "triggerfish",
-     "rarity": 65,
-     "variants": [
-      "ostenec"
-     ]
-    },
-    "surgeonfish": {
-     "name": "surgeonfish",
-     "rarity": 65,
-     "variants": [
-      "bodlok"
-     ]
-    },
-    "oarfish": {
-     "name": "oarfish",
-     "rarity": 65,
-     "variants": [
-      "hlistoun"
-     ]
-    },
-    "coelacanth": {
-     "name": "coelacanth",
-     "rarity": 70,
-     "variants": [
-      "latimerie"
-     ]
-    },
-    "goblin shark": {
-     "name": "goblin shark",
-     "rarity": 70,
-     "variants": [
-      "zralok skritek"
-     ]
-    },
-    "sea hare": {
-     "name": "sea hare",
-     "rarity": 70,
-     "variants": [
-      "zajic morsky"
-     ]
-    },
-    "right whale": {
-     "name": "right whale",
-     "rarity": 70,
-     "variants": [
-      "velryba cerna"
+      "zralok chuvka"
      ]
     },
     "fin whale": {
      "name": "fin whale",
-     "rarity": 70,
+     "rarity": 80,
      "variants": [
-      "plejtvak mysok"
-     ]
-    },
-    "brittle star": {
-     "name": "brittle star",
-     "rarity": 70,
-     "variants": [
-      "hadice"
-     ]
-    },
-    "bream": {
-     "name": "bream",
-     "rarity": 70,
-     "variants": [
-      "sea bream",
-      "prazman"
-     ]
-    },
-    "mullet": {
-     "name": "mullet",
-     "rarity": 70,
-     "variants": [
-      "cipal"
-     ]
-    },
-    "tang": {
-     "name": "tang",
-     "rarity": 70,
-     "variants": []
-    },
-    "pipefish": {
-     "name": "pipefish",
-     "rarity": 70,
-     "variants": [
-      "jehla"
-     ]
-    },
-    "skate": {
-     "name": "skate",
-     "rarity": 70,
-     "variants": [
-      "raje"
-     ]
-    },
-    "eagle ray": {
-     "name": "eagle ray",
-     "rarity": 70,
-     "variants": [
-      "siba"
-     ]
-    },
-    "electric ray": {
-     "name": "electric ray",
-     "rarity": 70,
-     "variants": [
-      "parejnok"
-     ]
-    },
-    "abalone": {
-     "name": "abalone",
-     "rarity": 75,
-     "variants": [
-      "usen"
-     ]
-    },
-    "bowhead whale": {
-     "name": "bowhead whale",
-     "rarity": 75,
-     "variants": [
-      "velryba gronska"
+      "plejtrak mysok"
      ]
     },
     "minke whale": {
      "name": "minke whale",
-     "rarity": 75,
+     "rarity": 80,
      "variants": [
-      "plejtvak maly"
+      "plejtrak maly"
      ]
     },
-    "sea spider": {
-     "name": "sea spider",
-     "rarity": 75,
+    "vampire squid": {
+     "name": "vampire squid",
+     "rarity": 85,
      "variants": [
-      "nohatka"
+      "vampyrovka"
      ]
     },
-    "wrasse": {
-     "name": "wrasse",
-     "rarity": 75,
+    "goblin shark": {
+     "name": "goblin shark",
+     "rarity": 85,
      "variants": [
-      "pyskoun"
+      "sotek"
+     ]
+    },
+    "surgeonfish": {
+     "name": "surgeonfish",
+     "rarity": 85,
+     "variants": [
+      "bodlok pestry"
+     ]
+    },
+    "triggerfish": {
+     "name": "triggerfish",
+     "rarity": 85,
+     "variants": [
+      "ostenec"
+     ]
+    },
+    "tarpon": {
+     "name": "tarpon",
+     "rarity": 85,
+     "variants": [
+      "tarpon"
+     ]
+    },
+    "bowhead whale": {
+     "name": "bowhead whale",
+     "rarity": 85,
+     "variants": [
+      "velryba gronska"
+     ]
+    },
+    "right whale": {
+     "name": "right whale",
+     "rarity": 85,
+     "variants": [
+      "velryba cerna"
      ]
     },
     "goby": {
      "name": "goby",
-     "rarity": 75,
+     "rarity": 90,
      "variants": [
       "hlavac"
      ]
     },
-    "trumpetfish": {
-     "name": "trumpetfish",
-     "rarity": 75,
+    "wrasse": {
+     "name": "wrasse",
+     "rarity": 90,
      "variants": [
-      "trubkotlamka"
+      "pyskoun"
      ]
     },
-    "gulper eel": {
-     "name": "gulper eel",
-     "rarity": 75,
+    "coelacanth": {
+     "name": "coelacanth",
+     "rarity": 90,
      "variants": [
-      "pelican eel",
-      "sirotlamka"
-     ]
-    },
-    "chimaera": {
-     "name": "chimaera",
-     "rarity": 75,
-     "variants": [
-      "ghost shark",
-      "chimera"
+      "latimerie"
      ]
     },
     "megamouth shark": {
      "name": "megamouth shark",
-     "rarity": 80,
+     "rarity": 90,
      "variants": [
       "zralok velkotlamy"
      ]
     },
-    "whelk": {
-     "name": "whelk",
-     "rarity": 80,
-     "variants": [
-      "surmovka"
-     ]
-    },
-    "vaquita": {
-     "name": "vaquita",
-     "rarity": 80,
-     "variants": []
-    },
-    "isopod": {
-     "name": "isopod",
-     "rarity": 80,
-     "variants": [
-      "giant isopod",
-      "stejnonozec"
-     ]
-    },
-    "sea lily": {
-     "name": "sea lily",
-     "rarity": 80,
-     "variants": [
-      "crinoid",
-      "lilijice"
-     ]
-    },
-    "ctenophore": {
-     "name": "ctenophore",
-     "rarity": 80,
-     "variants": [
-      "comb jelly",
-      "zebernatka"
-     ]
-    },
     "bonefish": {
      "name": "bonefish",
-     "rarity": 80,
+     "rarity": 95,
      "variants": [
       "albula"
      ]
     },
-    "wahoo": {
-     "name": "wahoo",
-     "rarity": 80,
-     "variants": []
-    },
-    "blenny": {
-     "name": "blenny",
-     "rarity": 80,
+    "cobia": {
+     "name": "cobia",
+     "rarity": 95,
      "variants": [
-      "slizoun"
-     ]
-    },
-    "needlefish": {
-     "name": "needlefish",
-     "rarity": 80,
-     "variants": [
-      "jehlice"
-     ]
-    },
-    "viperfish": {
-     "name": "viperfish",
-     "rarity": 80,
-     "variants": [
-      "zubovka"
-     ]
-    },
-    "cookiecutter shark": {
-     "name": "cookiecutter shark",
-     "rarity": 80,
-     "variants": [
-      "zralok simeckuv"
-     ]
-    },
-    "geoduck": {
-     "name": "geoduck",
-     "rarity": 85,
-     "variants": []
-    },
-    "copepod": {
-     "name": "copepod",
-     "rarity": 85,
-     "variants": [
-      "klanonozec"
-     ]
-    },
-    "feather star": {
-     "name": "feather star",
-     "rarity": 85,
-     "variants": []
-    },
-    "tunicate": {
-     "name": "tunicate",
-     "rarity": 85,
-     "variants": [
-      "sea squirt",
-      "plascenec"
-     ]
-    },
-    "irukandji": {
-     "name": "irukandji",
-     "rarity": 85,
-     "variants": []
-    },
-    "snook": {
-     "name": "snook",
-     "rarity": 85,
-     "variants": []
-    },
-    "dragonet": {
-     "name": "dragonet",
-     "rarity": 85,
-     "variants": [
-      "vretenka"
-     ]
-    },
-    "cornetfish": {
-     "name": "cornetfish",
-     "rarity": 85,
-     "variants": [
-      "lulanka"
-     ]
-    },
-    "hatchetfish": {
-     "name": "hatchetfish",
-     "rarity": 85,
-     "variants": [
-      "marine hatchetfish",
-      "stribrnac"
-     ]
-    },
-    "lanternfish": {
-     "name": "lanternfish",
-     "rarity": 85,
-     "variants": [
-      "lampovnik"
-     ]
-    },
-    "guitarfish": {
-     "name": "guitarfish",
-     "rarity": 85,
-     "variants": [
-      "kytarovec"
-     ]
-    },
-    "salp": {
-     "name": "salp",
-     "rarity": 90,
-     "variants": [
-      "salpa"
-     ]
-    },
-    "lancetfish": {
-     "name": "lancetfish",
-     "rarity": 90,
-     "variants": [
-      "dlouhan"
+      "cobia"
      ]
     }
    },
    "aliases": {
     "fish": "fish",
     "ryba": "fish",
-    "shark": "shark",
-    "zralok": "shark",
     "whale": "whale",
     "velryba": "whale",
     "dolphin": "dolphin",
     "delfin": "dolphin",
+    "shark": "shark",
+    "zralok": "shark",
     "crab": "crab",
     "krab": "crab",
     "octopu": "octopu",
     "chobotnice": "octopu",
     "jellyfish": "jellyfish",
     "meduza": "jellyfish",
+    "starfish": "starfish",
+    "sea star": "starfish",
+    "hvezdice": "starfish",
+    "seahorse": "seahorse",
+    "morsky konik": "seahorse",
     "sea turtle": "sea turtle",
     "turtle": "sea turtle",
     "morska zelva": "sea turtle",
     "zelva": "sea turtle",
-    "seahorse": "seahorse",
-    "morsky konik": "seahorse",
-    "starfish": "starfish",
-    "sea star": "starfish",
-    "hvezdice": "starfish",
-    "morska hvezdice": "starfish",
+    "squid": "squid",
+    "krakatice": "squid",
+    "olihen": "squid",
     "seal": "seal",
     "tulen": "seal",
-    "squid": "squid",
-    "olihen": "squid",
-    "lobster": "lobster",
-    "humr": "lobster",
-    "shrimp": "shrimp",
-    "prawn": "shrimp",
-    "kreveta": "shrimp",
     "orca": "orca",
     "killer whale": "orca",
     "kosatka": "orca",
+    "lobster": "lobster",
+    "humr": "lobster",
+    "penguin": "penguin",
+    "tucnak": "penguin",
     "walru": "walru",
     "mroz": "walru",
+    "shrimp": "shrimp",
+    "prawn": "shrimp",
+    "kreveta": "shrimp",
     "sea lion": "sea lion",
     "lachtan": "sea lion",
     "stingray": "stingray",
     "ray": "stingray",
     "rejnok": "stingray",
-    "penguin": "penguin",
-    "tucnak": "penguin",
+    "clownfish": "clownfish",
+    "nemo": "clownfish",
+    "klaun": "clownfish",
     "tuna": "tuna",
     "tunak": "tuna",
+    "sea otter": "sea otter",
+    "morska vydra": "sea otter",
+    "vydra": "sea otter",
     "blue whale": "blue whale",
-    "plejtvak obrovsky": "blue whale",
-    "sperm whale": "sperm whale",
-    "vorvan": "sperm whale",
-    "great white shark": "great white shark",
-    "great white": "great white shark",
-    "zralok bily": "great white shark",
+    "plejtrak": "blue whale",
     "manta ray": "manta ray",
     "manta": "manta ray",
-    "eel": "eel",
-    "uhor": "eel",
+    "narwhal": "narwhal",
+    "narval": "narwhal",
     "salmon": "salmon",
     "loso": "salmon",
     "swordfish": "swordfish",
     "mecoun": "swordfish",
-    "clownfish": "clownfish",
-    "klaun": "clownfish",
-    "klaun ockaty": "clownfish",
-    "coral": "coral",
-    "koral": "coral",
+    "pufferfish": "pufferfish",
+    "blowfish": "pufferfish",
+    "ctverzubec": "pufferfish",
     "sea urchin": "sea urchin",
     "jezovka": "sea urchin",
-    "clam": "clam",
-    "skeble": "clam",
+    "morsky jezek": "sea urchin",
     "oyster": "oyster",
     "ustrice": "oyster",
-    "sea otter": "sea otter",
-    "vydra morska": "sea otter",
-    "cod": "cod",
-    "treska": "cod",
-    "hammerhead shark": "hammerhead shark",
-    "kladivoun": "hammerhead shark",
+    "coral": "coral",
+    "koral": "coral",
+    "seagull": "seagull",
+    "gull": "seagull",
+    "racek": "seagull",
+    "sperm whale": "sperm whale",
+    "vorvan": "sperm whale",
     "humpback whale": "humpback whale",
     "keporkak": "humpback whale",
-    "manatee": "manatee",
-    "sea cow": "manatee",
-    "kapustnak": "manatee",
-    "cuttlefish": "cuttlefish",
-    "sepie": "cuttlefish",
+    "moray eel": "moray eel",
+    "eel": "moray eel",
+    "murena": "moray eel",
+    "uhor": "moray eel",
+    "clam": "clam",
+    "skeble": "clam",
+    "mlz": "clam",
     "mussel": "mussel",
     "slavka": "mussel",
-    "moray eel": "moray eel",
-    "moray": "moray eel",
-    "murena": "moray eel",
+    "great white shark": "great white shark",
+    "great white": "great white shark",
+    "zralok bily": "great white shark",
+    "hammerhead shark": "hammerhead shark",
+    "kladivoun": "hammerhead shark",
+    "beluga": "beluga",
+    "beluga whale": "beluga",
+    "beluha": "beluga",
+    "sea anemone": "sea anemone",
+    "sasanka": "sea anemone",
+    "sea sponge": "sea sponge",
+    "sponge": "sea sponge",
+    "morska houba": "sea sponge",
+    "cuttlefish": "cuttlefish",
+    "sepie": "cuttlefish",
+    "cod": "cod",
+    "treska": "cod",
+    "sardine": "sardine",
+    "sardinka": "sardine",
+    "pelican": "pelican",
+    "pelikan": "pelican",
+    "scallop": "scallop",
+    "hrebenatka": "scallop",
+    "manatee": "manatee",
+    "lamantin": "manatee",
+    "mackerel": "mackerel",
+    "makrela": "mackerel",
+    "sea snake": "sea snake",
+    "morsky had": "sea snake",
+    "giant squid": "giant squid",
+    "krakatice obrovska": "giant squid",
     "tiger shark": "tiger shark",
     "zralok tygri": "tiger shark",
     "whale shark": "whale shark",
     "zralok obrovsky": "whale shark",
-    "narwhal": "narwhal",
-    "narval": "narwhal",
     "marlin": "marlin",
     "plachetnik": "marlin",
-    "sardine": "sardine",
-    "sardinka": "sardine",
-    "mackerel": "mackerel",
-    "makrela": "mackerel",
-    "pufferfish": "pufferfish",
-    "blowfish": "pufferfish",
-    "cverzubec": "pufferfish",
-    "fugu": "pufferfish",
-    "sponge": "sponge",
-    "sea sponge": "sponge",
-    "houba": "sponge",
-    "morska houba": "sponge",
-    "sea anemone": "sea anemone",
-    "anemone": "sea anemone",
-    "sasanka": "sea anemone",
-    "scallop": "scallop",
-    "hrebenatka": "scallop",
-    "beluga whale": "beluga whale",
-    "beluga": "beluga whale",
-    "beluha": "beluga whale",
-    "giant squid": "giant squid",
-    "krakatice": "giant squid",
-    "krakatice obrovska": "giant squid",
-    "hermit crab": "hermit crab",
-    "poustevnicek": "hermit crab",
+    "sea cucumber": "sea cucumber",
+    "sumy": "sea cucumber",
+    "morska okurka": "sea cucumber",
+    "krill": "krill",
+    "kril": "krill",
+    "flounder": "flounder",
+    "platy": "flounder",
     "herring": "herring",
     "sled": "herring",
-    "anglerfish": "anglerfish",
-    "das morsky": "anglerfish",
     "barracuda": "barracuda",
     "barakuda": "barracuda",
-    "blobfish": "blobfish",
-    "sliznate": "blobfish",
-    "krill": "krill",
+    "plankton": "plankton",
+    "albatross": "albatross",
+    "albatro": "albatross",
+    "anglerfish": "anglerfish",
+    "das morsky": "anglerfish",
+    "lionfish": "lionfish",
+    "perutyn": "lionfish",
     "anchovy": "anchovy",
     "sardel": "anchovy",
     "ancovicka": "anchovy",
-    "flounder": "flounder",
-    "plate": "flounder",
-    "lionfish": "lionfish",
-    "perutyn": "lionfish",
-    "sea snake": "sea snake",
-    "vodnar": "sea snake",
-    "morsky had": "sea snake",
     "flying fish": "flying fish",
-    "letoun": "flying fish",
+    "letajici ryba": "flying fish",
+    "puffin": "puffin",
+    "papuchalk": "puffin",
+    "sea snail": "sea snail",
+    "morsky plz": "sea snail",
+    "barnacle": "barnacle",
+    "vilej": "barnacle",
+    "blobfish": "blobfish",
+    "sliznata ryba": "blobfish",
+    "halibut": "halibut",
     "porpoise": "porpoise",
     "svinucha": "porpoise",
+    "conch": "conch",
+    "morska musle": "conch",
+    "blue tang": "blue tang",
+    "dory": "blue tang",
+    "bodlok": "blue tang",
+    "bull shark": "bull shark",
+    "zralok byci": "bull shark",
+    "cormorant": "cormorant",
+    "kormoran": "cormorant",
     "dugong": "dugong",
-    "sea cucumber": "sea cucumber",
-    "sumy": "sea cucumber",
+    "mahi mahi": "mahi mahi",
+    "zlak nachovy": "mahi mahi",
+    "mahimahi": "mahi mahi",
     "colossal squid": "colossal squid",
     "kalmar obrovsky": "colossal squid",
-    "mantis shrimp": "mantis shrimp",
-    "strasek": "mantis shrimp",
-    "sea slug": "sea slug",
-    "nudibranch": "sea slug",
-    "morsky plz": "sea slug",
-    "sunfish": "sunfish",
-    "mola mola": "sunfish",
-    "mesicnik": "sunfish",
-    "halibut": "halibut",
-    "platy": "halibut",
-    "angelfish": "angelfish",
-    "pomcek": "angelfish",
-    "portuguese man o war": "portuguese man o war",
-    "man of war": "portuguese man o war",
-    "mechyrovka portugalska": "portuguese man o war",
-    "horseshoe crab": "horseshoe crab",
-    "ostrorep": "horseshoe crab",
-    "box jellyfish": "box jellyfish",
-    "ctyrhranka": "box jellyfish",
-    "sturgeon": "sturgeon",
-    "jeseter": "sturgeon",
-    "grouper": "grouper",
-    "kanic": "grouper",
-    "blue tang": "blue tang",
-    "bodlok pestry": "blue tang",
-    "conch": "conch",
-    "kridlatec": "conch",
-    "barnacle": "barnacle",
-    "svijonozec": "barnacle",
+    "mola mola": "mola mola",
+    "ocean sunfish": "mola mola",
+    "mesicnik": "mola mola",
+    "mako shark": "mako shark",
+    "zralok mako": "mako shark",
     "nautilu": "nautilu",
-    "lodienka": "nautilu",
-    "sand dollar": "sand dollar",
-    "penizek": "sand dollar",
-    "stonefish": "stonefish",
-    "odranec": "stonefish",
-    "haddock": "haddock",
-    "treska skvrnita": "haddock",
-    "seabass": "seabass",
-    "sea bass": "seabass",
-    "morcak": "seabass",
-    "parrotfish": "parrotfish",
-    "ploskozubec": "parrotfish",
-    "seadragon": "seadragon",
-    "sea dragon": "seadragon",
-    "rasovnik": "seadragon",
-    "sawfish": "sawfish",
-    "piloun": "sawfish",
+    "lodenka": "nautilu",
     "marine iguana": "marine iguana",
     "leguan morsky": "marine iguana",
+    "stonefish": "stonefish",
+    "odranec": "stonefish",
+    "sturgeon": "sturgeon",
+    "jeseter": "sturgeon",
+    "horseshoe crab": "horseshoe crab",
+    "ostrorep": "horseshoe crab",
+    "lemon shark": "lemon shark",
+    "zralok citronovy": "lemon shark",
+    "nurse shark": "nurse shark",
+    "zralok chuvka": "nurse shark",
+    "fin whale": "fin whale",
+    "plejtrak mysok": "fin whale",
+    "minke whale": "minke whale",
+    "plejtrak maly": "minke whale",
     "vampire squid": "vampire squid",
     "vampyrovka": "vampire squid",
-    "greenland shark": "greenland shark",
-    "zralok gronsky": "greenland shark",
-    "pilot whale": "pilot whale",
-    "kulohlavec": "pilot whale",
-    "hagfish": "hagfish",
-    "sliznatka": "hagfish",
-    "pollock": "pollock",
-    "treska tmava": "pollock",
-    "monkfish": "monkfish",
-    "das": "monkfish",
+    "goblin shark": "goblin shark",
+    "sotek": "goblin shark",
+    "surgeonfish": "surgeonfish",
+    "bodlok pestry": "surgeonfish",
     "triggerfish": "triggerfish",
     "ostenec": "triggerfish",
-    "surgeonfish": "surgeonfish",
-    "bodlok": "surgeonfish",
-    "oarfish": "oarfish",
-    "hlistoun": "oarfish",
-    "coelacanth": "coelacanth",
-    "latimerie": "coelacanth",
-    "goblin shark": "goblin shark",
-    "zralok skritek": "goblin shark",
-    "sea hare": "sea hare",
-    "zajic morsky": "sea hare",
-    "right whale": "right whale",
-    "velryba cerna": "right whale",
-    "fin whale": "fin whale",
-    "plejtvak mysok": "fin whale",
-    "brittle star": "brittle star",
-    "hadice": "brittle star",
-    "bream": "bream",
-    "sea bream": "bream",
-    "prazman": "bream",
-    "mullet": "mullet",
-    "cipal": "mullet",
-    "tang": "tang",
-    "pipefish": "pipefish",
-    "jehla": "pipefish",
-    "skate": "skate",
-    "raje": "skate",
-    "eagle ray": "eagle ray",
-    "siba": "eagle ray",
-    "electric ray": "electric ray",
-    "parejnok": "electric ray",
-    "abalone": "abalone",
-    "usen": "abalone",
+    "tarpon": "tarpon",
     "bowhead whale": "bowhead whale",
     "velryba gronska": "bowhead whale",
-    "minke whale": "minke whale",
-    "plejtvak maly": "minke whale",
-    "sea spider": "sea spider",
-    "nohatka": "sea spider",
-    "wrasse": "wrasse",
-    "pyskoun": "wrasse",
+    "right whale": "right whale",
+    "velryba cerna": "right whale",
     "goby": "goby",
     "hlavac": "goby",
-    "trumpetfish": "trumpetfish",
-    "trubkotlamka": "trumpetfish",
-    "gulper eel": "gulper eel",
-    "pelican eel": "gulper eel",
-    "sirotlamka": "gulper eel",
-    "chimaera": "chimaera",
-    "ghost shark": "chimaera",
-    "chimera": "chimaera",
+    "wrasse": "wrasse",
+    "pyskoun": "wrasse",
+    "coelacanth": "coelacanth",
+    "latimerie": "coelacanth",
     "megamouth shark": "megamouth shark",
     "zralok velkotlamy": "megamouth shark",
-    "whelk": "whelk",
-    "surmovka": "whelk",
-    "vaquita": "vaquita",
-    "isopod": "isopod",
-    "giant isopod": "isopod",
-    "stejnonozec": "isopod",
-    "sea lily": "sea lily",
-    "crinoid": "sea lily",
-    "lilijice": "sea lily",
-    "ctenophore": "ctenophore",
-    "comb jelly": "ctenophore",
-    "zebernatka": "ctenophore",
     "bonefish": "bonefish",
     "albula": "bonefish",
-    "wahoo": "wahoo",
-    "blenny": "blenny",
-    "slizoun": "blenny",
-    "needlefish": "needlefish",
-    "jehlice": "needlefish",
-    "viperfish": "viperfish",
-    "zubovka": "viperfish",
-    "cookiecutter shark": "cookiecutter shark",
-    "zralok simeckuv": "cookiecutter shark",
-    "geoduck": "geoduck",
-    "copepod": "copepod",
-    "klanonozec": "copepod",
-    "feather star": "feather star",
-    "tunicate": "tunicate",
-    "sea squirt": "tunicate",
-    "plascenec": "tunicate",
-    "irukandji": "irukandji",
-    "snook": "snook",
-    "dragonet": "dragonet",
-    "vretenka": "dragonet",
-    "cornetfish": "cornetfish",
-    "lulanka": "cornetfish",
-    "hatchetfish": "hatchetfish",
-    "marine hatchetfish": "hatchetfish",
-    "stribrnac": "hatchetfish",
-    "lanternfish": "lanternfish",
-    "lampovnik": "lanternfish",
-    "guitarfish": "guitarfish",
-    "kytarovec": "guitarfish",
-    "salp": "salp",
-    "salpa": "salp",
-    "lancetfish": "lancetfish",
-    "dlouhan": "lancetfish"
+    "cobia": "cobia"
    }
   },
   "g01q4": {
    "question": "Name a European capital city",
    "model": "gemini-pro",
    "usage": {
-    "input": 330,
-    "output": 1965
+    "input": 413,
+    "output": 2634
    },
-   "costUSD": 0.02424,
+   "costUSD": 0.032434,
    "groups": {
-    "london": {
-     "name": "london",
-     "rarity": 0,
+    "tirana": {
+     "name": "tirana",
+     "rarity": 60,
      "variants": [
-      "londyn"
+      "tiranë",
+      "tirane"
      ]
     },
-    "pari": {
-     "name": "paris",
-     "rarity": 0,
+    "andorra la vella": {
+     "name": "andorra la vella",
+     "rarity": 80,
+     "variants": []
+    },
+    "vienna": {
+     "name": "vienna",
+     "rarity": 10,
      "variants": [
-      "pariz"
+      "wien",
+      "vídeň",
+      "viden"
+     ]
+    },
+    "minsk": {
+     "name": "minsk",
+     "rarity": 50,
+     "variants": []
+    },
+    "brussel": {
+     "name": "brussels",
+     "rarity": 15,
+     "variants": [
+      "bruxelles",
+      "brussel",
+      "brusel"
+     ]
+    },
+    "sarajevo": {
+     "name": "sarajevo",
+     "rarity": 40,
+     "variants": []
+    },
+    "sofia": {
+     "name": "sofia",
+     "rarity": 30,
+     "variants": [
+      "sofija",
+      "sofie"
+     ]
+    },
+    "zagreb": {
+     "name": "zagreb",
+     "rarity": 20,
+     "variants": []
+    },
+    "nicosia": {
+     "name": "nicosia",
+     "rarity": 60,
+     "variants": [
+      "lefkosia",
+      "lefkosa",
+      "nikosie"
      ]
     },
     "prague": {
@@ -1387,388 +1051,373 @@
       "praha"
      ]
     },
+    "copenhagen": {
+     "name": "copenhagen",
+     "rarity": 20,
+     "variants": [
+      "københavn",
+      "kobenhavn",
+      "kodaň",
+      "kodan"
+     ]
+    },
+    "tallinn": {
+     "name": "tallinn",
+     "rarity": 45,
+     "variants": [
+      "tallin"
+     ]
+    },
+    "helsinki": {
+     "name": "helsinki",
+     "rarity": 30,
+     "variants": [
+      "helsingfors"
+     ]
+    },
+    "pari": {
+     "name": "paris",
+     "rarity": 0,
+     "variants": [
+      "paříž",
+      "pariz"
+     ]
+    },
     "berlin": {
      "name": "berlin",
-     "rarity": 5,
+     "rarity": 0,
      "variants": []
     },
-    "rome": {
-     "name": "rome",
-     "rarity": 5,
-     "variants": [
-      "rim"
-     ]
-    },
-    "vienna": {
-     "name": "vienna",
+    "athen": {
+     "name": "athens",
      "rarity": 10,
      "variants": [
-      "viden"
-     ]
-    },
-    "madrid": {
-     "name": "madrid",
-     "rarity": 10,
-     "variants": []
-    },
-    "bratislava": {
-     "name": "bratislava",
-     "rarity": 10,
-     "variants": []
-    },
-    "warsaw": {
-     "name": "warsaw",
-     "rarity": 15,
-     "variants": [
-      "varsava"
+      "athina",
+      "athény",
+      "atheny"
      ]
     },
     "budapest": {
      "name": "budapest",
-     "rarity": 15,
-     "variants": []
-    },
-    "amsterdam": {
-     "name": "amsterdam",
-     "rarity": 20,
-     "variants": []
-    },
-    "brussel": {
-     "name": "brussels",
-     "rarity": 20,
+     "rarity": 5,
      "variants": [
-      "brusel"
+      "budapešť"
      ]
-    },
-    "stockholm": {
-     "name": "stockholm",
-     "rarity": 25,
-     "variants": []
-    },
-    "copenhagen": {
-     "name": "copenhagen",
-     "rarity": 30,
-     "variants": [
-      "kodan"
-     ]
-    },
-    "oslo": {
-     "name": "oslo",
-     "rarity": 30,
-     "variants": []
-    },
-    "helsinki": {
-     "name": "helsinki",
-     "rarity": 35,
-     "variants": []
-    },
-    "dublin": {
-     "name": "dublin",
-     "rarity": 35,
-     "variants": []
-    },
-    "lisbon": {
-     "name": "lisbon",
-     "rarity": 35,
-     "variants": [
-      "lisabon"
-     ]
-    },
-    "athen": {
-     "name": "athens",
-     "rarity": 35,
-     "variants": [
-      "ateny",
-      "atheny"
-     ]
-    },
-    "moscow": {
-     "name": "moscow",
-     "rarity": 40,
-     "variants": [
-      "moskva"
-     ]
-    },
-    "kyiv": {
-     "name": "kyiv",
-     "rarity": 40,
-     "variants": [
-      "kiev",
-      "kyjev"
-     ]
-    },
-    "bern": {
-     "name": "bern",
-     "rarity": 45,
-     "variants": []
     },
     "reykjavik": {
      "name": "reykjavik",
-     "rarity": 50,
+     "rarity": 35,
      "variants": [
-      "rejkyavik"
+      "reykjavík"
+     ]
+    },
+    "dublin": {
+     "name": "dublin",
+     "rarity": 15,
+     "variants": []
+    },
+    "rome": {
+     "name": "rome",
+     "rarity": 0,
+     "variants": [
+      "roma",
+      "řím",
+      "rim"
+     ]
+    },
+    "pristina": {
+     "name": "pristina",
+     "rarity": 70,
+     "variants": [
+      "prishtina",
+      "prishtinë",
+      "priština"
      ]
     },
     "riga": {
      "name": "riga",
-     "rarity": 55,
-     "variants": []
-    },
-    "tallinn": {
-     "name": "tallinn",
-     "rarity": 55,
+     "rarity": 45,
      "variants": [
-      "talin"
+      "rīga"
      ]
+    },
+    "vaduz": {
+     "name": "vaduz",
+     "rarity": 75,
+     "variants": []
     },
     "vilniu": {
      "name": "vilnius",
-     "rarity": 55,
+     "rarity": 45,
      "variants": []
+    },
+    "luxembourg": {
+     "name": "luxembourg",
+     "rarity": 50,
+     "variants": [
+      "luxemburg",
+      "lucemburk"
+     ]
+    },
+    "valletta": {
+     "name": "valletta",
+     "rarity": 65,
+     "variants": [
+      "valeta"
+     ]
+    },
+    "chisinau": {
+     "name": "chisinau",
+     "rarity": 65,
+     "variants": [
+      "chișinău",
+      "kišiněv",
+      "kisinev"
+     ]
+    },
+    "monaco": {
+     "name": "monaco",
+     "rarity": 55,
+     "variants": [
+      "monako"
+     ]
+    },
+    "podgorica": {
+     "name": "podgorica",
+     "rarity": 70,
+     "variants": []
+    },
+    "amsterdam": {
+     "name": "amsterdam",
+     "rarity": 10,
+     "variants": []
+    },
+    "skopje": {
+     "name": "skopje",
+     "rarity": 65,
+     "variants": []
+    },
+    "oslo": {
+     "name": "oslo",
+     "rarity": 20,
+     "variants": []
+    },
+    "warsaw": {
+     "name": "warsaw",
+     "rarity": 5,
+     "variants": [
+      "warszawa",
+      "varšava",
+      "varsava"
+     ]
+    },
+    "lisbon": {
+     "name": "lisbon",
+     "rarity": 15,
+     "variants": [
+      "lisboa",
+      "lisabon"
+     ]
     },
     "bucharest": {
      "name": "bucharest",
-     "rarity": 60,
+     "rarity": 30,
      "variants": [
+      "bucurești",
+      "bucuresti",
+      "bukurešť",
       "bukurest"
      ]
     },
-    "sofia": {
-     "name": "sofia",
+    "moscow": {
+     "name": "moscow",
+     "rarity": 5,
+     "variants": [
+      "moskva"
+     ]
+    },
+    "san marino": {
+     "name": "san marino",
      "rarity": 60,
      "variants": []
     },
     "belgrade": {
      "name": "belgrade",
-     "rarity": 60,
+     "rarity": 35,
      "variants": [
+      "beograd",
+      "bělehrad",
       "belehrad"
      ]
     },
-    "zagreb": {
-     "name": "zagreb",
-     "rarity": 60,
+    "bratislava": {
+     "name": "bratislava",
+     "rarity": 5,
      "variants": []
     },
     "ljubljana": {
      "name": "ljubljana",
-     "rarity": 65,
+     "rarity": 40,
      "variants": [
+      "lublaň",
       "lublan"
      ]
     },
-    "sarajevo": {
-     "name": "sarajevo",
-     "rarity": 65,
+    "madrid": {
+     "name": "madrid",
+     "rarity": 5,
      "variants": []
     },
-    "minsk": {
-     "name": "minsk",
-     "rarity": 65,
+    "stockholm": {
+     "name": "stockholm",
+     "rarity": 20,
      "variants": []
     },
-    "tirana": {
-     "name": "tirana",
-     "rarity": 70,
-     "variants": []
-    },
-    "skopje": {
-     "name": "skopje",
-     "rarity": 70,
-     "variants": []
-    },
-    "podgorica": {
-     "name": "podgorica",
-     "rarity": 75,
-     "variants": []
-    },
-    "pristina": {
-     "name": "pristina",
-     "rarity": 80,
-     "variants": []
-    },
-    "chisinau": {
-     "name": "chisinau",
-     "rarity": 80,
+    "bern": {
+     "name": "bern",
+     "rarity": 45,
      "variants": [
-      "kisinev"
+      "berne",
+      "berna"
      ]
     },
-    "valletta": {
-     "name": "valletta",
-     "rarity": 80,
+    "kyiv": {
+     "name": "kyiv",
+     "rarity": 15,
      "variants": [
-      "valeta"
+      "kiev",
+      "kyjev"
      ]
     },
-    "nicosia": {
-     "name": "nicosia",
-     "rarity": 80,
+    "london": {
+     "name": "london",
+     "rarity": 0,
      "variants": [
-      "nikosie"
+      "londýn",
+      "londyn"
      ]
-    },
-    "luxembourg": {
-     "name": "luxembourg",
-     "rarity": 85,
-     "variants": [
-      "lucemburk",
-      "luxembourg city"
-     ]
-    },
-    "monaco": {
-     "name": "monaco",
-     "rarity": 85,
-     "variants": [
-      "monako"
-     ]
-    },
-    "san marino": {
-     "name": "san marino",
-     "rarity": 85,
-     "variants": []
     },
     "vatican city": {
      "name": "vatican city",
-     "rarity": 85,
+     "rarity": 30,
      "variants": [
       "vatican",
+      "vatikán",
       "vatikan"
      ]
-    },
-    "andorra la vella": {
-     "name": "andorra la vella",
-     "rarity": 90,
-     "variants": [
-      "andorra"
-     ]
-    },
-    "vaduz": {
-     "name": "vaduz",
-     "rarity": 90,
-     "variants": []
-    },
-    "tbilisi": {
-     "name": "tbilisi",
-     "rarity": 90,
-     "variants": []
-    },
-    "yerevan": {
-     "name": "yerevan",
-     "rarity": 95,
-     "variants": [
-      "jerevan"
-     ]
-    },
-    "baku": {
-     "name": "baku",
-     "rarity": 95,
-     "variants": []
-    },
-    "ankara": {
-     "name": "ankara",
-     "rarity": 95,
-     "variants": []
     }
    },
    "aliases": {
-    "london": "london",
-    "londyn": "london",
-    "pari": "pari",
-    "pariz": "pari",
+    "tirana": "tirana",
+    "tirane": "tirana",
+    "andorra la vella": "andorra la vella",
+    "vienna": "vienna",
+    "wien": "vienna",
+    "viden": "vienna",
+    "minsk": "minsk",
+    "brussel": "brussel",
+    "bruxelle": "brussel",
+    "brusel": "brussel",
+    "sarajevo": "sarajevo",
+    "sofia": "sofia",
+    "sofija": "sofia",
+    "sofie": "sofia",
+    "zagreb": "zagreb",
+    "nicosia": "nicosia",
+    "lefkosia": "nicosia",
+    "lefkosa": "nicosia",
+    "nikosie": "nicosia",
     "prague": "prague",
     "praha": "prague",
-    "berlin": "berlin",
-    "rome": "rome",
-    "rim": "rome",
-    "vienna": "vienna",
-    "viden": "vienna",
-    "madrid": "madrid",
-    "bratislava": "bratislava",
-    "warsaw": "warsaw",
-    "varsava": "warsaw",
-    "budapest": "budapest",
-    "amsterdam": "amsterdam",
-    "brussel": "brussel",
-    "brusel": "brussel",
-    "stockholm": "stockholm",
     "copenhagen": "copenhagen",
+    "københavn": "copenhagen",
+    "kobenhavn": "copenhagen",
     "kodan": "copenhagen",
-    "oslo": "oslo",
+    "tallinn": "tallinn",
+    "tallin": "tallinn",
     "helsinki": "helsinki",
-    "dublin": "dublin",
-    "lisbon": "lisbon",
-    "lisabon": "lisbon",
+    "helsingfor": "helsinki",
+    "pari": "pari",
+    "pariz": "pari",
+    "berlin": "berlin",
     "athen": "athen",
-    "ateny": "athen",
+    "athina": "athen",
     "atheny": "athen",
+    "budapest": "budapest",
+    "reykjavik": "reykjavik",
+    "dublin": "dublin",
+    "rome": "rome",
+    "roma": "rome",
+    "rim": "rome",
+    "pristina": "pristina",
+    "prishtina": "pristina",
+    "prishtine": "pristina",
+    "riga": "riga",
+    "vaduz": "vaduz",
+    "vilniu": "vilniu",
+    "luxembourg": "luxembourg",
+    "luxemburg": "luxembourg",
+    "lucemburk": "luxembourg",
+    "valletta": "valletta",
+    "valeta": "valletta",
+    "chisinau": "chisinau",
+    "kisinev": "chisinau",
+    "monaco": "monaco",
+    "monako": "monaco",
+    "podgorica": "podgorica",
+    "amsterdam": "amsterdam",
+    "skopje": "skopje",
+    "oslo": "oslo",
+    "warsaw": "warsaw",
+    "warszawa": "warsaw",
+    "varsava": "warsaw",
+    "lisbon": "lisbon",
+    "lisboa": "lisbon",
+    "lisabon": "lisbon",
+    "bucharest": "bucharest",
+    "bucuresti": "bucharest",
+    "bukurest": "bucharest",
     "moscow": "moscow",
     "moskva": "moscow",
+    "san marino": "san marino",
+    "belgrade": "belgrade",
+    "beograd": "belgrade",
+    "belehrad": "belgrade",
+    "bratislava": "bratislava",
+    "ljubljana": "ljubljana",
+    "lublan": "ljubljana",
+    "madrid": "madrid",
+    "stockholm": "stockholm",
+    "bern": "bern",
+    "berne": "bern",
+    "berna": "bern",
     "kyiv": "kyiv",
     "kiev": "kyiv",
     "kyjev": "kyiv",
-    "bern": "bern",
-    "reykjavik": "reykjavik",
-    "rejkyavik": "reykjavik",
-    "riga": "riga",
-    "tallinn": "tallinn",
-    "talin": "tallinn",
-    "vilniu": "vilniu",
-    "bucharest": "bucharest",
-    "bukurest": "bucharest",
-    "sofia": "sofia",
-    "belgrade": "belgrade",
-    "belehrad": "belgrade",
-    "zagreb": "zagreb",
-    "ljubljana": "ljubljana",
-    "lublan": "ljubljana",
-    "sarajevo": "sarajevo",
-    "minsk": "minsk",
-    "tirana": "tirana",
-    "skopje": "skopje",
-    "podgorica": "podgorica",
-    "pristina": "pristina",
-    "chisinau": "chisinau",
-    "kisinev": "chisinau",
-    "valletta": "valletta",
-    "valeta": "valletta",
-    "nicosia": "nicosia",
-    "nikosie": "nicosia",
-    "luxembourg": "luxembourg",
-    "lucemburk": "luxembourg",
-    "luxembourg city": "luxembourg",
-    "monaco": "monaco",
-    "monako": "monaco",
-    "san marino": "san marino",
+    "london": "london",
+    "londyn": "london",
     "vatican city": "vatican city",
     "vatican": "vatican city",
-    "vatikan": "vatican city",
-    "andorra la vella": "andorra la vella",
-    "andorra": "andorra la vella",
-    "vaduz": "vaduz",
-    "tbilisi": "tbilisi",
-    "yerevan": "yerevan",
-    "jerevan": "yerevan",
-    "baku": "baku",
-    "ankara": "ankara"
+    "vatikan": "vatican city"
    }
   },
   "g01q2": {
    "question": "Name a fruit that is red",
    "model": "gemini-pro",
    "usage": {
-    "input": 331,
-    "output": 2344
+    "input": 414,
+    "output": 2222
    },
-   "costUSD": 0.02879,
+   "costUSD": 0.027492,
    "groups": {
     "apple": {
      "name": "apple",
      "rarity": 0,
      "variants": [
-      "red apple",
       "jablko",
-      "cervene jablko"
+      "red apple",
+      "cervene jablko",
+      "červené jablko"
      ]
     },
     "strawberry": {
@@ -1783,206 +1432,123 @@
      "rarity": 0,
      "variants": [
       "tresen",
-      "visen"
+      "třešeň"
      ]
     },
     "raspberry": {
      "name": "raspberry",
-     "rarity": 0,
+     "rarity": 5,
      "variants": [
       "malina"
      ]
     },
     "watermelon": {
      "name": "watermelon",
-     "rarity": 5,
-     "variants": [
-      "meloun",
-      "cerveny meloun"
-     ]
-    },
-    "tomato": {
-     "name": "tomato",
      "rarity": 10,
      "variants": [
-      "rajce"
-     ]
-    },
-    "redcurrant": {
-     "name": "redcurrant",
-     "rarity": 10,
-     "variants": [
-      "red currant",
-      "rybiz",
-      "cerveny rybiz"
-     ]
-    },
-    "cranberry": {
-     "name": "cranberry",
-     "rarity": 15,
-     "variants": [
-      "brusinka"
+      "vodni meloun",
+      "vodní meloun",
+      "meloun"
      ]
     },
     "pomegranate": {
      "name": "pomegranate",
      "rarity": 15,
      "variants": [
-      "granatove jablko"
+      "granatove jablko",
+      "granátové jablko"
      ]
     },
-    "grape": {
-     "name": "grape",
+    "cranberry": {
+     "name": "cranberry",
      "rarity": 20,
      "variants": [
-      "red grape",
-      "hrozno",
-      "hrozen",
-      "cerveny hrozen"
+      "klikva",
+      "brusinka"
      ]
     },
-    "plum": {
-     "name": "plum",
+    "redcurrant": {
+     "name": "redcurrant",
+     "rarity": 25,
+     "variants": [
+      "red currant",
+      "cerveny rybiz",
+      "červený rybíz",
+      "rybiz",
+      "rybíz"
+     ]
+    },
+    "tomato": {
+     "name": "tomato",
      "rarity": 30,
      "variants": [
-      "red plum",
-      "svestka",
-      "bluma"
+      "rajce",
+      "rajče"
      ]
     },
     "blood orange": {
      "name": "blood orange",
-     "rarity": 35,
-     "variants": [
-      "krvavy pomeranc",
-      "cerveny pomeranc"
-     ]
-    },
-    "grapefruit": {
-     "name": "grapefruit",
-     "rarity": 35,
-     "variants": [
-      "red grapefruit",
-      "grep",
-      "cerveny grep"
-     ]
-    },
-    "dragon fruit": {
-     "name": "dragon fruit",
      "rarity": 40,
      "variants": [
-      "pitaya",
-      "draci ovoce"
+      "krvavy pomeranc",
+      "krvavý pomeranč"
+     ]
+    },
+    "lingonberry": {
+     "name": "lingonberry",
+     "rarity": 50,
+     "variants": [
+      "cowberry"
+     ]
+    },
+    "rose hip": {
+     "name": "rose hip",
+     "rarity": 55,
+     "variants": [
+      "rosehip",
+      "sipek",
+      "šípek"
      ]
     },
     "lychee": {
      "name": "lychee",
-     "rarity": 40,
+     "rarity": 60,
      "variants": [
       "litchi",
-      "lici"
+      "lici",
+      "liči"
      ]
-    },
-    "chili pepper": {
-     "name": "chili pepper",
-     "rarity": 40,
-     "variants": [
-      "red pepper",
-      "chilli",
-      "chilli papricka",
-      "cervena paprika"
-     ]
-    },
-    "nectarine": {
-     "name": "nectarine",
-     "rarity": 45,
-     "variants": [
-      "nektarinka"
-     ]
-    },
-    "peach": {
-     "name": "peach",
-     "rarity": 45,
-     "variants": [
-      "broskev"
-     ]
-    },
-    "rambutan": {
-     "name": "rambutan",
-     "rarity": 50,
-     "variants": []
     },
     "goji berry": {
      "name": "goji berry",
-     "rarity": 50,
+     "rarity": 65,
      "variants": [
       "goji",
       "wolfberry",
       "kustovnice"
      ]
     },
-    "pear": {
-     "name": "pear",
-     "rarity": 50,
-     "variants": [
-      "red pear",
-      "hruska",
-      "cervena hruska"
-     ]
-    },
-    "guava": {
-     "name": "guava",
-     "rarity": 60,
-     "variants": [
-      "red guava",
-      "guave"
-     ]
-    },
-    "rose hip": {
-     "name": "rose hip",
-     "rarity": 60,
-     "variants": [
-      "rosehip",
-      "sipek"
-     ]
-    },
-    "lingonberry": {
-     "name": "lingonberry",
+    "rambutan": {
+     "name": "rambutan",
      "rarity": 70,
+     "variants": []
+    },
+    "red grape": {
+     "name": "red grape",
+     "rarity": 75,
      "variants": [
-      "klikva"
+      "red grapes",
+      "cervene hrozny",
+      "červené hrozny"
      ]
     },
-    "rowan": {
-     "name": "rowan",
-     "rarity": 70,
-     "variants": [
-      "rowanberry",
-      "jerabina"
-     ]
-    },
-    "mulberry": {
-     "name": "mulberry",
-     "rarity": 70,
-     "variants": [
-      "red mulberry",
-      "moruse",
-      "cervena moruse"
-     ]
-    },
-    "prickly pear": {
-     "name": "prickly pear",
+    "dragon fruit": {
+     "name": "dragon fruit",
      "rarity": 80,
      "variants": [
-      "cactus fruit",
-      "opuncie"
-     ]
-    },
-    "tamarillo": {
-     "name": "tamarillo",
-     "rarity": 80,
-     "variants": [
-      "tree tomato"
+      "pitaya",
+      "draci ovoce",
+      "dračí ovoce"
      ]
     },
     "acerola": {
@@ -1992,709 +1558,549 @@
       "barbados cherry"
      ]
     },
-    "miracle fruit": {
-     "name": "miracle fruit",
+    "tamarillo": {
+     "name": "tamarillo",
      "rarity": 90,
      "variants": [
-      "miracle berry",
-      "zazracne ovoce"
+      "tree tomato",
+      "rajcenka",
+      "rajčenka"
      ]
     },
-    "cornelian cherry": {
-     "name": "cornelian cherry",
-     "rarity": 90,
-     "variants": [
-      "drin"
-     ]
-    },
-    "hawthorn": {
-     "name": "hawthorn",
+    "rowanberry": {
+     "name": "rowanberry",
      "rarity": 95,
      "variants": [
-      "haw",
+      "rowan",
+      "jerabina",
+      "jeřabina"
+     ]
+    },
+    "miracle fruit": {
+     "name": "miracle fruit",
+     "rarity": 95,
+     "variants": [
+      "miracle berry"
+     ]
+    },
+    "hawthorn berry": {
+     "name": "hawthorn berry",
+     "rarity": 100,
+     "variants": [
+      "hawthorn",
       "hloh"
      ]
     }
    },
    "aliases": {
     "apple": "apple",
-    "red apple": "apple",
     "jablko": "apple",
+    "red apple": "apple",
     "cervene jablko": "apple",
     "strawberry": "strawberry",
     "jahoda": "strawberry",
     "cherry": "cherry",
     "tresen": "cherry",
-    "visen": "cherry",
     "raspberry": "raspberry",
     "malina": "raspberry",
     "watermelon": "watermelon",
+    "vodni meloun": "watermelon",
     "meloun": "watermelon",
-    "cerveny meloun": "watermelon",
-    "tomato": "tomato",
-    "rajce": "tomato",
-    "redcurrant": "redcurrant",
-    "red currant": "redcurrant",
-    "rybiz": "redcurrant",
-    "cerveny rybiz": "redcurrant",
-    "cranberry": "cranberry",
-    "brusinka": "cranberry",
     "pomegranate": "pomegranate",
     "granatove jablko": "pomegranate",
-    "grape": "grape",
-    "red grape": "grape",
-    "hrozno": "grape",
-    "hrozen": "grape",
-    "cerveny hrozen": "grape",
-    "plum": "plum",
-    "red plum": "plum",
-    "svestka": "plum",
-    "bluma": "plum",
+    "cranberry": "cranberry",
+    "klikva": "cranberry",
+    "brusinka": "cranberry",
+    "redcurrant": "redcurrant",
+    "red currant": "redcurrant",
+    "cerveny rybiz": "redcurrant",
+    "rybiz": "redcurrant",
+    "tomato": "tomato",
+    "rajce": "tomato",
     "blood orange": "blood orange",
     "krvavy pomeranc": "blood orange",
-    "cerveny pomeranc": "blood orange",
-    "grapefruit": "grapefruit",
-    "red grapefruit": "grapefruit",
-    "grep": "grapefruit",
-    "cerveny grep": "grapefruit",
-    "dragon fruit": "dragon fruit",
-    "pitaya": "dragon fruit",
-    "draci ovoce": "dragon fruit",
+    "lingonberry": "lingonberry",
+    "cowberry": "lingonberry",
+    "rose hip": "rose hip",
+    "rosehip": "rose hip",
+    "sipek": "rose hip",
     "lychee": "lychee",
     "litchi": "lychee",
     "lici": "lychee",
-    "chili pepper": "chili pepper",
-    "red pepper": "chili pepper",
-    "chilli": "chili pepper",
-    "chilli papricka": "chili pepper",
-    "cervena paprika": "chili pepper",
-    "nectarine": "nectarine",
-    "nektarinka": "nectarine",
-    "peach": "peach",
-    "broskev": "peach",
-    "rambutan": "rambutan",
     "goji berry": "goji berry",
     "goji": "goji berry",
     "wolfberry": "goji berry",
     "kustovnice": "goji berry",
-    "pear": "pear",
-    "red pear": "pear",
-    "hruska": "pear",
-    "cervena hruska": "pear",
-    "guava": "guava",
-    "red guava": "guava",
-    "guave": "guava",
-    "rose hip": "rose hip",
-    "rosehip": "rose hip",
-    "sipek": "rose hip",
-    "lingonberry": "lingonberry",
-    "klikva": "lingonberry",
-    "rowan": "rowan",
-    "rowanberry": "rowan",
-    "jerabina": "rowan",
-    "mulberry": "mulberry",
-    "red mulberry": "mulberry",
-    "moruse": "mulberry",
-    "cervena moruse": "mulberry",
-    "prickly pear": "prickly pear",
-    "cactus fruit": "prickly pear",
-    "opuncie": "prickly pear",
-    "tamarillo": "tamarillo",
-    "tree tomato": "tamarillo",
+    "rambutan": "rambutan",
+    "red grape": "red grape",
+    "cervene hrozny": "red grape",
+    "dragon fruit": "dragon fruit",
+    "pitaya": "dragon fruit",
+    "draci ovoce": "dragon fruit",
     "acerola": "acerola",
     "barbados cherry": "acerola",
+    "tamarillo": "tamarillo",
+    "tree tomato": "tamarillo",
+    "rajcenka": "tamarillo",
+    "rowanberry": "rowanberry",
+    "rowan": "rowanberry",
+    "jerabina": "rowanberry",
     "miracle fruit": "miracle fruit",
     "miracle berry": "miracle fruit",
-    "zazracne ovoce": "miracle fruit",
-    "cornelian cherry": "cornelian cherry",
-    "drin": "cornelian cherry",
-    "hawthorn": "hawthorn",
-    "haw": "hawthorn",
-    "hloh": "hawthorn"
+    "hawthorn berry": "hawthorn berry",
+    "hawthorn": "hawthorn berry",
+    "hloh": "hawthorn berry"
    }
   },
   "g01q6": {
    "question": "Name a sport played with a ball",
    "model": "gemini-pro",
    "usage": {
-    "input": 332,
-    "output": 2438
+    "input": 415,
+    "output": 3301
    },
-   "costUSD": 0.02992,
+   "costUSD": 0.040442,
    "groups": {
-    "soccer": {
-     "name": "soccer",
+    "football": {
+     "name": "football",
      "rarity": 0,
      "variants": [
-      "football",
-      "fotbal"
+      "soccer",
+      "fotbal",
+      "kopaná"
      ]
     },
     "basketball": {
      "name": "basketball",
-     "rarity": 0,
+     "rarity": 5,
      "variants": [
       "basketbal",
-      "kosikova"
+      "košíková",
+      "basket"
      ]
     },
     "tenni": {
      "name": "tennis",
-     "rarity": 0,
+     "rarity": 5,
      "variants": [
       "tenis"
      ]
     },
     "volleyball": {
      "name": "volleyball",
-     "rarity": 0,
-     "variants": [
-      "volejbal"
-     ]
-    },
-    "baseball": {
-     "name": "baseball",
      "rarity": 10,
      "variants": [
-      "basebal"
+      "volejbal",
+      "odbíjená"
      ]
     },
     "golf": {
      "name": "golf",
      "rarity": 10,
+     "variants": []
+    },
+    "baseball": {
+     "name": "baseball",
+     "rarity": 15,
+     "variants": []
+    },
+    "table tenni": {
+     "name": "table tennis",
+     "rarity": 15,
      "variants": [
-      "golf"
+      "ping pong",
+      "stolní tenis"
      ]
     },
     "rugby": {
      "name": "rugby",
-     "rarity": 10,
+     "rarity": 20,
      "variants": [
       "ragby"
      ]
     },
     "american football": {
      "name": "american football",
-     "rarity": 10,
+     "rarity": 20,
      "variants": [
-      "americky fotbal"
-     ]
-    },
-    "table tenni": {
-     "name": "table tennis",
-     "rarity": 10,
-     "variants": [
-      "ping pong",
-      "stolni tenis"
+      "americký fotbal"
      ]
     },
     "handball": {
      "name": "handball",
-     "rarity": 10,
+     "rarity": 25,
      "variants": [
-      "hazena"
+      "házená"
      ]
     },
     "bowling": {
      "name": "bowling",
-     "rarity": 10,
-     "variants": [
-      "kuzelky"
-     ]
+     "rarity": 25,
+     "variants": []
     },
-    "water polo": {
-     "name": "water polo",
-     "rarity": 20,
+    "dodgeball": {
+     "name": "dodgeball",
+     "rarity": 30,
      "variants": [
-      "vodni polo"
+      "vybíjená"
      ]
     },
     "cricket": {
      "name": "cricket",
-     "rarity": 20,
+     "rarity": 30,
      "variants": [
       "kriket"
      ]
     },
-    "squash": {
-     "name": "squash",
-     "rarity": 20,
-     "variants": [
-      "squash"
-     ]
-    },
-    "dodgeball": {
-     "name": "dodgeball",
-     "rarity": 20,
-     "variants": [
-      "vybijena"
-     ]
-    },
     "floorball": {
      "name": "floorball",
-     "rarity": 20,
+     "rarity": 35,
      "variants": [
       "florbal"
      ]
     },
-    "billiard": {
-     "name": "billiards",
-     "rarity": 20,
+    "squash": {
+     "name": "squash",
+     "rarity": 35,
+     "variants": []
+    },
+    "water polo": {
+     "name": "water polo",
+     "rarity": 40,
      "variants": [
-      "pool",
-      "kulecnik"
+      "vodní pólo"
      ]
     },
-    "lacrosse": {
-     "name": "lacrosse",
-     "rarity": 30,
+    "pool": {
+     "name": "pool",
+     "rarity": 40,
      "variants": [
-      "lakros"
+      "kulečník",
+      "billiard",
+      "billiards"
      ]
     },
-    "field hockey": {
-     "name": "field hockey",
-     "rarity": 30,
+    "football tenni": {
+     "name": "football tennis",
+     "rarity": 40,
      "variants": [
-      "pozemni hokej"
+      "nohejbal"
+     ]
+    },
+    "beach volleyball": {
+     "name": "beach volleyball",
+     "rarity": 45,
+     "variants": [
+      "plážový volejbal",
+      "beach volejbal"
      ]
     },
     "softball": {
      "name": "softball",
-     "rarity": 30,
-     "variants": [
-      "softbal"
-     ]
-    },
-    "snooker": {
-     "name": "snooker",
-     "rarity": 30,
-     "variants": [
-      "snooker"
-     ]
+     "rarity": 45,
+     "variants": []
     },
     "petanque": {
      "name": "petanque",
-     "rarity": 30,
+     "rarity": 45,
      "variants": [
-      "petanque"
+      "pétanque",
+      "boules"
      ]
     },
-    "croquet": {
-     "name": "croquet",
-     "rarity": 30,
+    "field hockey": {
+     "name": "field hockey",
+     "rarity": 50,
      "variants": [
-      "kroket"
+      "pozemní hokej"
      ]
     },
     "futsal": {
      "name": "futsal",
-     "rarity": 30,
+     "rarity": 50,
      "variants": [
-      "futsal"
+      "sálová kopaná"
+     ]
+    },
+    "snooker": {
+     "name": "snooker",
+     "rarity": 55,
+     "variants": []
+    },
+    "lacrosse": {
+     "name": "lacrosse",
+     "rarity": 55,
+     "variants": [
+      "lakros"
      ]
     },
     "polo": {
      "name": "polo",
-     "rarity": 40,
+     "rarity": 60,
      "variants": [
-      "konske polo"
+      "koňské pólo"
      ]
     },
-    "racquetball": {
-     "name": "racquetball",
-     "rarity": 40,
+    "croquet": {
+     "name": "croquet",
+     "rarity": 60,
      "variants": [
-      "racquetball"
+      "kroket"
      ]
     },
     "padel": {
      "name": "padel",
-     "rarity": 40,
+     "rarity": 60,
+     "variants": []
+    },
+    "skittle": {
+     "name": "skittles",
+     "rarity": 65,
      "variants": [
-      "paddle tennis"
+      "kuželky"
      ]
     },
     "pickleball": {
      "name": "pickleball",
-     "rarity": 40,
-     "variants": [
-      "pickleball"
-     ]
+     "rarity": 65,
+     "variants": []
     },
-    "streetball": {
-     "name": "streetball",
-     "rarity": 40,
+    "footbag": {
+     "name": "footbag",
+     "rarity": 70,
      "variants": [
-      "streetball"
+      "hacky sack",
+      "hakisák"
      ]
     },
     "netball": {
      "name": "netball",
-     "rarity": 50,
+     "rarity": 70,
+     "variants": []
+    },
+    "kickball": {
+     "name": "kickball",
+     "rarity": 70,
+     "variants": []
+    },
+    "spikeball": {
+     "name": "spikeball",
+     "rarity": 75,
      "variants": [
-      "netball"
+      "roundnet"
+     ]
+    },
+    "racquetball": {
+     "name": "racquetball",
+     "rarity": 75,
+     "variants": [
+      "raketbal"
      ]
     },
     "bocce": {
      "name": "bocce",
-     "rarity": 50,
+     "rarity": 75,
      "variants": [
       "boccia"
      ]
     },
-    "wiffle ball": {
-     "name": "wiffle ball",
-     "rarity": 50,
+    "cycle ball": {
+     "name": "cycle ball",
+     "rarity": 80,
      "variants": [
-      "wiffle ball"
-     ]
-    },
-    "australian rules football": {
-     "name": "australian rules football",
-     "rarity": 50,
-     "variants": [
-      "australsky fotbal",
-      "aussie rules"
-     ]
-    },
-    "kickball": {
-     "name": "kickball",
-     "rarity": 50,
-     "variants": [
-      "kickball"
-     ]
-    },
-    "marble": {
-     "name": "marbles",
-     "rarity": 50,
-     "variants": [
-      "kulicky"
+      "kolová"
      ]
     },
     "korfball": {
      "name": "korfball",
-     "rarity": 60,
+     "rarity": 80,
      "variants": [
       "korfbal"
      ]
     },
-    "hurling": {
-     "name": "hurling",
-     "rarity": 60,
-     "variants": [
-      "hurling"
-     ]
-    },
-    "gaelic football": {
-     "name": "gaelic football",
-     "rarity": 60,
-     "variants": [
-      "gaelsky fotbal"
-     ]
+    "rounder": {
+     "name": "rounders",
+     "rarity": 80,
+     "variants": []
     },
     "bandy": {
      "name": "bandy",
-     "rarity": 60,
+     "rarity": 80,
      "variants": [
       "bandy hokej"
      ]
     },
-    "footvolley": {
-     "name": "footvolley",
-     "rarity": 60,
+    "gaelic football": {
+     "name": "gaelic football",
+     "rarity": 85,
      "variants": [
-      "footvolley"
+      "gaelský fotbal"
      ]
     },
-    "lawn bowl": {
-     "name": "lawn bowls",
-     "rarity": 60,
-     "variants": [
-      "bowls"
-     ]
+    "hurling": {
+     "name": "hurling",
+     "rarity": 85,
+     "variants": []
     },
     "tetherball": {
      "name": "tetherball",
-     "rarity": 60,
-     "variants": [
-      "tetherball"
-     ]
+     "rarity": 85,
+     "variants": []
     },
-    "sepak takraw": {
-     "name": "sepak takraw",
-     "rarity": 70,
+    "tball": {
+     "name": "t-ball",
+     "rarity": 90,
      "variants": [
-      "kick volleyball"
-     ]
-    },
-    "slamball": {
-     "name": "slamball",
-     "rarity": 70,
-     "variants": [
-      "slamball"
+      "teeball"
      ]
     },
     "goalball": {
      "name": "goalball",
-     "rarity": 70,
+     "rarity": 90,
+     "variants": []
+    },
+    "pelota": {
+     "name": "pelota",
+     "rarity": 90,
      "variants": [
-      "goalball"
+      "baskická pelota"
      ]
     },
-    "kinball": {
-     "name": "kin-ball",
-     "rarity": 70,
-     "variants": [
-      "kin-ball"
-     ]
+    "wiffle ball": {
+     "name": "wiffle ball",
+     "rarity": 95,
+     "variants": []
     },
-    "rounder": {
-     "name": "rounders",
-     "rarity": 70,
+    "underwater rugby": {
+     "name": "underwater rugby",
+     "rarity": 95,
      "variants": [
-      "rounders"
-     ]
-    },
-    "wallball": {
-     "name": "wallball",
-     "rarity": 70,
-     "variants": [
-      "wallball"
-     ]
-    },
-    "cycle ball": {
-     "name": "cycle ball",
-     "rarity": 70,
-     "variants": [
-      "radball",
-      "kolova"
-     ]
-    },
-    "tchoukball": {
-     "name": "tchoukball",
-     "rarity": 80,
-     "variants": [
-      "tchoukball"
-     ]
-    },
-    "bossaball": {
-     "name": "bossaball",
-     "rarity": 80,
-     "variants": [
-      "bossaball"
-     ]
-    },
-    "pesapallo": {
-     "name": "pesapallo",
-     "rarity": 80,
-     "variants": [
-      "pesapallo"
-     ]
-    },
-    "jai alai": {
-     "name": "jai alai",
-     "rarity": 80,
-     "variants": [
-      "jai alai"
+      "podvodní ragby"
      ]
     },
     "fistball": {
      "name": "fistball",
-     "rarity": 80,
+     "rarity": 95,
      "variants": [
       "faustbal"
      ]
     },
-    "underwater rugby": {
-     "name": "underwater rugby",
-     "rarity": 80,
-     "variants": [
-      "podvodni ragby"
-     ]
+    "slamball": {
+     "name": "slamball",
+     "rarity": 95,
+     "variants": []
     },
-    "skittle": {
-     "name": "skittles",
-     "rarity": 80,
-     "variants": [
-      "skittles"
-     ]
-    },
-    "cycle polo": {
-     "name": "cycle polo",
-     "rarity": 80,
-     "variants": [
-      "bicycle polo",
-      "kolopolo"
-     ]
-    },
-    "broomball": {
-     "name": "broomball",
-     "rarity": 80,
-     "variants": [
-      "broomball"
-     ]
-    },
-    "horseball": {
-     "name": "horseball",
-     "rarity": 90,
-     "variants": [
-      "horseball"
-     ]
-    },
-    "underwater football": {
-     "name": "underwater football",
-     "rarity": 90,
-     "variants": [
-      "podvodni fotbal"
-     ]
-    },
-    "stoolball": {
-     "name": "stoolball",
-     "rarity": 90,
-     "variants": [
-      "stoolball"
-     ]
-    },
-    "snookball": {
-     "name": "snookball",
-     "rarity": 90,
-     "variants": [
-      "snookball"
-     ]
-    },
-    "swamp football": {
-     "name": "swamp football",
-     "rarity": 90,
-     "variants": [
-      "bahenni fotbal"
-     ]
-    },
-    "polocrosse": {
-     "name": "polocrosse",
-     "rarity": 90,
-     "variants": [
-      "polocrosse"
-     ]
+    "bossaball": {
+     "name": "bossaball",
+     "rarity": 100,
+     "variants": []
     }
    },
    "aliases": {
-    "soccer": "soccer",
-    "football": "soccer",
-    "fotbal": "soccer",
+    "football": "football",
+    "soccer": "football",
+    "fotbal": "football",
+    "kopana": "football",
     "basketball": "basketball",
     "basketbal": "basketball",
     "kosikova": "basketball",
+    "basket": "basketball",
     "tenni": "tenni",
     "teni": "tenni",
     "volleyball": "volleyball",
     "volejbal": "volleyball",
-    "baseball": "baseball",
-    "basebal": "baseball",
+    "odbijena": "volleyball",
     "golf": "golf",
+    "baseball": "baseball",
+    "table tenni": "table tenni",
+    "ping pong": "table tenni",
+    "stolni teni": "table tenni",
     "rugby": "rugby",
     "ragby": "rugby",
     "american football": "american football",
     "americky fotbal": "american football",
-    "table tenni": "table tenni",
-    "ping pong": "table tenni",
-    "stolni teni": "table tenni",
     "handball": "handball",
     "hazena": "handball",
     "bowling": "bowling",
-    "kuzelky": "bowling",
-    "water polo": "water polo",
-    "vodni polo": "water polo",
-    "cricket": "cricket",
-    "kriket": "cricket",
-    "squash": "squash",
     "dodgeball": "dodgeball",
     "vybijena": "dodgeball",
+    "cricket": "cricket",
+    "kriket": "cricket",
     "floorball": "floorball",
     "florbal": "floorball",
-    "billiard": "billiard",
-    "pool": "billiard",
-    "kulecnik": "billiard",
-    "lacrosse": "lacrosse",
-    "lakro": "lacrosse",
+    "squash": "squash",
+    "water polo": "water polo",
+    "vodni polo": "water polo",
+    "pool": "pool",
+    "kulecnik": "pool",
+    "billiard": "pool",
+    "football tenni": "football tenni",
+    "nohejbal": "football tenni",
+    "beach volleyball": "beach volleyball",
+    "plazovy volejbal": "beach volleyball",
+    "beach volejbal": "beach volleyball",
+    "softball": "softball",
+    "petanque": "petanque",
+    "boule": "petanque",
     "field hockey": "field hockey",
     "pozemni hokej": "field hockey",
-    "softball": "softball",
-    "softbal": "softball",
-    "snooker": "snooker",
-    "petanque": "petanque",
-    "croquet": "croquet",
-    "kroket": "croquet",
     "futsal": "futsal",
+    "salova kopana": "futsal",
+    "snooker": "snooker",
+    "lacrosse": "lacrosse",
+    "lakro": "lacrosse",
     "polo": "polo",
     "konske polo": "polo",
-    "racquetball": "racquetball",
+    "croquet": "croquet",
+    "kroket": "croquet",
     "padel": "padel",
-    "paddle tenni": "padel",
+    "skittle": "skittle",
+    "kuzelky": "skittle",
     "pickleball": "pickleball",
-    "streetball": "streetball",
+    "footbag": "footbag",
+    "hacky sack": "footbag",
+    "hakisak": "footbag",
     "netball": "netball",
+    "kickball": "kickball",
+    "spikeball": "spikeball",
+    "roundnet": "spikeball",
+    "racquetball": "racquetball",
+    "raketbal": "racquetball",
     "bocce": "bocce",
     "boccia": "bocce",
-    "wiffle ball": "wiffle ball",
-    "australian rules football": "australian rules football",
-    "australsky fotbal": "australian rules football",
-    "aussie rule": "australian rules football",
-    "kickball": "kickball",
-    "marble": "marble",
-    "kulicky": "marble",
+    "cycle ball": "cycle ball",
+    "kolova": "cycle ball",
     "korfball": "korfball",
     "korfbal": "korfball",
-    "hurling": "hurling",
-    "gaelic football": "gaelic football",
-    "gaelsky fotbal": "gaelic football",
+    "rounder": "rounder",
     "bandy": "bandy",
     "bandy hokej": "bandy",
-    "footvolley": "footvolley",
-    "lawn bowl": "lawn bowl",
-    "bowl": "lawn bowl",
+    "gaelic football": "gaelic football",
+    "gaelsky fotbal": "gaelic football",
+    "hurling": "hurling",
     "tetherball": "tetherball",
-    "sepak takraw": "sepak takraw",
-    "kick volleyball": "sepak takraw",
-    "slamball": "slamball",
+    "tball": "tball",
+    "teeball": "tball",
     "goalball": "goalball",
-    "kinball": "kinball",
-    "rounder": "rounder",
-    "wallball": "wallball",
-    "cycle ball": "cycle ball",
-    "radball": "cycle ball",
-    "kolova": "cycle ball",
-    "tchoukball": "tchoukball",
-    "bossaball": "bossaball",
-    "pesapallo": "pesapallo",
-    "jai alai": "jai alai",
-    "fistball": "fistball",
-    "faustbal": "fistball",
+    "pelota": "pelota",
+    "baskicka pelota": "pelota",
+    "wiffle ball": "wiffle ball",
     "underwater rugby": "underwater rugby",
     "podvodni ragby": "underwater rugby",
-    "skittle": "skittle",
-    "cycle polo": "cycle polo",
-    "bicycle polo": "cycle polo",
-    "kolopolo": "cycle polo",
-    "broomball": "broomball",
-    "horseball": "horseball",
-    "underwater football": "underwater football",
-    "podvodni fotbal": "underwater football",
-    "stoolball": "stoolball",
-    "snookball": "snookball",
-    "swamp football": "swamp football",
-    "bahenni fotbal": "swamp football",
-    "polocrosse": "polocrosse"
+    "fistball": "fistball",
+    "faustbal": "fistball",
+    "slamball": "slamball",
+    "bossaball": "bossaball"
    }
   },
   "g01q3": {
    "question": "Name something you find in a kitchen",
    "model": "gemini-pro",
    "usage": {
-    "input": 332,
-    "output": 3543
+    "input": 415,
+    "output": 4013
    },
-   "costUSD": 0.04318,
+   "costUSD": 0.048986,
    "groups": {
     "refrigerator": {
      "name": "refrigerator",
@@ -2702,7 +2108,14 @@
      "variants": [
       "fridge",
       "lednice",
-      "chladnička"
+      "chladnicka"
+     ]
+    },
+    "oven": {
+     "name": "oven",
+     "rarity": 0,
+     "variants": [
+      "trouba"
      ]
     },
     "stove": {
@@ -2710,23 +2123,8 @@
      "rarity": 0,
      "variants": [
       "cooker",
-      "sporák",
-      "vařič"
-     ]
-    },
-    "oven": {
-     "name": "oven",
-     "rarity": 0,
-     "variants": [
-      "trouba",
-      "pečicí trouba"
-     ]
-    },
-    "sink": {
-     "name": "sink",
-     "rarity": 0,
-     "variants": [
-      "dřez"
+      "sporak",
+      "kamna"
      ]
     },
     "microwave": {
@@ -2734,93 +2132,113 @@
      "rarity": 5,
      "variants": [
       "mikrovlnka",
-      "mikrovlnná trouba"
+      "mikrovlnna trouba"
      ]
     },
     "dishwasher": {
      "name": "dishwasher",
+     "rarity": 10,
+     "variants": [
+      "mycka",
+      "mycka nadobi"
+     ]
+    },
+    "sink": {
+     "name": "sink",
      "rarity": 5,
      "variants": [
-      "myčka",
-      "myčka nádobí"
+      "drez",
+      "umyvadlo"
      ]
     },
     "knife": {
      "name": "knife",
-     "rarity": 5,
+     "rarity": 0,
      "variants": [
-      "nůž"
-     ]
-    },
-    "pot": {
-     "name": "pot",
-     "rarity": 10,
-     "variants": [
-      "hrnec"
-     ]
-    },
-    "pan": {
-     "name": "pan",
-     "rarity": 10,
-     "variants": [
-      "frying pan",
-      "skillet",
-      "pánev",
-      "pánvička"
-     ]
-    },
-    "plate": {
-     "name": "plate",
-     "rarity": 10,
-     "variants": [
-      "talíř"
+      "nuz"
      ]
     },
     "fork": {
      "name": "fork",
-     "rarity": 10,
+     "rarity": 5,
      "variants": [
-      "vidlička"
+      "vidlicka"
      ]
     },
     "spoon": {
      "name": "spoon",
-     "rarity": 10,
+     "rarity": 5,
      "variants": [
-      "lžíce",
-      "polévková lžíce"
+      "lzice",
+      "lzicka"
      ]
     },
-    "glass": {
-     "name": "glass",
+    "plate": {
+     "name": "plate",
+     "rarity": 5,
+     "variants": [
+      "talir"
+     ]
+    },
+    "bowl": {
+     "name": "bowl",
      "rarity": 10,
      "variants": [
-      "sklenička",
-      "sklenice"
+      "miska",
+      "misa"
      ]
     },
     "cup": {
      "name": "cup",
      "rarity": 10,
      "variants": [
+      "mug",
       "hrnek",
-      "kelímek"
+      "salek"
      ]
     },
-    "bowl": {
-     "name": "bowl",
-     "rarity": 15,
+    "glass": {
+     "name": "glass",
+     "rarity": 10,
      "variants": [
-      "miska",
-      "mísa"
+      "sklenice",
+      "sklenicka"
      ]
     },
-    "mug": {
-     "name": "mug",
+    "pot": {
+     "name": "pot",
+     "rarity": 5,
+     "variants": [
+      "hrnec"
+     ]
+    },
+    "pan": {
+     "name": "pan",
+     "rarity": 5,
+     "variants": [
+      "frying pan",
+      "skillet",
+      "panev",
+      "panvicka"
+     ]
+    },
+    "cutting board": {
+     "name": "cutting board",
      "rarity": 15,
      "variants": [
-      "hrníček",
-      "koflík"
+      "chopping board",
+      "prkenko",
+      "krajeci deska"
+     ]
+    },
+    "counter": {
+     "name": "counter",
+     "rarity": 10,
+     "variants": [
+      "countertop",
+      "worktop",
+      "linka",
+      "kuchynska linka"
      ]
     },
     "cabinet": {
@@ -2828,17 +2246,16 @@
      "rarity": 15,
      "variants": [
       "cupboard",
-      "skříňka",
-      "kuchyňská linka"
+      "skrinka",
+      "kredenc"
      ]
     },
-    "counter": {
-     "name": "counter",
-     "rarity": 15,
+    "drawer": {
+     "name": "drawer",
+     "rarity": 20,
      "variants": [
-      "countertop",
-      "pracovní deska",
-      "linka"
+      "suplik",
+      "zasuvka"
      ]
     },
     "trash can": {
@@ -2847,113 +2264,85 @@
      "variants": [
       "bin",
       "garbage can",
-      "odpadkový koš",
-      "koš"
+      "odpadkovy kos",
+      "kos"
      ]
     },
     "toaster": {
      "name": "toaster",
      "rarity": 15,
      "variants": [
-      "topinkovač"
+      "topinkovac",
+      "toustovac"
      ]
     },
     "kettle": {
      "name": "kettle",
-     "rarity": 15,
-     "variants": [
-      "rychlovarná konvice",
-      "konvice"
-     ]
-    },
-    "blender": {
-     "name": "blender",
      "rarity": 20,
      "variants": [
-      "mixér"
+      "rychlovarna konvice",
+      "konvice"
      ]
     },
     "coffee maker": {
      "name": "coffee maker",
      "rarity": 20,
      "variants": [
-      "coffee machine",
-      "kávovar"
+      "kavovar",
+      "presovac"
      ]
     },
-    "faucet": {
-     "name": "faucet",
-     "rarity": 20,
+    "blender": {
+     "name": "blender",
+     "rarity": 30,
      "variants": [
-      "tap",
-      "kohoutek",
-      "vodovodní baterie"
+      "mixer",
+      "stolarni mixer"
      ]
     },
-    "food": {
-     "name": "food",
-     "rarity": 20,
+    "food processor": {
+     "name": "food processor",
+     "rarity": 40,
      "variants": [
-      "jídlo",
-      "potraviny"
-     ]
-    },
-    "spice": {
-     "name": "spices",
-     "rarity": 20,
-     "variants": [
-      "koření"
-     ]
-    },
-    "salt": {
-     "name": "salt",
-     "rarity": 20,
-     "variants": [
-      "sůl"
-     ]
-    },
-    "pepper": {
-     "name": "pepper",
-     "rarity": 20,
-     "variants": [
-      "pepř"
-     ]
-    },
-    "cutting board": {
-     "name": "cutting board",
-     "rarity": 20,
-     "variants": [
-      "chopping board",
-      "prkénko"
-     ]
-    },
-    "wooden spoon": {
-     "name": "wooden spoon",
-     "rarity": 20,
-     "variants": [
-      "vařečka"
+      "kuchynsky robot",
+      "robot"
      ]
     },
     "spatula": {
      "name": "spatula",
-     "rarity": 25,
+     "rarity": 30,
      "variants": [
-      "obracečka"
+      "obracetka",
+      "sterka"
      ]
     },
     "whisk": {
      "name": "whisk",
-     "rarity": 25,
+     "rarity": 35,
      "variants": [
       "metla",
-      "metlička"
+      "slehac"
      ]
     },
     "ladle": {
      "name": "ladle",
-     "rarity": 25,
+     "rarity": 30,
      "variants": [
-      "naběračka"
+      "naberacka"
+     ]
+    },
+    "tong": {
+     "name": "tongs",
+     "rarity": 40,
+     "variants": [
+      "kleste"
+     ]
+    },
+    "peeler": {
+     "name": "peeler",
+     "rarity": 35,
+     "variants": [
+      "skrabka"
      ]
     },
     "grater": {
@@ -2963,457 +2352,610 @@
       "struhadlo"
      ]
     },
-    "peeler": {
-     "name": "peeler",
-     "rarity": 25,
+    "can opener": {
+     "name": "can opener",
+     "rarity": 30,
      "variants": [
-      "škrabka"
+      "otvirak na konzervy"
      ]
     },
     "colander": {
      "name": "colander",
-     "rarity": 25,
+     "rarity": 30,
      "variants": [
       "strainer",
-      "cedník"
+      "cednik",
+      "sitko"
      ]
     },
-    "can opener": {
-     "name": "can opener",
-     "rarity": 25,
+    "faucet": {
+     "name": "faucet",
+     "rarity": 15,
      "variants": [
-      "otvírák na konzervy"
-     ]
-    },
-    "baking sheet": {
-     "name": "baking sheet",
-     "rarity": 25,
-     "variants": [
-      "tray",
-      "plech",
-      "plech na pečení"
+      "tap",
+      "kohoutek",
+      "baterie"
      ]
     },
     "towel": {
      "name": "towel",
-     "rarity": 25,
+     "rarity": 20,
      "variants": [
       "dish towel",
       "tea towel",
-      "utěrka"
+      "uterka",
+      "rucnik"
      ]
     },
     "sponge": {
      "name": "sponge",
+     "rarity": 20,
+     "variants": [
+      "houba",
+      "houbicka"
+     ]
+    },
+    "oven mitt": {
+     "name": "oven mitt",
      "rarity": 25,
      "variants": [
-      "houbička"
-     ]
-    },
-    "dish soap": {
-     "name": "dish soap",
-     "rarity": 25,
-     "variants": [
-      "jar",
-      "mycí prostředek"
-     ]
-    },
-    "paper towel": {
-     "name": "paper towels",
-     "rarity": 25,
-     "variants": [
-      "papírové utěrky",
-      "kuchyňské utěrky"
-     ]
-    },
-    "freezer": {
-     "name": "freezer",
-     "rarity": 25,
-     "variants": [
-      "mrazák"
-     ]
-    },
-    "food processor": {
-     "name": "food processor",
-     "rarity": 30,
-     "variants": [
-      "kuchyňský robot"
-     ]
-    },
-    "island": {
-     "name": "island",
-     "rarity": 30,
-     "variants": [
-      "kuchyňský ostrůvek"
-     ]
-    },
-    "pantry": {
-     "name": "pantry",
-     "rarity": 30,
-     "variants": [
-      "spíž",
-      "komora"
-     ]
-    },
-    "table": {
-     "name": "table",
-     "rarity": 30,
-     "variants": [
-      "stůl"
-     ]
-    },
-    "chair": {
-     "name": "chair",
-     "rarity": 30,
-     "variants": [
-      "židle"
-     ]
-    },
-    "teaspoon": {
-     "name": "teaspoon",
-     "rarity": 30,
-     "variants": [
-      "lžička",
-      "čajová lžička"
-     ]
-    },
-    "tong": {
-     "name": "tongs",
-     "rarity": 30,
-     "variants": [
-      "kleště"
-     ]
-    },
-    "rolling pin": {
-     "name": "rolling pin",
-     "rarity": 30,
-     "variants": [
-      "váleček"
-     ]
-    },
-    "corkscrew": {
-     "name": "corkscrew",
-     "rarity": 30,
-     "variants": [
-      "bottle opener",
-      "vývrtka",
-      "otvírák"
-     ]
-    },
-    "kitchen shear": {
-     "name": "kitchen shears",
-     "rarity": 30,
-     "variants": [
-      "scissors",
-      "nůžky",
-      "kuchyňské nůžky"
-     ]
-    },
-    "scale": {
-     "name": "scale",
-     "rarity": 30,
-     "variants": [
-      "váha",
-      "kuchyňská váha"
-     ]
-    },
-    "wine glass": {
-     "name": "wine glass",
-     "rarity": 30,
-     "variants": [
-      "sklenice na víno"
+      "potholder",
+      "chnapka",
+      "rukavice"
      ]
     },
     "apron": {
      "name": "apron",
      "rarity": 30,
      "variants": [
-      "zástěra"
+      "zastera"
+     ]
+    },
+    "food": {
+     "name": "food",
+     "rarity": 5,
+     "variants": [
+      "jidlo",
+      "potraviny"
+     ]
+    },
+    "spice": {
+     "name": "spices",
+     "rarity": 15,
+     "variants": [
+      "koreni"
+     ]
+    },
+    "salt": {
+     "name": "salt",
+     "rarity": 10,
+     "variants": [
+      "sul"
+     ]
+    },
+    "pepper": {
+     "name": "pepper",
+     "rarity": 10,
+     "variants": [
+      "pepr"
+     ]
+    },
+    "sugar": {
+     "name": "sugar",
+     "rarity": 15,
+     "variants": [
+      "cukr"
+     ]
+    },
+    "flour": {
+     "name": "flour",
+     "rarity": 20,
+     "variants": [
+      "mouka"
+     ]
+    },
+    "oil": {
+     "name": "oil",
+     "rarity": 20,
+     "variants": [
+      "olej"
+     ]
+    },
+    "coffee": {
+     "name": "coffee",
+     "rarity": 15,
+     "variants": [
+      "kava",
+      "kafe"
+     ]
+    },
+    "tea": {
+     "name": "tea",
+     "rarity": 15,
+     "variants": [
+      "caj"
+     ]
+    },
+    "bread": {
+     "name": "bread",
+     "rarity": 15,
+     "variants": [
+      "chleb",
+      "chleba"
+     ]
+    },
+    "fruit": {
+     "name": "fruit",
+     "rarity": 20,
+     "variants": [
+      "ovoce"
+     ]
+    },
+    "vegetable": {
+     "name": "vegetables",
+     "rarity": 20,
+     "variants": [
+      "zelenina"
+     ]
+    },
+    "meat": {
+     "name": "meat",
+     "rarity": 25,
+     "variants": [
+      "maso"
+     ]
+    },
+    "milk": {
+     "name": "milk",
+     "rarity": 20,
+     "variants": [
+      "mleko"
+     ]
+    },
+    "butter": {
+     "name": "butter",
+     "rarity": 20,
+     "variants": [
+      "maslo"
+     ]
+    },
+    "cheese": {
+     "name": "cheese",
+     "rarity": 25,
+     "variants": [
+      "syr"
+     ]
+    },
+    "egg": {
+     "name": "egg",
+     "rarity": 20,
+     "variants": [
+      "eggs",
+      "vajicko",
+      "vejce"
+     ]
+    },
+    "pasta": {
+     "name": "pasta",
+     "rarity": 25,
+     "variants": [
+      "testoviny"
+     ]
+    },
+    "rice": {
+     "name": "rice",
+     "rarity": 25,
+     "variants": [
+      "ryze"
+     ]
+    },
+    "wine": {
+     "name": "wine",
+     "rarity": 30,
+     "variants": [
+      "vino"
      ]
     },
     "tupperware": {
      "name": "tupperware",
-     "rarity": 30,
+     "rarity": 25,
      "variants": [
       "container",
-      "krabička",
-      "dóza"
+      "krabicka",
+      "doza"
      ]
     },
-    "measuring cup": {
-     "name": "measuring cup",
-     "rarity": 35,
+    "jar": {
+     "name": "jar",
+     "rarity": 30,
      "variants": [
-      "odměrka"
+      "zavarovacka"
      ]
     },
-    "pitcher": {
-     "name": "pitcher",
-     "rarity": 35,
-     "variants": [
-      "jug",
-      "džbán"
-     ]
-    },
-    "casserole dish": {
-     "name": "casserole dish",
-     "rarity": 40,
-     "variants": [
-      "zapékací mísa"
-     ]
-    },
-    "wok": {
-     "name": "wok",
-     "rarity": 40,
-     "variants": [
-      "wok pánev"
-     ]
-    },
-    "garlic press": {
-     "name": "garlic press",
-     "rarity": 40,
-     "variants": [
-      "lis na česnek"
-     ]
-    },
-    "waffle iron": {
-     "name": "waffle iron",
-     "rarity": 40,
-     "variants": [
-      "vaflovač"
-     ]
-    },
-    "air fryer": {
-     "name": "air fryer",
-     "rarity": 40,
-     "variants": [
-      "horkovzdušná fritéza"
-     ]
-    },
-    "saucer": {
-     "name": "saucer",
-     "rarity": 40,
-     "variants": [
-      "podšálek"
-     ]
-    },
-    "aluminum foil": {
-     "name": "aluminum foil",
-     "rarity": 40,
-     "variants": [
-      "tin foil",
-      "alobal"
-     ]
-    },
-    "baking paper": {
-     "name": "baking paper",
-     "rarity": 40,
-     "variants": [
-      "parchment paper",
-      "pečicí papír"
-     ]
-    },
-    "cake pan": {
-     "name": "cake pan",
+    "breadbox": {
+     "name": "breadbox",
      "rarity": 45,
      "variants": [
-      "forma na dort"
-     ]
-    },
-    "rice cooker": {
-     "name": "rice cooker",
-     "rarity": 45,
-     "variants": [
-      "rýžovar"
-     ]
-    },
-    "juicer": {
-     "name": "juicer",
-     "rarity": 45,
-     "variants": [
-      "odšťavňovač"
-     ]
-    },
-    "cling film": {
-     "name": "cling film",
-     "rarity": 45,
-     "variants": [
-      "plastic wrap",
-      "potravinářská fólie"
-     ]
-    },
-    "slow cooker": {
-     "name": "slow cooker",
-     "rarity": 50,
-     "variants": [
-      "pomalý hrnec"
-     ]
-    },
-    "deep fryer": {
-     "name": "deep fryer",
-     "rarity": 50,
-     "variants": [
-      "fritéza"
-     ]
-    },
-    "panini press": {
-     "name": "panini press",
-     "rarity": 50,
-     "variants": [
-      "sandwich maker",
-      "sendvičovač"
-     ]
-    },
-    "muffin tin": {
-     "name": "muffin tin",
-     "rarity": 50,
-     "variants": [
-      "forma na muffiny"
-     ]
-    },
-    "measuring spoon": {
-     "name": "measuring spoon",
-     "rarity": 50,
-     "variants": [
-      "odměrná lžíce"
-     ]
-    },
-    "pizza cutter": {
-     "name": "pizza cutter",
-     "rarity": 50,
-     "variants": [
-      "kráječ na pizzu"
-     ]
-    },
-    "ice cream scoop": {
-     "name": "ice cream scoop",
-     "rarity": 50,
-     "variants": [
-      "naběračka na zmrzlinu"
-     ]
-    },
-    "potato masher": {
-     "name": "potato masher",
-     "rarity": 50,
-     "variants": [
-      "šťouchadlo na brambory"
-     ]
-    },
-    "meat mallet": {
-     "name": "meat mallet",
-     "rarity": 50,
-     "variants": [
-      "palička na maso"
-     ]
-    },
-    "ice cube tray": {
-     "name": "ice cube tray",
-     "rarity": 50,
-     "variants": [
-      "tvořítko na led"
+      "chlebnik"
      ]
     },
     "spice rack": {
      "name": "spice rack",
-     "rarity": 55,
+     "rarity": 40,
      "variants": [
-      "kořenka",
-      "polička na koření"
+      "korenka",
+      "policka na koreni"
      ]
     },
-    "bread maker": {
-     "name": "bread maker",
+    "waffle maker": {
+     "name": "waffle maker",
+     "rarity": 50,
+     "variants": [
+      "vaflovac"
+     ]
+    },
+    "air fryer": {
+     "name": "air fryer",
+     "rarity": 45,
+     "variants": [
+      "horkovzdusna friteza",
+      "friteza"
+     ]
+    },
+    "slow cooker": {
+     "name": "slow cooker",
      "rarity": 60,
      "variants": [
-      "pekárna na chleba"
+      "crockpot",
+      "pomaly hrnec"
+     ]
+    },
+    "baking sheet": {
+     "name": "baking sheet",
+     "rarity": 30,
+     "variants": [
+      "baking tray",
+      "plech",
+      "plech na peceni"
+     ]
+    },
+    "roasting pan": {
+     "name": "roasting pan",
+     "rarity": 35,
+     "variants": [
+      "pekac"
+     ]
+    },
+    "wok": {
+     "name": "wok",
+     "rarity": 45,
+     "variants": [
+      "panva wok"
      ]
     },
     "dutch oven": {
      "name": "dutch oven",
      "rarity": 60,
      "variants": [
-      "litinový hrnec"
+      "litinovy hrnec"
+     ]
+    },
+    "measuring cup": {
+     "name": "measuring cup",
+     "rarity": 35,
+     "variants": [
+      "odmerka"
+     ]
+    },
+    "rolling pin": {
+     "name": "rolling pin",
+     "rarity": 35,
+     "variants": [
+      "valecek"
+     ]
+    },
+    "garlic press": {
+     "name": "garlic press",
+     "rarity": 40,
+     "variants": [
+      "lis na cesnek",
+      "mackatko"
+     ]
+    },
+    "scissor": {
+     "name": "scissors",
+     "rarity": 40,
+     "variants": [
+      "kitchen shears",
+      "nuzky"
+     ]
+    },
+    "saucer": {
+     "name": "saucer",
+     "rarity": 30,
+     "variants": [
+      "podsalek",
+      "talirek"
+     ]
+    },
+    "kitchen island": {
+     "name": "kitchen island",
+     "rarity": 35,
+     "variants": [
+      "ostruvek",
+      "kuchynsky ostruvek"
+     ]
+    },
+    "dining table": {
+     "name": "dining table",
+     "rarity": 15,
+     "variants": [
+      "table",
+      "stul",
+      "jidelni stul"
+     ]
+    },
+    "chair": {
+     "name": "chair",
+     "rarity": 15,
+     "variants": [
+      "zidle"
+     ]
+    },
+    "napkin": {
+     "name": "napkin",
+     "rarity": 25,
+     "variants": [
+      "ubrousek"
+     ]
+    },
+    "dishcloth": {
+     "name": "dishcloth",
+     "rarity": 30,
+     "variants": [
+      "hadr",
+      "hadrik"
+     ]
+    },
+    "wine glass": {
+     "name": "wine glass",
+     "rarity": 35,
+     "variants": [
+      "sklenice na vino"
+     ]
+    },
+    "corkscrew": {
+     "name": "corkscrew",
+     "rarity": 35,
+     "variants": [
+      "vyvrtka"
+     ]
+    },
+    "bottle opener": {
+     "name": "bottle opener",
+     "rarity": 35,
+     "variants": [
+      "otvirak na lahve"
+     ]
+    },
+    "teapot": {
+     "name": "teapot",
+     "rarity": 40,
+     "variants": [
+      "cajova konvice",
+      "konvicka"
+     ]
+    },
+    "thermo": {
+     "name": "thermos",
+     "rarity": 50,
+     "variants": [
+      "termoska"
+     ]
+    },
+    "funnel": {
+     "name": "funnel",
+     "rarity": 45,
+     "variants": [
+      "trychtyr"
      ]
     },
     "nutcracker": {
      "name": "nutcracker",
      "rarity": 60,
      "variants": [
-      "louskáček"
+      "louskacek"
      ]
     },
-    "thermometer": {
-     "name": "thermometer",
-     "rarity": 60,
+    "pizza cutter": {
+     "name": "pizza cutter",
+     "rarity": 50,
      "variants": [
-      "teploměr",
-      "kuchyňský teploměr"
+      "krajetko na pizzu",
+      "kolecko na pizzu"
      ]
     },
-    "funnel": {
-     "name": "funnel",
-     "rarity": 60,
+    "potato masher": {
+     "name": "potato masher",
+     "rarity": 45,
      "variants": [
-      "trychtýř",
-      "nálevka"
+      "stouchadlo",
+      "mackadlo na brambory"
      ]
     },
-    "coffee grinder": {
-     "name": "coffee grinder",
-     "rarity": 60,
+    "meat mallet": {
+     "name": "meat mallet",
+     "rarity": 50,
      "variants": [
-      "mlýnek na kávu"
+      "tenderizer",
+      "palicka na maso"
      ]
     },
-    "meat grinder": {
-     "name": "meat grinder",
-     "rarity": 65,
+    "timer": {
+     "name": "timer",
+     "rarity": 45,
      "variants": [
-      "mlýnek na maso"
+      "minutka"
      ]
     },
-    "pastry brush": {
-     "name": "pastry brush",
-     "rarity": 65,
+    "scale": {
+     "name": "scale",
+     "rarity": 35,
      "variants": [
-      "mašlovačka"
+      "kitchen scale",
+      "vaha",
+      "kuchynska vaha"
      ]
     },
-    "mortar and pestle": {
-     "name": "mortar and pestle",
-     "rarity": 70,
+    "ice cube tray": {
+     "name": "ice cube tray",
+     "rarity": 50,
      "variants": [
-      "hmoždíř"
+      "tvoritko na led",
+      "nadoba na led"
+     ]
+    },
+    "aluminium foil": {
+     "name": "aluminium foil",
+     "rarity": 30,
+     "variants": [
+      "tin foil",
+      "alobal"
+     ]
+    },
+    "plastic wrap": {
+     "name": "plastic wrap",
+     "rarity": 35,
+     "variants": [
+      "cling film",
+      "potravinarska folie",
+      "folie"
+     ]
+    },
+    "parchment paper": {
+     "name": "parchment paper",
+     "rarity": 35,
+     "variants": [
+      "baking paper",
+      "pecici papir"
+     ]
+    },
+    "paper towel": {
+     "name": "paper towel",
+     "rarity": 25,
+     "variants": [
+      "papirova uterka"
+     ]
+    },
+    "dish soap": {
+     "name": "dish soap",
+     "rarity": 25,
+     "variants": [
+      "washing up liquid",
+      "saponat",
+      "jar"
+     ]
+    },
+    "broom": {
+     "name": "broom",
+     "rarity": 40,
+     "variants": [
+      "koste",
+      "smetak"
+     ]
+    },
+    "dustpan": {
+     "name": "dustpan",
+     "rarity": 45,
+     "variants": [
+      "lopatka"
+     ]
+    },
+    "mop": {
+     "name": "mop",
+     "rarity": 40,
+     "variants": []
+    },
+    "cookbook": {
+     "name": "cookbook",
+     "rarity": 35,
+     "variants": [
+      "recipe book",
+      "kucharka"
+     ]
+    },
+    "match": {
+     "name": "match",
+     "rarity": 50,
+     "variants": [
+      "matches",
+      "zapalky",
+      "sirky"
+     ]
+    },
+    "lighter": {
+     "name": "lighter",
+     "rarity": 50,
+     "variants": [
+      "zapalovac"
+     ]
+    },
+    "freezer": {
+     "name": "freezer",
+     "rarity": 15,
+     "variants": [
+      "mrazak"
+     ]
+    },
+    "extractor hood": {
+     "name": "extractor hood",
+     "rarity": 30,
+     "variants": [
+      "range hood",
+      "digestar"
      ]
     },
     "salad spinner": {
      "name": "salad spinner",
      "rarity": 70,
      "variants": [
-      "odstředivka na salát"
+      "odstredivka na salat"
      ]
     },
-    "trivet": {
-     "name": "trivet",
+    "mortar and pestle": {
+     "name": "mortar and pestle",
      "rarity": 75,
      "variants": [
-      "podložka pod hrnec"
+      "mortar",
+      "hmozdir"
      ]
     },
-    "mandoline": {
-     "name": "mandoline",
-     "rarity": 80,
+    "cake pan": {
+     "name": "cake pan",
+     "rarity": 55,
      "variants": [
-      "mandolína",
-      "kráječ mandolína"
+      "dortova forma"
      ]
     },
-    "zester": {
-     "name": "zester",
-     "rarity": 80,
+    "muffin tin": {
+     "name": "muffin tin",
+     "rarity": 60,
      "variants": [
-      "microplane",
-      "zestér"
+      "forma na muffiny"
+     ]
+    },
+    "ice cream scoop": {
+     "name": "ice cream scoop",
+     "rarity": 65,
+     "variants": [
+      "kopeckovac"
+     ]
+    },
+    "chopstick": {
+     "name": "chopsticks",
+     "rarity": 60,
+     "variants": [
+      "hulky"
      ]
     }
    },
@@ -3422,23 +2964,40 @@
     "fridge": "refrigerator",
     "lednice": "refrigerator",
     "chladnicka": "refrigerator",
+    "oven": "oven",
+    "trouba": "oven",
     "stove": "stove",
     "cooker": "stove",
     "sporak": "stove",
-    "varic": "stove",
-    "oven": "oven",
-    "trouba": "oven",
-    "pecici trouba": "oven",
-    "sink": "sink",
-    "drez": "sink",
+    "kamna": "stove",
     "microwave": "microwave",
     "mikrovlnka": "microwave",
     "mikrovlnna trouba": "microwave",
     "dishwasher": "dishwasher",
     "mycka": "dishwasher",
     "mycka nadobi": "dishwasher",
+    "sink": "sink",
+    "drez": "sink",
+    "umyvadlo": "sink",
     "knife": "knife",
     "nuz": "knife",
+    "fork": "fork",
+    "vidlicka": "fork",
+    "spoon": "spoon",
+    "lzice": "spoon",
+    "lzicka": "spoon",
+    "plate": "plate",
+    "talir": "plate",
+    "bowl": "bowl",
+    "miska": "bowl",
+    "misa": "bowl",
+    "cup": "cup",
+    "mug": "cup",
+    "hrnek": "cup",
+    "salek": "cup",
+    "glass": "glass",
+    "sklenice": "glass",
+    "sklenicka": "glass",
     "pot": "pot",
     "hrnec": "pot",
     "pan": "pan",
@@ -3446,33 +3005,22 @@
     "skillet": "pan",
     "panev": "pan",
     "panvicka": "pan",
-    "plate": "plate",
-    "talir": "plate",
-    "fork": "fork",
-    "vidlicka": "fork",
-    "spoon": "spoon",
-    "lzice": "spoon",
-    "polevkova lzice": "spoon",
-    "glass": "glass",
-    "sklenicka": "glass",
-    "sklenice": "glass",
-    "cup": "cup",
-    "hrnek": "cup",
-    "kelimek": "cup",
-    "bowl": "bowl",
-    "miska": "bowl",
-    "misa": "bowl",
-    "mug": "mug",
-    "hrnicek": "mug",
-    "koflik": "mug",
+    "cutting board": "cutting board",
+    "chopping board": "cutting board",
+    "prkenko": "cutting board",
+    "krajeci deska": "cutting board",
+    "counter": "counter",
+    "countertop": "counter",
+    "worktop": "counter",
+    "linka": "counter",
+    "kuchynska linka": "counter",
     "cabinet": "cabinet",
     "cupboard": "cabinet",
     "skrinka": "cabinet",
-    "kuchynska linka": "cabinet",
-    "counter": "counter",
-    "countertop": "counter",
-    "pracovni deska": "counter",
-    "linka": "counter",
+    "kredenc": "cabinet",
+    "drawer": "drawer",
+    "suplik": "drawer",
+    "zasuvka": "drawer",
     "trash can": "trash can",
     "bin": "trash can",
     "garbage can": "trash can",
@@ -3480,18 +3028,57 @@
     "kos": "trash can",
     "toaster": "toaster",
     "topinkovac": "toaster",
+    "toustovac": "toaster",
     "kettle": "kettle",
     "rychlovarna konvice": "kettle",
     "konvice": "kettle",
+    "coffee maker": "coffee maker",
+    "kavovar": "coffee maker",
+    "presovac": "coffee maker",
     "blender": "blender",
     "mixer": "blender",
-    "coffee maker": "coffee maker",
-    "coffee machine": "coffee maker",
-    "kavovar": "coffee maker",
+    "stolarni mixer": "blender",
+    "food processor": "food processor",
+    "kuchynsky robot": "food processor",
+    "robot": "food processor",
+    "spatula": "spatula",
+    "obracetka": "spatula",
+    "sterka": "spatula",
+    "whisk": "whisk",
+    "metla": "whisk",
+    "slehac": "whisk",
+    "ladle": "ladle",
+    "naberacka": "ladle",
+    "tong": "tong",
+    "kleste": "tong",
+    "peeler": "peeler",
+    "skrabka": "peeler",
+    "grater": "grater",
+    "struhadlo": "grater",
+    "can opener": "can opener",
+    "otvirak na konzervy": "can opener",
+    "colander": "colander",
+    "strainer": "colander",
+    "cednik": "colander",
+    "sitko": "colander",
     "faucet": "faucet",
     "tap": "faucet",
     "kohoutek": "faucet",
-    "vodovodni baterie": "faucet",
+    "baterie": "faucet",
+    "towel": "towel",
+    "dish towel": "towel",
+    "tea towel": "towel",
+    "uterka": "towel",
+    "rucnik": "towel",
+    "sponge": "sponge",
+    "houba": "sponge",
+    "houbicka": "sponge",
+    "oven mitt": "oven mitt",
+    "potholder": "oven mitt",
+    "chnapka": "oven mitt",
+    "rukavice": "oven mitt",
+    "apron": "apron",
+    "zastera": "apron",
     "food": "food",
     "jidlo": "food",
     "potraviny": "food",
@@ -3501,177 +3088,188 @@
     "sul": "salt",
     "pepper": "pepper",
     "pepr": "pepper",
-    "cutting board": "cutting board",
-    "chopping board": "cutting board",
-    "prkenko": "cutting board",
-    "wooden spoon": "wooden spoon",
-    "varecka": "wooden spoon",
-    "spatula": "spatula",
-    "obracecka": "spatula",
-    "whisk": "whisk",
-    "metla": "whisk",
-    "metlicka": "whisk",
-    "ladle": "ladle",
-    "naberacka": "ladle",
-    "grater": "grater",
-    "struhadlo": "grater",
-    "peeler": "peeler",
-    "skrabka": "peeler",
-    "colander": "colander",
-    "strainer": "colander",
-    "cednik": "colander",
-    "can opener": "can opener",
-    "otvirak na konzervy": "can opener",
-    "baking sheet": "baking sheet",
-    "tray": "baking sheet",
-    "plech": "baking sheet",
-    "plech na peceni": "baking sheet",
-    "towel": "towel",
-    "dish towel": "towel",
-    "tea towel": "towel",
-    "uterka": "towel",
-    "sponge": "sponge",
-    "houbicka": "sponge",
-    "dish soap": "dish soap",
-    "jar": "dish soap",
-    "myci prostredek": "dish soap",
-    "paper towel": "paper towel",
-    "papirove uterky": "paper towel",
-    "kuchynske uterky": "paper towel",
-    "freezer": "freezer",
-    "mrazak": "freezer",
-    "food processor": "food processor",
-    "kuchynsky robot": "food processor",
-    "island": "island",
-    "kuchynsky ostruvek": "island",
-    "pantry": "pantry",
-    "spiz": "pantry",
-    "komora": "pantry",
-    "table": "table",
-    "stul": "table",
-    "chair": "chair",
-    "zidle": "chair",
-    "teaspoon": "teaspoon",
-    "lzicka": "teaspoon",
-    "cajova lzicka": "teaspoon",
-    "tong": "tong",
-    "kleste": "tong",
-    "rolling pin": "rolling pin",
-    "valecek": "rolling pin",
-    "corkscrew": "corkscrew",
-    "bottle opener": "corkscrew",
-    "vyvrtka": "corkscrew",
-    "otvirak": "corkscrew",
-    "kitchen shear": "kitchen shear",
-    "scissor": "kitchen shear",
-    "nuzky": "kitchen shear",
-    "kuchynske nuzky": "kitchen shear",
-    "scale": "scale",
-    "vaha": "scale",
-    "kuchynska vaha": "scale",
-    "wine glass": "wine glass",
-    "sklenice na vino": "wine glass",
-    "apron": "apron",
-    "zastera": "apron",
+    "sugar": "sugar",
+    "cukr": "sugar",
+    "flour": "flour",
+    "mouka": "flour",
+    "oil": "oil",
+    "olej": "oil",
+    "coffee": "coffee",
+    "kava": "coffee",
+    "kafe": "coffee",
+    "tea": "tea",
+    "caj": "tea",
+    "bread": "bread",
+    "chleb": "bread",
+    "chleba": "bread",
+    "fruit": "fruit",
+    "ovoce": "fruit",
+    "vegetable": "vegetable",
+    "zelenina": "vegetable",
+    "meat": "meat",
+    "maso": "meat",
+    "milk": "milk",
+    "mleko": "milk",
+    "butter": "butter",
+    "maslo": "butter",
+    "cheese": "cheese",
+    "syr": "cheese",
+    "egg": "egg",
+    "vajicko": "egg",
+    "vejce": "egg",
+    "pasta": "pasta",
+    "testoviny": "pasta",
+    "rice": "rice",
+    "ryze": "rice",
+    "wine": "wine",
+    "vino": "wine",
     "tupperware": "tupperware",
     "container": "tupperware",
     "krabicka": "tupperware",
     "doza": "tupperware",
-    "measuring cup": "measuring cup",
-    "odmerka": "measuring cup",
-    "pitcher": "pitcher",
-    "jug": "pitcher",
-    "dzban": "pitcher",
-    "casserole dish": "casserole dish",
-    "zapekaci misa": "casserole dish",
-    "wok": "wok",
-    "wok panev": "wok",
-    "garlic press": "garlic press",
-    "lis na cesnek": "garlic press",
-    "waffle iron": "waffle iron",
-    "vaflovac": "waffle iron",
-    "air fryer": "air fryer",
-    "horkovzdusna friteza": "air fryer",
-    "saucer": "saucer",
-    "podsalek": "saucer",
-    "aluminum foil": "aluminum foil",
-    "tin foil": "aluminum foil",
-    "alobal": "aluminum foil",
-    "baking paper": "baking paper",
-    "parchment paper": "baking paper",
-    "pecici papir": "baking paper",
-    "cake pan": "cake pan",
-    "forma na dort": "cake pan",
-    "rice cooker": "rice cooker",
-    "ryzovar": "rice cooker",
-    "juicer": "juicer",
-    "odstavnovac": "juicer",
-    "cling film": "cling film",
-    "plastic wrap": "cling film",
-    "potravinarska folie": "cling film",
-    "slow cooker": "slow cooker",
-    "pomaly hrnec": "slow cooker",
-    "deep fryer": "deep fryer",
-    "friteza": "deep fryer",
-    "panini press": "panini press",
-    "sandwich maker": "panini press",
-    "sendvicovac": "panini press",
-    "muffin tin": "muffin tin",
-    "forma na muffiny": "muffin tin",
-    "measuring spoon": "measuring spoon",
-    "odmerna lzice": "measuring spoon",
-    "pizza cutter": "pizza cutter",
-    "krajec na pizzu": "pizza cutter",
-    "ice cream scoop": "ice cream scoop",
-    "naberacka na zmrzlinu": "ice cream scoop",
-    "potato masher": "potato masher",
-    "stouchadlo na brambory": "potato masher",
-    "meat mallet": "meat mallet",
-    "palicka na maso": "meat mallet",
-    "ice cube tray": "ice cube tray",
-    "tvoritko na led": "ice cube tray",
+    "jar": "jar",
+    "zavarovacka": "jar",
+    "breadbox": "breadbox",
+    "chlebnik": "breadbox",
     "spice rack": "spice rack",
     "korenka": "spice rack",
     "policka na koreni": "spice rack",
-    "bread maker": "bread maker",
-    "pekarna na chleba": "bread maker",
+    "waffle maker": "waffle maker",
+    "vaflovac": "waffle maker",
+    "air fryer": "air fryer",
+    "horkovzdusna friteza": "air fryer",
+    "friteza": "air fryer",
+    "slow cooker": "slow cooker",
+    "crockpot": "slow cooker",
+    "pomaly hrnec": "slow cooker",
+    "baking sheet": "baking sheet",
+    "baking tray": "baking sheet",
+    "plech": "baking sheet",
+    "plech na peceni": "baking sheet",
+    "roasting pan": "roasting pan",
+    "pekac": "roasting pan",
+    "wok": "wok",
+    "panva wok": "wok",
     "dutch oven": "dutch oven",
     "litinovy hrnec": "dutch oven",
-    "nutcracker": "nutcracker",
-    "louskacek": "nutcracker",
-    "thermometer": "thermometer",
-    "teplomer": "thermometer",
-    "kuchynsky teplomer": "thermometer",
+    "measuring cup": "measuring cup",
+    "odmerka": "measuring cup",
+    "rolling pin": "rolling pin",
+    "valecek": "rolling pin",
+    "garlic press": "garlic press",
+    "lis na cesnek": "garlic press",
+    "mackatko": "garlic press",
+    "scissor": "scissor",
+    "kitchen shear": "scissor",
+    "nuzky": "scissor",
+    "saucer": "saucer",
+    "podsalek": "saucer",
+    "talirek": "saucer",
+    "kitchen island": "kitchen island",
+    "ostruvek": "kitchen island",
+    "kuchynsky ostruvek": "kitchen island",
+    "dining table": "dining table",
+    "table": "dining table",
+    "stul": "dining table",
+    "jidelni stul": "dining table",
+    "chair": "chair",
+    "zidle": "chair",
+    "napkin": "napkin",
+    "ubrousek": "napkin",
+    "dishcloth": "dishcloth",
+    "hadr": "dishcloth",
+    "hadrik": "dishcloth",
+    "wine glass": "wine glass",
+    "sklenice na vino": "wine glass",
+    "corkscrew": "corkscrew",
+    "vyvrtka": "corkscrew",
+    "bottle opener": "bottle opener",
+    "otvirak na lahve": "bottle opener",
+    "teapot": "teapot",
+    "cajova konvice": "teapot",
+    "konvicka": "teapot",
+    "thermo": "thermo",
+    "termoska": "thermo",
     "funnel": "funnel",
     "trychtyr": "funnel",
-    "nalevka": "funnel",
-    "coffee grinder": "coffee grinder",
-    "mlynek na kavu": "coffee grinder",
-    "meat grinder": "meat grinder",
-    "mlynek na maso": "meat grinder",
-    "pastry brush": "pastry brush",
-    "maslovacka": "pastry brush",
-    "mortar and pestle": "mortar and pestle",
-    "hmozdir": "mortar and pestle",
+    "nutcracker": "nutcracker",
+    "louskacek": "nutcracker",
+    "pizza cutter": "pizza cutter",
+    "krajetko na pizzu": "pizza cutter",
+    "kolecko na pizzu": "pizza cutter",
+    "potato masher": "potato masher",
+    "stouchadlo": "potato masher",
+    "mackadlo na brambory": "potato masher",
+    "meat mallet": "meat mallet",
+    "tenderizer": "meat mallet",
+    "palicka na maso": "meat mallet",
+    "timer": "timer",
+    "minutka": "timer",
+    "scale": "scale",
+    "kitchen scale": "scale",
+    "vaha": "scale",
+    "kuchynska vaha": "scale",
+    "ice cube tray": "ice cube tray",
+    "tvoritko na led": "ice cube tray",
+    "nadoba na led": "ice cube tray",
+    "aluminium foil": "aluminium foil",
+    "tin foil": "aluminium foil",
+    "alobal": "aluminium foil",
+    "plastic wrap": "plastic wrap",
+    "cling film": "plastic wrap",
+    "potravinarska folie": "plastic wrap",
+    "folie": "plastic wrap",
+    "parchment paper": "parchment paper",
+    "baking paper": "parchment paper",
+    "pecici papir": "parchment paper",
+    "paper towel": "paper towel",
+    "papirova uterka": "paper towel",
+    "dish soap": "dish soap",
+    "washing up liquid": "dish soap",
+    "saponat": "dish soap",
+    "broom": "broom",
+    "koste": "broom",
+    "smetak": "broom",
+    "dustpan": "dustpan",
+    "lopatka": "dustpan",
+    "mop": "mop",
+    "cookbook": "cookbook",
+    "recipe book": "cookbook",
+    "kucharka": "cookbook",
+    "match": "match",
+    "matche": "match",
+    "zapalky": "match",
+    "sirky": "match",
+    "lighter": "lighter",
+    "zapalovac": "lighter",
+    "freezer": "freezer",
+    "mrazak": "freezer",
+    "extractor hood": "extractor hood",
+    "range hood": "extractor hood",
+    "digestar": "extractor hood",
     "salad spinner": "salad spinner",
     "odstredivka na salat": "salad spinner",
-    "trivet": "trivet",
-    "podlozka pod hrnec": "trivet",
-    "mandoline": "mandoline",
-    "mandolina": "mandoline",
-    "krajec mandolina": "mandoline",
-    "zester": "zester",
-    "microplane": "zester"
+    "mortar and pestle": "mortar and pestle",
+    "mortar": "mortar and pestle",
+    "hmozdir": "mortar and pestle",
+    "cake pan": "cake pan",
+    "dortova forma": "cake pan",
+    "muffin tin": "muffin tin",
+    "forma na muffiny": "muffin tin",
+    "ice cream scoop": "ice cream scoop",
+    "kopeckovac": "ice cream scoop",
+    "chopstick": "chopstick",
+    "hulky": "chopstick"
    }
   },
   "g01q7": {
    "question": "Name something that is cold",
    "model": "gemini-pro",
    "usage": {
-    "input": 330,
-    "output": 2635
+    "input": 413,
+    "output": 2598
    },
-   "costUSD": 0.03228,
+   "costUSD": 0.032002,
    "groups": {
     "ice": {
      "name": "ice",
@@ -3682,30 +3280,24 @@
     },
     "snow": {
      "name": "snow",
-     "rarity": 0,
+     "rarity": 5,
      "variants": [
       "snih"
      ]
     },
     "ice cream": {
      "name": "ice cream",
-     "rarity": 5,
+     "rarity": 10,
      "variants": [
       "zmrzlina"
      ]
     },
-    "winter": {
-     "name": "winter",
-     "rarity": 10,
+    "fridge": {
+     "name": "fridge",
+     "rarity": 15,
      "variants": [
-      "zima"
-     ]
-    },
-    "refrigerator": {
-     "name": "refrigerator",
-     "rarity": 10,
-     "variants": [
-      "fridge",
+      "refrigerator",
+      "lednice",
       "lednicka",
       "chladnicka"
      ]
@@ -3718,32 +3310,16 @@
       "mraznicka"
      ]
     },
-    "water": {
-     "name": "water",
-     "rarity": 15,
-     "variants": [
-      "cold water",
-      "voda",
-      "studena voda"
-     ]
-    },
-    "north pole": {
-     "name": "north pole",
+    "winter": {
+     "name": "winter",
      "rarity": 20,
      "variants": [
-      "severni pol"
-     ]
-    },
-    "antarctica": {
-     "name": "antarctica",
-     "rarity": 20,
-     "variants": [
-      "antarktida"
+      "zima"
      ]
     },
     "popsicle": {
      "name": "popsicle",
-     "rarity": 20,
+     "rarity": 25,
      "variants": [
       "ice lolly",
       "nanuk"
@@ -3751,31 +3327,9 @@
     },
     "ice cube": {
      "name": "ice cube",
-     "rarity": 25,
+     "rarity": 30,
      "variants": [
       "kostka ledu"
-     ]
-    },
-    "south pole": {
-     "name": "south pole",
-     "rarity": 25,
-     "variants": [
-      "jizni pol"
-     ]
-    },
-    "frost": {
-     "name": "frost",
-     "rarity": 30,
-     "variants": [
-      "mraz",
-      "namraza"
-     ]
-    },
-    "arctic": {
-     "name": "arctic",
-     "rarity": 30,
-     "variants": [
-      "arktida"
      ]
     },
     "icicle": {
@@ -3785,287 +3339,328 @@
       "rampouch"
      ]
     },
-    "beer": {
-     "name": "beer",
+    "iceberg": {
+     "name": "iceberg",
      "rarity": 35,
      "variants": [
-      "cold beer",
-      "pivo",
-      "studene pivo"
-     ]
-    },
-    "snowman": {
-     "name": "snowman",
-     "rarity": 35,
-     "variants": [
-      "snehulak"
-     ]
-    },
-    "hail": {
-     "name": "hail",
-     "rarity": 40,
-     "variants": [
-      "kroupy"
+      "ledovec"
      ]
     },
     "glacier": {
      "name": "glacier",
      "rarity": 40,
+     "variants": []
+    },
+    "frost": {
+     "name": "frost",
+     "rarity": 45,
      "variants": [
-      "ledovec"
+      "mraz",
+      "jinovatka",
+      "namraza"
+     ]
+    },
+    "snowman": {
+     "name": "snowman",
+     "rarity": 50,
+     "variants": [
+      "snehulak"
+     ]
+    },
+    "snowball": {
+     "name": "snowball",
+     "rarity": 50,
+     "variants": [
+      "snehova koule"
+     ]
+    },
+    "antarctica": {
+     "name": "antarctica",
+     "rarity": 55,
+     "variants": [
+      "antarktida"
+     ]
+    },
+    "north pole": {
+     "name": "north pole",
+     "rarity": 55,
+     "variants": [
+      "severni pol"
+     ]
+    },
+    "snowflake": {
+     "name": "snowflake",
+     "rarity": 60,
+     "variants": [
+      "snehova vlocka",
+      "vlocka"
+     ]
+    },
+    "hail": {
+     "name": "hail",
+     "rarity": 60,
+     "variants": [
+      "hailstone",
+      "kroupy",
+      "kroupa"
+     ]
+    },
+    "slushie": {
+     "name": "slushie",
+     "rarity": 65,
+     "variants": [
+      "slush",
+      "ledova trist"
+     ]
+    },
+    "iced coffee": {
+     "name": "iced coffee",
+     "rarity": 65,
+     "variants": [
+      "ledova kava"
+     ]
+    },
+    "iced tea": {
+     "name": "iced tea",
+     "rarity": 65,
+     "variants": [
+      "ledovy caj"
      ]
     },
     "igloo": {
      "name": "igloo",
-     "rarity": 40,
+     "rarity": 70,
      "variants": [
       "iglu"
      ]
     },
-    "siberia": {
-     "name": "siberia",
-     "rarity": 40,
+    "arctic": {
+     "name": "arctic",
+     "rarity": 70,
      "variants": [
-      "sibir"
+      "arktida"
+     ]
+    },
+    "south pole": {
+     "name": "south pole",
+     "rarity": 75,
+     "variants": [
+      "jizni pol"
      ]
     },
     "air conditioning": {
      "name": "air conditioning",
-     "rarity": 40,
+     "rarity": 75,
      "variants": [
       "ac",
-      "klimatizace"
+      "klimatizace",
+      "klima"
      ]
     },
-    "iceberg": {
-     "name": "iceberg",
-     "rarity": 45,
+    "weather": {
+     "name": "weather",
+     "rarity": 80,
      "variants": [
-      "ledova kra",
-      "kra"
+      "pocasi"
+     ]
+    },
+    "dry ice": {
+     "name": "dry ice",
+     "rarity": 80,
+     "variants": [
+      "suchy led"
+     ]
+    },
+    "cold water": {
+     "name": "cold water",
+     "rarity": 80,
+     "variants": [
+      "studena voda"
+     ]
+    },
+    "space": {
+     "name": "space",
+     "rarity": 80,
+     "variants": [
+      "outer space",
+      "vesmir"
+     ]
+    },
+    "liquid nitrogen": {
+     "name": "liquid nitrogen",
+     "rarity": 85,
+     "variants": [
+      "kapalny dusik"
+     ]
+    },
+    "stone": {
+     "name": "stone",
+     "rarity": 85,
+     "variants": [
+      "rock",
+      "kamen"
+     ]
+    },
+    "metal": {
+     "name": "metal",
+     "rarity": 85,
+     "variants": [
+      "kov"
+     ]
+    },
+    "sorbet": {
+     "name": "sorbet",
+     "rarity": 85,
+     "variants": [
+      "sherbet"
+     ]
+    },
+    "milkshake": {
+     "name": "milkshake",
+     "rarity": 85,
+     "variants": [
+      "mlecny koktejl"
+     ]
+    },
+    "siberia": {
+     "name": "siberia",
+     "rarity": 90,
+     "variants": [
+      "sibir"
+     ]
+    },
+    "glass": {
+     "name": "glass",
+     "rarity": 90,
+     "variants": [
+      "sklo"
+     ]
+    },
+    "nose": {
+     "name": "nose",
+     "rarity": 90,
+     "variants": [
+      "cold nose",
+      "nos",
+      "studeny nos"
      ]
     },
     "hand": {
      "name": "hands",
-     "rarity": 45,
+     "rarity": 90,
      "variants": [
+      "cold hands",
       "ruce",
       "studene ruce"
      ]
     },
     "feet": {
      "name": "feet",
-     "rarity": 45,
+     "rarity": 90,
      "variants": [
+      "cold feet",
       "nohy",
       "studene nohy"
      ]
     },
-    "snowball": {
-     "name": "snowball",
-     "rarity": 45,
+    "ice water": {
+     "name": "ice water",
+     "rarity": 90,
      "variants": [
-      "snehova koule"
-     ]
-    },
-    "soda": {
-     "name": "soda",
-     "rarity": 50,
-     "variants": [
-      "pop",
-      "limonada",
-      "kola"
-     ]
-    },
-    "cooler": {
-     "name": "cooler",
-     "rarity": 50,
-     "variants": [
-      "chladici box"
-     ]
-    },
-    "space": {
-     "name": "space",
-     "rarity": 50,
-     "variants": [
-      "outer space",
-      "vesmir"
-     ]
-    },
-    "nose": {
-     "name": "nose",
-     "rarity": 50,
-     "variants": [
-      "nos",
-      "studeny nos"
-     ]
-    },
-    "wind": {
-     "name": "wind",
-     "rarity": 50,
-     "variants": [
-      "vitr",
-      "studeny vitr"
-     ]
-    },
-    "iced tea": {
-     "name": "iced tea",
-     "rarity": 55,
-     "variants": [
-      "ledovy caj"
-     ]
-    },
-    "milk": {
-     "name": "milk",
-     "rarity": 60,
-     "variants": [
-      "mleko",
-      "studene mleko"
-     ]
-    },
-    "pluto": {
-     "name": "pluto",
-     "rarity": 60,
-     "variants": [
-      "pluto"
-     ]
-    },
-    "heart": {
-     "name": "heart",
-     "rarity": 60,
-     "variants": [
-      "srdce"
-     ]
-    },
-    "rain": {
-     "name": "rain",
-     "rarity": 60,
-     "variants": [
-      "dest"
-     ]
-    },
-    "ice rink": {
-     "name": "ice rink",
-     "rarity": 60,
-     "variants": [
-      "kluziste"
-     ]
-    },
-    "smoothie": {
-     "name": "smoothie",
-     "rarity": 65,
-     "variants": [
-      "smoothie"
+      "ledova voda"
      ]
     },
     "corpse": {
      "name": "corpse",
-     "rarity": 65,
+     "rarity": 90,
      "variants": [
       "dead body",
       "mrtvola",
       "mrtve telo"
      ]
     },
-    "dry ice": {
-     "name": "dry ice",
-     "rarity": 65,
+    "tile": {
+     "name": "tile",
+     "rarity": 95,
      "variants": [
-      "suchy led"
+      "tiles",
+      "dlazba",
+      "dlazdice"
      ]
     },
-    "frozen yogurt": {
-     "name": "frozen yogurt",
-     "rarity": 70,
+    "heart": {
+     "name": "heart",
+     "rarity": 95,
      "variants": [
-      "mrazeny jogurt"
-     ]
-    },
-    "slush": {
-     "name": "slush",
-     "rarity": 70,
-     "variants": [
-      "rozbredly snih"
-     ]
-    },
-    "morgue": {
-     "name": "morgue",
-     "rarity": 75,
-     "variants": [
-      "marnice"
-     ]
-    },
-    "liquid nitrogen": {
-     "name": "liquid nitrogen",
-     "rarity": 75,
-     "variants": [
-      "kapalny dusik"
-     ]
-    },
-    "sorbet": {
-     "name": "sorbet",
-     "rarity": 75,
-     "variants": [
-      "sorbet"
-     ]
-    },
-    "metal": {
-     "name": "metal",
-     "rarity": 80,
-     "variants": [
-      "kov",
-      "studeny kov"
-     ]
-    },
-    "draft": {
-     "name": "draft",
-     "rarity": 80,
-     "variants": [
-      "draught",
-      "pruvan"
-     ]
-    },
-    "gelato": {
-     "name": "gelato",
-     "rarity": 80,
-     "variants": [
-      "gelato"
-     ]
-    },
-    "frozen pizza": {
-     "name": "frozen pizza",
-     "rarity": 80,
-     "variants": [
-      "mrazena pizza"
-     ]
-    },
-    "steel": {
-     "name": "steel",
-     "rarity": 85,
-     "variants": [
-      "ocel"
-     ]
-    },
-    "frozen pea": {
-     "name": "frozen peas",
-     "rarity": 85,
-     "variants": [
-      "mrazeny hrasek"
+      "srdce"
      ]
     },
     "revenge": {
      "name": "revenge",
-     "rarity": 90,
+     "rarity": 95,
      "variants": [
       "pomsta"
      ]
     },
-    "eskimo": {
-     "name": "eskimo",
-     "rarity": 90,
+    "cold beer": {
+     "name": "cold beer",
+     "rarity": 95,
      "variants": [
-      "inuit",
-      "eskymak"
+      "vychlazene pivo",
+      "studene pivo"
+     ]
+    },
+    "ice rink": {
+     "name": "ice rink",
+     "rarity": 95,
+     "variants": [
+      "kluziste"
+     ]
+    },
+    "ice pack": {
+     "name": "ice pack",
+     "rarity": 95,
+     "variants": [
+      "chladici polstarek"
+     ]
+    },
+    "permafrost": {
+     "name": "permafrost",
+     "rarity": 100,
+     "variants": []
+    },
+    "pluto": {
+     "name": "pluto",
+     "rarity": 100,
+     "variants": []
+    },
+    "uranu": {
+     "name": "uranus",
+     "rarity": 100,
+     "variants": [
+      "uran"
+     ]
+    },
+    "neptune": {
+     "name": "neptune",
+     "rarity": 100,
+     "variants": [
+      "neptun"
+     ]
+    },
+    "avalanche": {
+     "name": "avalanche",
+     "rarity": 100,
+     "variants": [
+      "lavina"
+     ]
+    },
+    "draft": {
+     "name": "draft",
+     "rarity": 100,
+     "variants": [
+      "draught",
+      "pruvan"
      ]
     }
    },
@@ -4076,190 +3671,191 @@
     "snih": "snow",
     "ice cream": "ice cream",
     "zmrzlina": "ice cream",
-    "winter": "winter",
-    "zima": "winter",
-    "refrigerator": "refrigerator",
-    "fridge": "refrigerator",
-    "lednicka": "refrigerator",
-    "chladnicka": "refrigerator",
+    "fridge": "fridge",
+    "refrigerator": "fridge",
+    "lednice": "fridge",
+    "lednicka": "fridge",
+    "chladnicka": "fridge",
     "freezer": "freezer",
     "mrazak": "freezer",
     "mraznicka": "freezer",
-    "water": "water",
-    "cold water": "water",
-    "voda": "water",
-    "studena voda": "water",
-    "north pole": "north pole",
-    "severni pol": "north pole",
-    "antarctica": "antarctica",
-    "antarktida": "antarctica",
+    "winter": "winter",
+    "zima": "winter",
     "popsicle": "popsicle",
     "ice lolly": "popsicle",
     "nanuk": "popsicle",
     "ice cube": "ice cube",
     "kostka ledu": "ice cube",
-    "south pole": "south pole",
-    "jizni pol": "south pole",
-    "frost": "frost",
-    "mraz": "frost",
-    "namraza": "frost",
-    "arctic": "arctic",
-    "arktida": "arctic",
     "icicle": "icicle",
     "rampouch": "icicle",
-    "beer": "beer",
-    "cold beer": "beer",
-    "pivo": "beer",
-    "studene pivo": "beer",
+    "iceberg": "iceberg",
+    "ledovec": "iceberg",
+    "glacier": "glacier",
+    "frost": "frost",
+    "mraz": "frost",
+    "jinovatka": "frost",
+    "namraza": "frost",
     "snowman": "snowman",
     "snehulak": "snowman",
+    "snowball": "snowball",
+    "snehova koule": "snowball",
+    "antarctica": "antarctica",
+    "antarktida": "antarctica",
+    "north pole": "north pole",
+    "severni pol": "north pole",
+    "snowflake": "snowflake",
+    "snehova vlocka": "snowflake",
+    "vlocka": "snowflake",
     "hail": "hail",
+    "hailstone": "hail",
     "kroupy": "hail",
-    "glacier": "glacier",
-    "ledovec": "glacier",
+    "kroupa": "hail",
+    "slushie": "slushie",
+    "slush": "slushie",
+    "ledova trist": "slushie",
+    "iced coffee": "iced coffee",
+    "ledova kava": "iced coffee",
+    "iced tea": "iced tea",
+    "ledovy caj": "iced tea",
     "igloo": "igloo",
     "iglu": "igloo",
-    "siberia": "siberia",
-    "sibir": "siberia",
+    "arctic": "arctic",
+    "arktida": "arctic",
+    "south pole": "south pole",
+    "jizni pol": "south pole",
     "air conditioning": "air conditioning",
     "ac": "air conditioning",
     "klimatizace": "air conditioning",
-    "iceberg": "iceberg",
-    "ledova kra": "iceberg",
-    "kra": "iceberg",
-    "hand": "hand",
-    "ruce": "hand",
-    "studene ruce": "hand",
-    "feet": "feet",
-    "nohy": "feet",
-    "studene nohy": "feet",
-    "snowball": "snowball",
-    "snehova koule": "snowball",
-    "soda": "soda",
-    "pop": "soda",
-    "limonada": "soda",
-    "kola": "soda",
-    "cooler": "cooler",
-    "chladici box": "cooler",
+    "klima": "air conditioning",
+    "weather": "weather",
+    "pocasi": "weather",
+    "dry ice": "dry ice",
+    "suchy led": "dry ice",
+    "cold water": "cold water",
+    "studena voda": "cold water",
     "space": "space",
     "outer space": "space",
     "vesmir": "space",
+    "liquid nitrogen": "liquid nitrogen",
+    "kapalny dusik": "liquid nitrogen",
+    "stone": "stone",
+    "rock": "stone",
+    "kamen": "stone",
+    "metal": "metal",
+    "kov": "metal",
+    "sorbet": "sorbet",
+    "sherbet": "sorbet",
+    "milkshake": "milkshake",
+    "mlecny koktejl": "milkshake",
+    "siberia": "siberia",
+    "sibir": "siberia",
+    "glass": "glass",
+    "sklo": "glass",
     "nose": "nose",
+    "cold nose": "nose",
     "nos": "nose",
     "studeny no": "nose",
-    "wind": "wind",
-    "vitr": "wind",
-    "studeny vitr": "wind",
-    "iced tea": "iced tea",
-    "ledovy caj": "iced tea",
-    "milk": "milk",
-    "mleko": "milk",
-    "studene mleko": "milk",
-    "pluto": "pluto",
-    "heart": "heart",
-    "srdce": "heart",
-    "rain": "rain",
-    "dest": "rain",
-    "ice rink": "ice rink",
-    "kluziste": "ice rink",
-    "smoothie": "smoothie",
+    "hand": "hand",
+    "cold hand": "hand",
+    "ruce": "hand",
+    "studene ruce": "hand",
+    "feet": "feet",
+    "cold feet": "feet",
+    "nohy": "feet",
+    "studene nohy": "feet",
+    "ice water": "ice water",
+    "ledova voda": "ice water",
     "corpse": "corpse",
     "dead body": "corpse",
     "mrtvola": "corpse",
     "mrtve telo": "corpse",
-    "dry ice": "dry ice",
-    "suchy led": "dry ice",
-    "frozen yogurt": "frozen yogurt",
-    "mrazeny jogurt": "frozen yogurt",
-    "slush": "slush",
-    "rozbredly snih": "slush",
-    "morgue": "morgue",
-    "marnice": "morgue",
-    "liquid nitrogen": "liquid nitrogen",
-    "kapalny dusik": "liquid nitrogen",
-    "sorbet": "sorbet",
-    "metal": "metal",
-    "kov": "metal",
-    "studeny kov": "metal",
-    "draft": "draft",
-    "draught": "draft",
-    "pruvan": "draft",
-    "gelato": "gelato",
-    "frozen pizza": "frozen pizza",
-    "mrazena pizza": "frozen pizza",
-    "steel": "steel",
-    "ocel": "steel",
-    "frozen pea": "frozen pea",
-    "mrazeny hrasek": "frozen pea",
+    "tile": "tile",
+    "dlazba": "tile",
+    "dlazdice": "tile",
+    "heart": "heart",
+    "srdce": "heart",
     "revenge": "revenge",
     "pomsta": "revenge",
-    "eskimo": "eskimo",
-    "inuit": "eskimo",
-    "eskymak": "eskimo"
+    "cold beer": "cold beer",
+    "vychlazene pivo": "cold beer",
+    "studene pivo": "cold beer",
+    "ice rink": "ice rink",
+    "kluziste": "ice rink",
+    "ice pack": "ice pack",
+    "chladici polstarek": "ice pack",
+    "permafrost": "permafrost",
+    "pluto": "pluto",
+    "uranu": "uranu",
+    "uran": "uranu",
+    "neptune": "neptune",
+    "neptun": "neptune",
+    "avalanche": "avalanche",
+    "lavina": "avalanche",
+    "draft": "draft",
+    "draught": "draft",
+    "pruvan": "draft"
    }
   },
   "g01q5": {
    "question": "Name a musical instrument",
    "model": "gemini-pro",
    "usage": {
-    "input": 329,
-    "output": 3009
+    "input": 412,
+    "output": 2025
    },
-   "costUSD": 0.036766,
+   "costUSD": 0.025124,
    "groups": {
     "guitar": {
      "name": "guitar",
      "rarity": 0,
      "variants": [
-      "kytara"
+      "kytara",
+      "acoustic guitar",
+      "electric guitar"
      ]
     },
     "piano": {
      "name": "piano",
      "rarity": 0,
      "variants": [
-      "klavir"
+      "klavir",
+      "pianino"
      ]
     },
     "violin": {
      "name": "violin",
-     "rarity": 5,
+     "rarity": 0,
      "variants": [
-      "housle"
+      "housle",
+      "fiddle"
      ]
     },
     "flute": {
      "name": "flute",
-     "rarity": 5,
+     "rarity": 0,
      "variants": [
       "fletna"
      ]
     },
     "drum": {
      "name": "drum",
-     "rarity": 10,
+     "rarity": 0,
      "variants": [
-      "buben"
-     ]
-    },
-    "drum kit": {
-     "name": "drum kit",
-     "rarity": 15,
-     "variants": [
-      "bici",
+      "buben",
+      "bubny",
       "drums"
      ]
     },
     "trumpet": {
      "name": "trumpet",
-     "rarity": 15,
+     "rarity": 5,
      "variants": [
       "trubka"
      ]
     },
     "saxophone": {
      "name": "saxophone",
-     "rarity": 15,
+     "rarity": 5,
      "variants": [
       "saxofon",
       "sax"
@@ -4267,354 +3863,462 @@
     },
     "cello": {
      "name": "cello",
-     "rarity": 20,
+     "rarity": 10,
      "variants": [
-      "violoncello"
+      "violoncello",
+      "cello"
      ]
     },
     "clarinet": {
      "name": "clarinet",
-     "rarity": 25,
+     "rarity": 10,
      "variants": [
       "klarinet"
      ]
     },
+    "bass guitar": {
+     "name": "bass guitar",
+     "rarity": 15,
+     "variants": [
+      "baskytara",
+      "bass"
+     ]
+    },
+    "ukulele": {
+     "name": "ukulele",
+     "rarity": 15,
+     "variants": [
+      "ukulele",
+      "uku"
+     ]
+    },
     "harp": {
      "name": "harp",
-     "rarity": 25,
+     "rarity": 15,
      "variants": [
       "harfa"
      ]
     },
-    "trombone": {
-     "name": "trombone",
-     "rarity": 30,
-     "variants": [
-      "trombon",
-      "pozoun"
-     ]
-    },
-    "tuba": {
-     "name": "tuba",
-     "rarity": 35,
-     "variants": [
-      "tuba"
-     ]
-    },
     "accordion": {
      "name": "accordion",
-     "rarity": 35,
+     "rarity": 20,
      "variants": [
       "akordeon",
       "tahaci harmonika"
      ]
     },
-    "ukulele": {
-     "name": "ukulele",
-     "rarity": 35,
+    "trombone": {
+     "name": "trombone",
+     "rarity": 20,
      "variants": [
-      "ukulele"
+      "pozoun",
+      "trombon"
      ]
     },
-    "banjo": {
-     "name": "banjo",
-     "rarity": 40,
+    "tuba": {
+     "name": "tuba",
+     "rarity": 20,
      "variants": [
-      "banjo",
-      "bendzo"
-     ]
-    },
-    "organ": {
-     "name": "organ",
-     "rarity": 40,
-     "variants": [
-      "varhany"
-     ]
-    },
-    "synthesizer": {
-     "name": "synthesizer",
-     "rarity": 40,
-     "variants": [
-      "syntetizator",
-      "klavesy",
-      "synth"
-     ]
-    },
-    "double bass": {
-     "name": "double bass",
-     "rarity": 45,
-     "variants": [
-      "kontrabas",
-      "basa"
-     ]
-    },
-    "viola": {
-     "name": "viola",
-     "rarity": 45,
-     "variants": [
-      "viola"
+      "tuba"
      ]
     },
     "oboe": {
      "name": "oboe",
-     "rarity": 50,
+     "rarity": 25,
      "variants": [
       "hoboj"
      ]
     },
-    "bassoon": {
-     "name": "bassoon",
-     "rarity": 50,
-     "variants": [
-      "fagot"
-     ]
-    },
     "french horn": {
      "name": "french horn",
-     "rarity": 50,
+     "rarity": 25,
      "variants": [
       "lesni roh",
       "horn"
      ]
     },
+    "recorder": {
+     "name": "recorder",
+     "rarity": 25,
+     "variants": [
+      "zobcova fletna"
+     ]
+    },
+    "harmonica": {
+     "name": "harmonica",
+     "rarity": 30,
+     "variants": [
+      "foukaci harmonika",
+      "mouth organ"
+     ]
+    },
+    "bagpipe": {
+     "name": "bagpipes",
+     "rarity": 30,
+     "variants": [
+      "dudy",
+      "pipes"
+     ]
+    },
+    "synthesizer": {
+     "name": "synthesizer",
+     "rarity": 30,
+     "variants": [
+      "syntezator",
+      "synth"
+     ]
+    },
+    "keyboard": {
+     "name": "keyboard",
+     "rarity": 30,
+     "variants": [
+      "klavesy"
+     ]
+    },
+    "organ": {
+     "name": "organ",
+     "rarity": 30,
+     "variants": [
+      "varhany",
+      "pipe organ"
+     ]
+    },
+    "banjo": {
+     "name": "banjo",
+     "rarity": 35,
+     "variants": [
+      "bendzo",
+      "banjo"
+     ]
+    },
     "xylophone": {
      "name": "xylophone",
-     "rarity": 55,
+     "rarity": 35,
      "variants": [
       "xylofon"
      ]
     },
     "tambourine": {
      "name": "tambourine",
-     "rarity": 55,
+     "rarity": 35,
      "variants": [
       "tamburina"
      ]
     },
-    "triangle": {
-     "name": "triangle",
-     "rarity": 60,
+    "viola": {
+     "name": "viola",
+     "rarity": 40,
      "variants": [
-      "triangl"
+      "viola"
      ]
     },
-    "harmonica": {
-     "name": "harmonica",
-     "rarity": 60,
+    "double bass": {
+     "name": "double bass",
+     "rarity": 40,
      "variants": [
-      "foukaci harmonika"
-     ]
-    },
-    "bagpipe": {
-     "name": "bagpipes",
-     "rarity": 65,
-     "variants": [
-      "dudy"
+      "kontrabas",
+      "upright bass",
+      "string bass"
      ]
     },
     "mandolin": {
      "name": "mandolin",
-     "rarity": 65,
+     "rarity": 40,
      "variants": [
       "mandolina"
      ]
     },
-    "lute": {
-     "name": "lute",
-     "rarity": 70,
-     "variants": [
-      "loutna"
-     ]
-    },
-    "cymbal": {
-     "name": "cymbals",
-     "rarity": 70,
-     "variants": [
-      "cinely",
-      "cinele"
-     ]
-    },
-    "gong": {
-     "name": "gong",
-     "rarity": 75,
-     "variants": [
-      "gong"
-     ]
-    },
-    "timpani": {
-     "name": "timpani",
-     "rarity": 75,
-     "variants": [
-      "tympany"
-     ]
-    },
-    "maraca": {
-     "name": "maracas",
-     "rarity": 75,
-     "variants": [
-      "rumbakoule"
-     ]
-    },
     "piccolo": {
      "name": "piccolo",
-     "rarity": 75,
+     "rarity": 45,
      "variants": [
       "pikola"
      ]
     },
-    "recorder": {
-     "name": "recorder",
-     "rarity": 75,
+    "bassoon": {
+     "name": "bassoon",
+     "rarity": 45,
      "variants": [
-      "zobcova fletna"
+      "fagot"
      ]
     },
-    "harpsichord": {
-     "name": "harpsichord",
-     "rarity": 80,
+    "triangle": {
+     "name": "triangle",
+     "rarity": 45,
      "variants": [
-      "cembalo"
+      "triangl"
+     ]
+    },
+    "cymbal": {
+     "name": "cymbals",
+     "rarity": 45,
+     "variants": [
+      "cinely"
+     ]
+    },
+    "maraca": {
+     "name": "maracas",
+     "rarity": 45,
+     "variants": [
+      "rumbakoule"
+     ]
+    },
+    "bongo": {
+     "name": "bongo",
+     "rarity": 50,
+     "variants": [
+      "bonga",
+      "bongo drums"
+     ]
+    },
+    "conga": {
+     "name": "conga",
+     "rarity": 50,
+     "variants": [
+      "konga",
+      "congas"
+     ]
+    },
+    "snare drum": {
+     "name": "snare drum",
+     "rarity": 50,
+     "variants": [
+      "maly buben",
+      "rytmicak",
+      "snare"
+     ]
+    },
+    "timpani": {
+     "name": "timpani",
+     "rarity": 50,
+     "variants": [
+      "kotle",
+      "kettle drums"
+     ]
+    },
+    "lute": {
+     "name": "lute",
+     "rarity": 55,
+     "variants": [
+      "lutna"
      ]
     },
     "sitar": {
      "name": "sitar",
-     "rarity": 80,
+     "rarity": 55,
      "variants": [
       "sitar"
      ]
     },
-    "marimba": {
-     "name": "marimba",
-     "rarity": 80,
-     "variants": [
-      "marimba"
-     ]
-    },
-    "bongo": {
-     "name": "bongos",
-     "rarity": 80,
-     "variants": [
-      "bonga",
-      "bongo"
-     ]
-    },
-    "castanet": {
-     "name": "castanets",
-     "rarity": 80,
-     "variants": [
-      "kastanety"
-     ]
-    },
-    "vibraphone": {
-     "name": "vibraphone",
-     "rarity": 85,
-     "variants": [
-      "vibrafon"
-     ]
-    },
-    "glockenspiel": {
-     "name": "glockenspiel",
-     "rarity": 85,
-     "variants": [
-      "zvonkohra"
-     ]
-    },
-    "ocarina": {
-     "name": "ocarina",
-     "rarity": 85,
-     "variants": [
-      "okarina"
-     ]
-    },
-    "theremin": {
-     "name": "theremin",
-     "rarity": 85,
-     "variants": [
-      "theremin"
-     ]
-    },
-    "kazoo": {
-     "name": "kazoo",
-     "rarity": 85,
-     "variants": [
-      "kazoo"
-     ]
-    },
     "lyre": {
      "name": "lyre",
-     "rarity": 85,
+     "rarity": 55,
      "variants": [
       "lyra"
      ]
     },
-    "zither": {
-     "name": "zither",
-     "rarity": 90,
+    "marimba": {
+     "name": "marimba",
+     "rarity": 60,
      "variants": [
-      "citera"
+      "marimba"
      ]
     },
-    "balalaika": {
-     "name": "balalaika",
-     "rarity": 90,
+    "glockenspiel": {
+     "name": "glockenspiel",
+     "rarity": 60,
      "variants": [
-      "balalajka"
+      "zvonkohra"
      ]
     },
-    "conga": {
-     "name": "congas",
-     "rarity": 90,
+    "vibraphone": {
+     "name": "vibraphone",
+     "rarity": 60,
      "variants": [
-      "konga"
+      "vibrafon",
+      "vibes"
+     ]
+    },
+    "gong": {
+     "name": "gong",
+     "rarity": 60,
+     "variants": [
+      "gong"
+     ]
+    },
+    "castanet": {
+     "name": "castanets",
+     "rarity": 60,
+     "variants": [
+      "kastanety"
+     ]
+    },
+    "ocarina": {
+     "name": "ocarina",
+     "rarity": 65,
+     "variants": [
+      "okarina"
+     ]
+    },
+    "pan flute": {
+     "name": "pan flute",
+     "rarity": 65,
+     "variants": [
+      "panova fletna",
+      "panpipes"
      ]
     },
     "didgeridoo": {
      "name": "didgeridoo",
-     "rarity": 90,
+     "rarity": 65,
      "variants": [
       "didgeridoo"
      ]
     },
     "cornet": {
      "name": "cornet",
-     "rarity": 90,
+     "rarity": 70,
      "variants": [
       "kornet"
      ]
     },
-    "cajon": {
-     "name": "cajon",
-     "rarity": 90,
+    "bugle": {
+     "name": "bugle",
+     "rarity": 70,
      "variants": [
-      "cajon"
+      "polnice"
      ]
     },
-    "kalimba": {
-     "name": "kalimba",
-     "rarity": 90,
+    "euphonium": {
+     "name": "euphonium",
+     "rarity": 75,
      "variants": [
-      "kalimba"
-     ]
-    },
-    "jews harp": {
-     "name": "jew's harp",
-     "rarity": 95,
-     "variants": [
-      "brumle"
-     ]
-    },
-    "hurdygurdy": {
-     "name": "hurdy-gurdy",
-     "rarity": 95,
-     "variants": [
-      "ninera"
+      "eufonium"
      ]
     },
     "sousaphone": {
      "name": "sousaphone",
-     "rarity": 95,
+     "rarity": 75,
      "variants": [
       "suzafon"
+     ]
+    },
+    "harpsichord": {
+     "name": "harpsichord",
+     "rarity": 75,
+     "variants": [
+      "cembalo",
+      "spinnet"
+     ]
+    },
+    "zither": {
+     "name": "zither",
+     "rarity": 75,
+     "variants": [
+      "citera"
+     ]
+    },
+    "balalaika": {
+     "name": "balalaika",
+     "rarity": 75,
+     "variants": [
+      "balalajka"
+     ]
+    },
+    "theremin": {
+     "name": "theremin",
+     "rarity": 80,
+     "variants": [
+      "theremin"
+     ]
+    },
+    "cajon": {
+     "name": "cajon",
+     "rarity": 80,
+     "variants": [
+      "cajon",
+      "kachon"
+     ]
+    },
+    "djembe": {
+     "name": "djembe",
+     "rarity": 80,
+     "variants": [
+      "djembe"
+     ]
+    },
+    "steelpan": {
+     "name": "steelpan",
+     "rarity": 80,
+     "variants": [
+      "steel drum",
+      "ocelovy buben"
+     ]
+    },
+    "cowbell": {
+     "name": "cowbell",
+     "rarity": 85,
+     "variants": [
+      "kravsky zvonec"
+     ]
+    },
+    "wood block": {
+     "name": "wood block",
+     "rarity": 85,
+     "variants": [
+      "woodblock"
+     ]
+    },
+    "guiro": {
+     "name": "guiro",
+     "rarity": 85,
+     "variants": [
+      "guiro"
+     ]
+    },
+    "clave": {
+     "name": "claves",
+     "rarity": 85,
+     "variants": [
+      "claves",
+      "drivka"
+     ]
+    },
+    "chime": {
+     "name": "chimes",
+     "rarity": 90,
+     "variants": [
+      "zvonky",
+      "wind chimes"
+     ]
+    },
+    "tubular bell": {
+     "name": "tubular bells",
+     "rarity": 90,
+     "variants": [
+      "trubicove zvony"
+     ]
+    },
+    "melodica": {
+     "name": "melodica",
+     "rarity": 90,
+     "variants": [
+      "melodika"
+     ]
+    },
+    "keytar": {
+     "name": "keytar",
+     "rarity": 90,
+     "variants": [
+      "keytar"
+     ]
+    },
+    "english horn": {
+     "name": "english horn",
+     "rarity": 95,
+     "variants": [
+      "anglicky roh",
+      "cor anglais"
      ]
     },
     "flugelhorn": {
@@ -4624,62 +4328,45 @@
       "kridlovka"
      ]
     },
-    "euphonium": {
-     "name": "euphonium",
-     "rarity": 100,
+    "bass drum": {
+     "name": "bass drum",
+     "rarity": 95,
      "variants": [
-      "eufonium"
+      "kopak",
+      "velky buben"
      ]
     },
-    "celesta": {
-     "name": "celesta",
-     "rarity": 100,
+    "hurdygurdy": {
+     "name": "hurdy-gurdy",
+     "rarity": 95,
      "variants": [
-      "celesta"
+      "ninera"
      ]
     },
-    "clavichord": {
-     "name": "clavichord",
-     "rarity": 100,
+    "dulcimer": {
+     "name": "dulcimer",
+     "rarity": 95,
      "variants": [
-      "klavichord"
-     ]
-    },
-    "melodica": {
-     "name": "melodica",
-     "rarity": 100,
-     "variants": [
-      "melodika"
-     ]
-    },
-    "cowbell": {
-     "name": "cowbell",
-     "rarity": 100,
-     "variants": [
-      "kravsky zvonec"
-     ]
-    },
-    "otamatone": {
-     "name": "otamatone",
-     "rarity": 100,
-     "variants": [
-      "otamatone"
+      "cimbal"
      ]
     }
    },
    "aliases": {
     "guitar": "guitar",
     "kytara": "guitar",
+    "acoustic guitar": "guitar",
+    "electric guitar": "guitar",
     "piano": "piano",
     "klavir": "piano",
+    "pianino": "piano",
     "violin": "violin",
     "housle": "violin",
+    "fiddle": "violin",
     "flute": "flute",
     "fletna": "flute",
     "drum": "drum",
     "buben": "drum",
-    "drum kit": "drum kit",
-    "bici": "drum kit",
+    "bubny": "drum",
     "trumpet": "trumpet",
     "trubka": "trumpet",
     "saxophone": "saxophone",
@@ -4689,110 +4376,147 @@
     "violoncello": "cello",
     "clarinet": "clarinet",
     "klarinet": "clarinet",
+    "bass guitar": "bass guitar",
+    "baskytara": "bass guitar",
+    "bass": "bass guitar",
+    "ukulele": "ukulele",
+    "uku": "ukulele",
     "harp": "harp",
     "harfa": "harp",
-    "trombone": "trombone",
-    "trombon": "trombone",
-    "pozoun": "trombone",
-    "tuba": "tuba",
     "accordion": "accordion",
     "akordeon": "accordion",
     "tahaci harmonika": "accordion",
-    "ukulele": "ukulele",
-    "banjo": "banjo",
-    "bendzo": "banjo",
-    "organ": "organ",
-    "varhany": "organ",
-    "synthesizer": "synthesizer",
-    "syntetizator": "synthesizer",
-    "klavesy": "synthesizer",
-    "synth": "synthesizer",
-    "double bass": "double bass",
-    "kontraba": "double bass",
-    "basa": "double bass",
-    "viola": "viola",
+    "trombone": "trombone",
+    "pozoun": "trombone",
+    "trombon": "trombone",
+    "tuba": "tuba",
     "oboe": "oboe",
     "hoboj": "oboe",
-    "bassoon": "bassoon",
-    "fagot": "bassoon",
     "french horn": "french horn",
     "lesni roh": "french horn",
     "horn": "french horn",
+    "recorder": "recorder",
+    "zobcova fletna": "recorder",
+    "harmonica": "harmonica",
+    "foukaci harmonika": "harmonica",
+    "mouth organ": "harmonica",
+    "bagpipe": "bagpipe",
+    "dudy": "bagpipe",
+    "pipe": "bagpipe",
+    "synthesizer": "synthesizer",
+    "syntezator": "synthesizer",
+    "synth": "synthesizer",
+    "keyboard": "keyboard",
+    "klavesy": "keyboard",
+    "organ": "organ",
+    "varhany": "organ",
+    "pipe organ": "organ",
+    "banjo": "banjo",
+    "bendzo": "banjo",
     "xylophone": "xylophone",
     "xylofon": "xylophone",
     "tambourine": "tambourine",
     "tamburina": "tambourine",
-    "triangle": "triangle",
-    "triangl": "triangle",
-    "harmonica": "harmonica",
-    "foukaci harmonika": "harmonica",
-    "bagpipe": "bagpipe",
-    "dudy": "bagpipe",
+    "viola": "viola",
+    "double bass": "double bass",
+    "kontraba": "double bass",
+    "upright bass": "double bass",
+    "string bass": "double bass",
     "mandolin": "mandolin",
     "mandolina": "mandolin",
-    "lute": "lute",
-    "loutna": "lute",
-    "cymbal": "cymbal",
-    "cinely": "cymbal",
-    "cinele": "cymbal",
-    "gong": "gong",
-    "timpani": "timpani",
-    "tympany": "timpani",
-    "maraca": "maraca",
-    "rumbakoule": "maraca",
     "piccolo": "piccolo",
     "pikola": "piccolo",
-    "recorder": "recorder",
-    "zobcova fletna": "recorder",
-    "harpsichord": "harpsichord",
-    "cembalo": "harpsichord",
-    "sitar": "sitar",
-    "marimba": "marimba",
+    "bassoon": "bassoon",
+    "fagot": "bassoon",
+    "triangle": "triangle",
+    "triangl": "triangle",
+    "cymbal": "cymbal",
+    "cinely": "cymbal",
+    "maraca": "maraca",
+    "rumbakoule": "maraca",
     "bongo": "bongo",
     "bonga": "bongo",
-    "castanet": "castanet",
-    "kastanety": "castanet",
-    "vibraphone": "vibraphone",
-    "vibrafon": "vibraphone",
-    "glockenspiel": "glockenspiel",
-    "zvonkohra": "glockenspiel",
-    "ocarina": "ocarina",
-    "okarina": "ocarina",
-    "theremin": "theremin",
-    "kazoo": "kazoo",
+    "bongo drum": "bongo",
+    "conga": "conga",
+    "konga": "conga",
+    "snare drum": "snare drum",
+    "maly buben": "snare drum",
+    "rytmicak": "snare drum",
+    "snare": "snare drum",
+    "timpani": "timpani",
+    "kotle": "timpani",
+    "kettle drum": "timpani",
+    "lute": "lute",
+    "lutna": "lute",
+    "sitar": "sitar",
     "lyre": "lyre",
     "lyra": "lyre",
+    "marimba": "marimba",
+    "glockenspiel": "glockenspiel",
+    "zvonkohra": "glockenspiel",
+    "vibraphone": "vibraphone",
+    "vibrafon": "vibraphone",
+    "vibe": "vibraphone",
+    "gong": "gong",
+    "castanet": "castanet",
+    "kastanety": "castanet",
+    "ocarina": "ocarina",
+    "okarina": "ocarina",
+    "pan flute": "pan flute",
+    "panova fletna": "pan flute",
+    "panpipe": "pan flute",
+    "didgeridoo": "didgeridoo",
+    "cornet": "cornet",
+    "kornet": "cornet",
+    "bugle": "bugle",
+    "polnice": "bugle",
+    "euphonium": "euphonium",
+    "eufonium": "euphonium",
+    "sousaphone": "sousaphone",
+    "suzafon": "sousaphone",
+    "harpsichord": "harpsichord",
+    "cembalo": "harpsichord",
+    "spinnet": "harpsichord",
     "zither": "zither",
     "citera": "zither",
     "balalaika": "balalaika",
     "balalajka": "balalaika",
-    "conga": "conga",
-    "konga": "conga",
-    "didgeridoo": "didgeridoo",
-    "cornet": "cornet",
-    "kornet": "cornet",
+    "theremin": "theremin",
     "cajon": "cajon",
-    "kalimba": "kalimba",
-    "jews harp": "jews harp",
-    "brumle": "jews harp",
-    "hurdygurdy": "hurdygurdy",
-    "ninera": "hurdygurdy",
-    "sousaphone": "sousaphone",
-    "suzafon": "sousaphone",
-    "flugelhorn": "flugelhorn",
-    "kridlovka": "flugelhorn",
-    "euphonium": "euphonium",
-    "eufonium": "euphonium",
-    "celesta": "celesta",
-    "clavichord": "clavichord",
-    "klavichord": "clavichord",
-    "melodica": "melodica",
-    "melodika": "melodica",
+    "kachon": "cajon",
+    "djembe": "djembe",
+    "steelpan": "steelpan",
+    "steel drum": "steelpan",
+    "ocelovy buben": "steelpan",
     "cowbell": "cowbell",
     "kravsky zvonec": "cowbell",
-    "otamatone": "otamatone"
+    "wood block": "wood block",
+    "woodblock": "wood block",
+    "guiro": "guiro",
+    "clave": "clave",
+    "drivka": "clave",
+    "chime": "chime",
+    "zvonky": "chime",
+    "wind chime": "chime",
+    "tubular bell": "tubular bell",
+    "trubicove zvony": "tubular bell",
+    "melodica": "melodica",
+    "melodika": "melodica",
+    "keytar": "keytar",
+    "english horn": "english horn",
+    "anglicky roh": "english horn",
+    "cor anglai": "english horn",
+    "flugelhorn": "flugelhorn",
+    "kridlovka": "flugelhorn",
+    "bass drum": "bass drum",
+    "kopak": "bass drum",
+    "velky buben": "bass drum",
+    "hurdygurdy": "hurdygurdy",
+    "ninera": "hurdygurdy",
+    "dulcimer": "dulcimer",
+    "cimbal": "dulcimer"
    }
   }
  },
- "generatedAt": "2026-12-02T12:52:44.399Z"
+ "generatedAt": "2026-12-02T13:24:21.662Z"
 }
