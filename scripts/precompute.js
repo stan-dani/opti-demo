@@ -24,7 +24,7 @@ const LIMIT = Number(args.limit || Infinity);
 const SYSTEM = `You prepare answer lists for a word game. Players answer a question with 1-3 words and win points for answers that are CORRECT but RARE (answers few other players would think of).
 
 List every valid answer that exists for the question, as groups: answers that mean the same thing (synonyms, other names, common translations, alternative spellings) form one group. At most ${MAX} groups; a narrow question may have only a few, do not pad the list.
-For each group give its canonical name (the most common name), its variants, and a rarity 0-100: how unusual the answer is among typical players. 0 = the most obvious answer, 100 = obscure but correct.
+For each group give its canonical name in English (the most common English name), its variants (other names and spellings, and translations players may type, e.g. Czech), and a rarity 0-100: how unusual the answer is among typical players. 0 = the most obvious answer, 100 = obscure but correct.
 
 Output one group per line, exactly: canonical;variant1,variant2;rarity
 A group without variants: canonical;;rarity
