@@ -15,7 +15,7 @@ Return ONLY a JSON object, no other text, one of:
 {"match": null, "valid": false}`;
 
 // Verdict for an answer the alias table doesn't know. `known` = the question's canonical names (no variants,
-// those are matched in code). Returns { valid, canonical, rarity, usage } or { error, usage } (don't learn it).
+// those are matched in code), as display names. Returns { valid, canonical, rarity, usage } or { error, usage } (don't learn it).
 async function classify({ question, answer, known, model }) {
   const r = await callModel({
     model,
@@ -32,8 +32,8 @@ async function classify({ question, answer, known, model }) {
 function parseVerdict(text) {
   try {
     const j = JSON.parse(text.match(/\{[\s\S]*\}/)[0]);
-    if (j.match) return { valid: true, canonical: key(j.match), rarity: clamp(j.rarity ?? 50) };
-    if (j.valid === true) return { valid: true, canonical: key(j.canonical || ""), rarity: clamp(j.rarity) };
+    if (j.match) return { valid: true, canonical: key(j.match), name: String(j.match), rarity: clamp(j.rarity ?? 50) };
+    if (j.valid === true) return { valid: true, canonical: key(j.canonical || ""), name: j.canonical ? String(j.canonical) : undefined, rarity: clamp(j.rarity) };
     if (j.valid === false) return { valid: false };
   } catch {}
   return { error: "could not parse model output", raw: text };
@@ -140,9 +140,9 @@ module.exports = { classify, classifyMock, parseVerdict, parseGemini, callModel 
 
 if (require.main === module) {
   const assert = require("assert");
-  assert.deepEqual(parseVerdict('{"match": "Orca"}'), { valid: true, canonical: "orca", rarity: 50 });
+  assert.deepEqual(parseVerdict('{"match": "Orca"}'), { valid: true, canonical: "orca", name: "Orca", rarity: 50 });
   assert.deepEqual(parseVerdict('Sure: {"match": null, "valid": true, "canonical": "Vaquitas", "rarity": 120}'),
-    { valid: true, canonical: "vaquita", rarity: 100 });
+    { valid: true, canonical: "vaquita", name: "Vaquitas", rarity: 100 });
   assert.deepEqual(parseVerdict('{"match": null, "valid": false}'), { valid: false });
   assert.ok(parseVerdict("I cannot help with that").error);
   assert.ok(parseVerdict('{"match": null}').error);

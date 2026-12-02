@@ -2,11 +2,11 @@
 //
 // questions[id] = {
 //   question, model, usage, costUSD,                      // from precompute
-//   groups:  { [canonical]: { rarity, variants: [] } },    // one group = one answer and its variants
+//   groups:  { [canonical]: { name, rarity, variants: [] } }, // one group = one answer and its variants
 //   aliases: { [key]: canonical },                         // precomputed: canonical names + variants
 //   learned: { [key]: canonical | INVALID },               // runtime: what the LLM decided, memory only
 // }
-// canonical = key(canonical name), so it can be looked up like any alias.
+// canonical = key(name), used for matching only ("octopus" -> "octopu"); show `name` to players.
 const fs = require("fs");
 const path = require("path");
 
@@ -55,7 +55,7 @@ function buildGroups(list) {
   for (const g of list) {
     const c = key(g.name);
     if (!c || groups[c] || aliases[c]) continue;
-    groups[c] = { rarity: g.rarity, variants: g.variants };
+    groups[c] = { name: g.name, rarity: g.rarity, variants: g.variants };
     for (const v of [g.name, ...g.variants]) if (key(v) && !(key(v) in aliases)) aliases[key(v)] = c;
   }
   return { groups, aliases };
@@ -63,8 +63,8 @@ function buildGroups(list) {
 
 const result = (q, canonical, source, fuzzy = false) =>
   canonical === INVALID
-    ? { valid: false, rarity: 0, canonical: null, source }
-    : { valid: true, rarity: q.groups[canonical].rarity, canonical, source, fuzzy };
+    ? { valid: false, rarity: 0, canonical: null, name: null, source }
+    : { valid: true, rarity: q.groups[canonical].rarity, canonical, name: q.groups[canonical].name ?? canonical, source, fuzzy };
 
 // Exact alias (precomputed or learned), then the single closest valid alias within maxTypos.
 // Returns { valid, rarity, canonical, source: "list" | "learned" | "fuzzy" } or null (unknown: ask the LLM).
@@ -93,7 +93,7 @@ function learn(data, questionId, answer, verdict) {
   let c = key(verdict.canonical || answer);
   const known = q.aliases[c] ?? q.learned[c];               // canonical given as a variant: join that group
   if (known && known !== INVALID) c = known;
-  if (!q.groups[c]) q.groups[c] = { rarity: verdict.rarity, variants: [], learned: true };
+  if (!q.groups[c]) q.groups[c] = { name: verdict.name || verdict.canonical || answer, rarity: verdict.rarity, variants: [], learned: true };
   if (!(c in q.aliases)) q.learned[c] = c;
   if (!(key(answer) in q.aliases)) q.learned[key(answer)] = c;
 }
@@ -119,14 +119,17 @@ if (require.main === module) {
     { name: "house", variants: [], rarity: 4 },
     { name: "nudibranch", variants: ["sea slug"], rarity: 90 },
     { name: "Orcas", variants: [], rarity: 99 },  // duplicate of "orca": ignored
+    { name: "octopus", variants: ["chobotnice"], rarity: 5 },
   ]) } };
   const r = (a) => lookup(data, "q1", a);
-  assert.deepEqual(r(" DOLPHINS "), { valid: true, rarity: 5, canonical: "dolphin", source: "list", fuzzy: false });
+  assert.deepEqual(r(" DOLPHINS "), { valid: true, rarity: 5, canonical: "dolphin", name: "dolphin", source: "list", fuzzy: false });
   assert.equal(r("Delfin").canonical, "dolphin");          // variant, accent-insensitive
   assert.equal(r("killer whales").canonical, "orca");      // variant + plural
   assert.equal(r("orcas").rarity, 40);                     // duplicate group did not overwrite
+  assert.equal(r("octopuses").canonical, "octopu");        // matching key...
+  assert.equal(r("Chobotnice").name, "octopus");           // ...but players see the real name
   assert.equal(r("Sea  Otters").rarity, 0);                // rarity 0 is a hit
-  assert.deepEqual(r("dlophin"), { valid: true, rarity: 5, canonical: "dolphin", source: "fuzzy", fuzzy: true });
+  assert.deepEqual(r("dlophin"), { valid: true, rarity: 5, canonical: "dolphin", name: "dolphin", source: "fuzzy", fuzzy: true });
   assert.equal(r("kilelr whale").canonical, "orca");       // typo in a variant
   assert.equal(r("nudibrnahc").canonical, "nudibranch");   // long word: 2 typos
   assert.equal(r("tunaa").canonical, "tuna");
@@ -136,9 +139,10 @@ if (require.main === module) {
   assert.equal(lookup(data, "q2", "dolphin"), null);       // question without a list
 
   learn(data, "q1", "Camel", { valid: false });
-  assert.deepEqual(r("camels"), { valid: false, rarity: 0, canonical: null, source: "learned" });
+  assert.deepEqual(r("camels"), { valid: false, rarity: 0, canonical: null, name: null, source: "learned" });
   assert.equal(r("cmael"), null);                          // typos never fuzzy-match an invalid answer
-  learn(data, "q1", "vaquitas", { valid: true, canonical: "Vaquita", rarity: 95 });
+  learn(data, "q1", "vaquitas", { valid: true, canonical: "vaquita", name: "Vaquita", rarity: 95 });
+  assert.equal(r("vaquita").name, "Vaquita");
   assert.equal(r("vaquita").source, "learned");
   assert.equal(r("vakuita").canonical, "vaquita");         // fuzzy on learned answers too
   learn(data, "q1", "grampus", { valid: true, canonical: "orca", rarity: 70 });

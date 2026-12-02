@@ -68,7 +68,7 @@ async function handleAnswer(body) {
 
 async function judge(q, answer, model) {
   const t0 = Date.now();
-  const known = Object.keys(pre.table(tables, q.id).groups); // canonical names only; variants are matched in code
+  const known = Object.values(pre.table(tables, q.id).groups).map((g) => g.name); // names only; variants are matched in code
   const v = MOCK ? classifyMock({ question: q.text, answer, known }) : await classify({ question: q.text, answer, known, model });
   const cost = costUSD(model, v.usage.input, v.usage.output);
 
@@ -90,7 +90,7 @@ async function judge(q, answer, model) {
 }
 
 const view = (base, r, cost) => ({
-  ...base, valid: r.valid, rarity: r.rarity, points: r.rarity, canonical: r.canonical, source: r.source,
+  ...base, valid: r.valid, rarity: r.rarity, points: r.rarity, canonical: r.name, source: r.source,
   ...(r.reason && { reason: r.reason }), costUSD: cost,
 });
 
