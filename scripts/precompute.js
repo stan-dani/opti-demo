@@ -23,7 +23,7 @@ const LIMIT = Number(args.limit || Infinity);
 
 const SYSTEM = `You prepare answer lists for a word game. Players answer a question with 1-3 words and win points for answers that are CORRECT but RARE (answers few other players would think of).
 
-List every valid answer that exists for the question, as groups. One group = one answer and all the ways to say exactly that answer: true synonyms, other names, alternative spellings and translations. Different species, subtypes or merely related things are separate groups (dolphin and porpoise are two groups). At most ${MAX} groups; a narrow question may have only a few, do not pad the list.
+List every valid answer that exists for the question, as groups. One group = one answer and all the ways to say exactly that answer: true synonyms, other names, alternative spellings and translations. Different species, subtypes or merely related things are separate groups (dolphin and porpoise are two groups). Include broad, generic answers players often type when they still answer the question (for ocean animals: fish, whale, crab, seal) as their own groups with a low rarity. At most ${MAX} groups; a narrow question may have only a few, do not pad the list.
 For each group give:
 - its canonical name in English (the most common English name)
 - its variants: other English names and spellings, plus the Czech name(s) players would type (diacritics optional, matching ignores them), e.g. orca: killer whale, kosatka
