@@ -69,8 +69,8 @@ async function handleAnswer(body) {
 
 async function judge(q, answer, model) {
   const t0 = Date.now();
-  const known = Object.values(pre.table(tables, q.id).groups).map((g) => g.name); // names only; variants are matched in code
-  const v = MOCK ? classifyMock({ question: q.text, answer, known }) : await classify({ question: q.text, answer, known, model });
+  const scale = pre.anchors(tables, q.id); // ~25 groups spread over the rarity range; the rest is matched in code
+  const v = MOCK ? classifyMock({ question: q.text, answer, scale }) : await classify({ question: q.text, answer, scale, model });
   const cost = costUSD(model, v.usage.input, v.usage.output);
 
   stats.bySource.llm++;

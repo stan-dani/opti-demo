@@ -99,7 +99,15 @@ function learn(data, questionId, answer, verdict) {
   if (!(key(answer) in q.aliases)) q.learned[key(answer)] = c;
 }
 
-module.exports = { FILE, INVALID, normalize, key, editDistance, load, save, table, buildGroups, lookup, learn };
+// ~n groups spread evenly over the rarity scale (most common .. rarest), as "name rarity" examples for the
+// judging model. Lets it rate a new answer on the precompute's scale without sending the whole list.
+function anchors(data, questionId, n = 25) {
+  const g = Object.values(table(data, questionId).groups).sort((a, b) => a.rarity - b.rarity);
+  if (g.length <= n) return g;
+  return [...new Set(Array.from({ length: n }, (_, i) => Math.round((i * (g.length - 1)) / (n - 1))))].map((i) => g[i]);
+}
+
+module.exports = { FILE, INVALID, normalize, key, editDistance, load, save, table, buildGroups, lookup, learn, anchors };
 
 if (require.main === module) {
   const assert = require("assert");
@@ -155,5 +163,12 @@ if (require.main === module) {
   assert.equal(data.questions.q1.groups["killer whale"], undefined);
   learn(data, "q2", "dolphin", { valid: true, canonical: "dolphin", rarity: 8 });
   assert.equal(lookup(data, "q2", "Dolphins").rarity, 8);  // works without a precomputed list
+  const big = { questions: { q: buildGroups(Array.from({ length: 100 }, (_, i) => ({ name: `a${i}`, variants: [], rarity: i }))) } };
+  const an = anchors(big, "q", 25);
+  assert.equal(an.length, 25);
+  assert.equal(an[0].rarity, 0); assert.equal(an[24].rarity, 99);    // covers both ends of the scale
+  assert.ok(an.every((x, i) => i === 0 || x.rarity > an[i - 1].rarity)); // sorted, no duplicates
+  assert.equal(anchors(data, "q1", 25).length, Object.keys(data.questions.q1.groups).length); // small list: all
+  assert.deepEqual(anchors(data, "q9"), []);                         // no list yet
   console.log("precomputed.js ok");
 }

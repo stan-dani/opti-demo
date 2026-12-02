@@ -28,16 +28,17 @@ PER ANSWER
     │  not found
     3. same answer already being judged?  wait for that call instead of a new one   source: waited
     │
-    4. cheap LLM (Haiku 5.5, ~$0.00008)  gets the question, the canonical names (not variants) and the answer
-    │    {"match": "orca"}                                         -> joins that group, rarity from the list
-    │    {"match": null, "valid": true, "canonical": "vaquita", "rarity": 95}  -> new group
-    │    {"match": null, "valid": false}                           -> invalid
+    4. cheap LLM (Gemini Flash-Lite / Haiku)  gets the question, a rarity scale (~25 groups spread from the
+    │    most common to the rarest, e.g. "fish 0, eel 25, conch 60, lancetfish 90") and the answer
+    │    {"valid": true, "canonical": "orca", ...}     -> "orca" is already a group or variant: joins it, list rarity
+    │    {"valid": true, "canonical": "vaquita", "rarity": 95}  -> new group, rarity on the list's scale
+    │    {"valid": false}                              -> invalid
     │                                                                                      source: llm
     5. learn: save the answer as an alias (valid or invalid)
              -> the next player with this answer, or a typo of it, is resolved at step 2 for $0
 ```
 
-Points = the group's rarity (0–100). All variants of one answer get the same score, set by Opus, which sees the whole list at once. Haiku only matches answers to that list, and judges answers that are not on it.
+Points = the group's rarity (0–100). All variants of one answer get the same score, set by Opus, which sees the whole list at once. The cheap model never sees the whole list: it names the answer in English (code then joins an existing group, keeping Opus's rarity) and rates truly new answers against the ~25 examples, so its numbers sit on Opus's scale.
 
 ### Cost at 140,000 answers/day
 
