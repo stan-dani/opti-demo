@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "POC: rank 1-3 word answers by rarity + relevance with Claude, and measure cost",
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=21.7" },
   "scripts": {
     "start": "node server.js",
     "test:price": "node scripts/run-test.js",
     "precompute": "node scripts/precompute.js",
-    "test": "node src/precomputed.js"
+    "test": "node src/precomputed.js && node src/ranker.js"
   }
 }

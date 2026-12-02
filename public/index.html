@@ -68,8 +68,8 @@ $("form").onsubmit = async (e) => {
   score += r.points; $("score").textContent = score;
   rows.push({ q: game.questions[idx].text, ...r });
   $("result").innerHTML = `<div class="result ${r.valid ? "ok" : "bad"}">
-    <b>${r.valid ? "+" + r.points + " points" : "Not valid"}</b> — ${esc(r.reason)}<br>
-    <span class="muted">${r.cached ? "cached, $0" : `${r.usage.input} in / ${r.usage.output} out tokens · $${r.costUSD.toFixed(6)} · ${r.latencyMs} ms`}${r.mock ? " · MOCK" : ""}</span></div>`;
+    <b>${r.valid ? "+" + r.points + " points" : "Not valid"}</b>${r.canonical ? ` — as "${esc(r.canonical)}"` : ""}${r.reason ? ` — ${esc(r.reason)}` : ""}<br>
+    <span class="muted">${r.source !== "llm" ? `${r.source}, $0` : `LLM: ${r.usage.input} in / ${r.usage.output} out tokens · $${r.costUSD.toFixed(6)} · ${r.latencyMs} ms`}${r.mock ? " · MOCK" : ""}</span></div>`;
   refreshStats();
   idx++;
   if (idx < 7) setTimeout(show, 1200); else setTimeout(summary, 1200);
@@ -81,9 +81,8 @@ function summary() {
 }
 async function refreshStats() {
   const s = await (await fetch("/api/stats")).json();
-  const p = s.projection140kPerDay;
-  $("stats").textContent = `Session: ${s.llmCalls} LLM calls, $${s.costUSD.toFixed(4)}, avg ${s.avgInputTokens} in / ${s.avgOutputTokens} out tokens` +
-    (p ? ` · at 140k/day → haiku $${p.haiku.perDay}, sonnet $${p.sonnet.perDay}, opus $${p.opus.perDay}` : "");
+  $("stats").textContent = `Session: ${s.answers} answers, ${s.llmCalls} LLM calls (${Math.round(s.llmRate * 100)}%), ` +
+    `$${s.costUSD.toFixed(4)}, avg ${s.avgInputTokens} in / ${s.avgOutputTokens} out tokens per call`;
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("again").onclick = newGame;

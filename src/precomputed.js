@@ -1,16 +1,24 @@
-// Precomputed answer lists: data/precomputed.json, written by scripts/precompute.js.
-// { questions: { [questionId]: { model, answers: { [key]: rarity }, usage, costUSD } } }
+// Answer table per question: data/precomputed.json (written by scripts/precompute.js) + answers learned at runtime.
+//
+// questions[id] = {
+//   question, model, usage, costUSD,                      // from precompute
+//   groups:  { [canonical]: { rarity, variants: [] } },    // one group = one answer and its variants
+//   aliases: { [key]: canonical },                         // precomputed: canonical names + variants
+//   learned: { [key]: canonical | INVALID },               // runtime: what the LLM decided, memory only
+// }
+// canonical = key(canonical name), so it can be looked up like any alias.
 const fs = require("fs");
 const path = require("path");
 
 const FILE = path.join(__dirname, "..", "data", "precomputed.json");
+const INVALID = "#invalid";
 
 const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 
-// Same key for the list and the player's answer: normalized, leading article dropped, naive plural folding
-// ("the Dolphins" -> "dolphin"). Irregular plurals (mice/mouse) are left to fuzzy match or the classifier.
+// Same key for list entries and player answers: normalized, punctuation and leading article dropped,
+// naive plural folding ("the Dolphins!" -> "dolphin"). Irregular plurals are left to fuzzy match or the LLM.
 const key = (s) => {
-  const n = normalize(s).replace(/[^\p{L}\p{N} ]/gu, "").replace(/^(the|a|an) /, "").trim();
+  const n = normalize(String(s)).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").replace(/^(the|a|an) /, "").trim();
   return n.length > 3 && n.endsWith("s") && !n.endsWith("ss") ? n.slice(0, -1) : n;
 };
 
@@ -27,66 +35,118 @@ function editDistance(a, b) {
 }
 
 // Typos allowed by answer length. Short words get none: "cat"/"bat" are different answers.
-// ponytail: a 1-letter typo can still hit a different real word ("moose" -> "mouse") when only one of them
-// is on the list; ambiguous matches (two entries equally close) are rejected and go to the classifier.
+// ponytail: a 1-letter typo can still hit a different real word ("moose" -> "mouse") when only one of them is
+// known; matches equally close to two different answers are rejected and go to the LLM.
 const maxTypos = (n) => (n >= 8 ? 2 : n >= 5 ? 1 : 0);
 
-function load() {
-  return fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { questions: {} };
+const load = () => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { questions: {} });
+const save = (data) => fs.writeFileSync(FILE, JSON.stringify(data, null, 1));
+
+// The question's table, created empty for questions that were never precomputed.
+function table(data, questionId) {
+  const q = (data.questions[questionId] ||= { groups: {}, aliases: {} });
+  q.learned ||= {};
+  return q;
 }
 
-function save(data) {
-  fs.writeFileSync(FILE, JSON.stringify(data, null, 1));
-}
-
-// Finds the answer on the question's list: exact key first, then the single closest entry within maxTypos.
-// Returns { rarity, entry, fuzzy } or null.
-function lookup(data, questionId, answer) {
-  const list = data.questions[questionId]?.answers;
-  if (!list) return null;
-  const k = key(answer);
-  if (k in list) return { rarity: list[k], entry: k, fuzzy: false };
-  const max = maxTypos(k.length);
-  let best = null, bestD = Infinity, tie = false;
-  for (const e of Object.keys(list)) {
-    if (!max || Math.abs(e.length - k.length) > max) continue;
-    const dist = editDistance(k, e);
-    if (dist < bestD) { best = e; bestD = dist; tie = false; } else if (dist === bestD) tie = true;
+// Turns precompute groups [{ name, variants, rarity }] into { groups, aliases }. First group wins a shared variant.
+function buildGroups(list) {
+  const groups = {}, aliases = {};
+  for (const g of list) {
+    const c = key(g.name);
+    if (!c || groups[c] || aliases[c]) continue;
+    groups[c] = { rarity: g.rarity, variants: g.variants };
+    for (const v of [g.name, ...g.variants]) if (key(v) && !(key(v) in aliases)) aliases[key(v)] = c;
   }
-  return best !== null && bestD <= max && !tie ? { rarity: list[best], entry: best, fuzzy: true } : null;
+  return { groups, aliases };
 }
 
-// Adds an answer the model judged valid to the in-memory list, so its later typos/variants match for $0.
-function learn(data, questionId, answer, rarity) {
-  const list = data.questions[questionId]?.answers;
-  if (list && !(key(answer) in list)) list[key(answer)] = rarity;
+const result = (q, canonical, source, fuzzy = false) =>
+  canonical === INVALID
+    ? { valid: false, rarity: 0, canonical: null, source }
+    : { valid: true, rarity: q.groups[canonical].rarity, canonical, source, fuzzy };
+
+// Exact alias (precomputed or learned), then the single closest valid alias within maxTypos.
+// Returns { valid, rarity, canonical, source: "list" | "learned" | "fuzzy" } or null (unknown: ask the LLM).
+function lookup(data, questionId, answer) {
+  const q = table(data, questionId);
+  const k = key(answer);
+  if (k in q.aliases) return result(q, q.aliases[k], "list");
+  if (k in q.learned) return result(q, q.learned[k], "learned");
+
+  const max = maxTypos(k.length);
+  if (!max) return null;
+  let bestD = Infinity, targets = new Set();
+  for (const [alias, c] of [...Object.entries(q.aliases), ...Object.entries(q.learned)]) {
+    if (c === INVALID || Math.abs(alias.length - k.length) > max) continue; // never fuzzy-match into "invalid"
+    const dist = editDistance(k, alias);
+    if (dist < bestD) { bestD = dist; targets = new Set([c]); } else if (dist === bestD) targets.add(c);
+  }
+  return bestD <= max && targets.size === 1 ? result(q, [...targets][0], "fuzzy", true) : null;
 }
 
-module.exports = { FILE, normalize, key, load, save, lookup, learn, editDistance };
+// Stores the LLM's verdict as an alias, so the next player with this answer (or a typo of it) costs $0.
+// verdict: { valid: false } | { valid: true, canonical, rarity } — a new canonical becomes a new group.
+function learn(data, questionId, answer, verdict) {
+  const q = table(data, questionId);
+  if (!verdict.valid) { q.learned[key(answer)] = INVALID; return; }
+  let c = key(verdict.canonical || answer);
+  const known = q.aliases[c] ?? q.learned[c];               // canonical given as a variant: join that group
+  if (known && known !== INVALID) c = known;
+  if (!q.groups[c]) q.groups[c] = { rarity: verdict.rarity, variants: [], learned: true };
+  if (!(c in q.aliases)) q.learned[c] = c;
+  if (!(key(answer) in q.aliases)) q.learned[key(answer)] = c;
+}
+
+module.exports = { FILE, INVALID, normalize, key, editDistance, load, save, table, buildGroups, lookup, learn };
 
 if (require.main === module) {
   const assert = require("assert");
   assert.equal(key("Dolphins"), "dolphin");
+  assert.equal(key("The Dolphins!"), "dolphin");
   assert.equal(key("Ježek"), "jezek");
   assert.equal(key("glass"), "glass");
   assert.equal(key("bus"), "bus");
-  assert.equal(key("The Dolphins!"), "dolphin");
-  assert.equal(editDistance("dolphin", "dlophin"), 1); // swapped neighbours
+  assert.equal(editDistance("dolphin", "dlophin"), 1);
   assert.equal(editDistance("kitten", "sitting"), 3);
-  const d = { questions: { q1: { answers: { dolphin: 5, "sea otter": 0, tuna: 10, horse: 3, house: 40, cat: 1, nudibranch: 90 } } } };
-  const r = (a) => lookup(d, "q1", a);
-  assert.deepEqual(r(" DOLPHINS "), { rarity: 5, entry: "dolphin", fuzzy: false });
-  assert.equal(r("Sea  Otters").rarity, 0);         // rarity 0 is a hit, not a miss
-  assert.deepEqual(r("dlophin"), { rarity: 5, entry: "dolphin", fuzzy: true });
-  assert.equal(r("nudibrnach").entry, "nudibranch"); // long word: up to 2 typos
-  assert.equal(r("nudibrnahc").entry, "nudibranch");
-  assert.equal(r("tunaa").entry, "tuna");           // 5 letters: 1 typo ok
-  assert.equal(r("hoose"), null);                   // equally close to horse and house: ambiguous
-  assert.equal(r("bat"), null);                     // short words: no typos
+
+  const data = { questions: { q1: buildGroups([
+    { name: "dolphin", variants: ["delfín", "bottlenose dolphin"], rarity: 5 },
+    { name: "orca", variants: ["killer whale", "kosatka"], rarity: 40 },
+    { name: "sea otter", variants: [], rarity: 0 },
+    { name: "tuna", variants: [], rarity: 10 },
+    { name: "horse", variants: [], rarity: 3 },   // not ocean animals, only here to test ambiguity
+    { name: "house", variants: [], rarity: 4 },
+    { name: "nudibranch", variants: ["sea slug"], rarity: 90 },
+    { name: "Orcas", variants: [], rarity: 99 },  // duplicate of "orca": ignored
+  ]) } };
+  const r = (a) => lookup(data, "q1", a);
+  assert.deepEqual(r(" DOLPHINS "), { valid: true, rarity: 5, canonical: "dolphin", source: "list", fuzzy: false });
+  assert.equal(r("Delfin").canonical, "dolphin");          // variant, accent-insensitive
+  assert.equal(r("killer whales").canonical, "orca");      // variant + plural
+  assert.equal(r("orcas").rarity, 40);                     // duplicate group did not overwrite
+  assert.equal(r("Sea  Otters").rarity, 0);                // rarity 0 is a hit
+  assert.deepEqual(r("dlophin"), { valid: true, rarity: 5, canonical: "dolphin", source: "fuzzy", fuzzy: true });
+  assert.equal(r("kilelr whale").canonical, "orca");       // typo in a variant
+  assert.equal(r("nudibrnahc").canonical, "nudibranch");   // long word: 2 typos
+  assert.equal(r("tunaa").canonical, "tuna");
+  assert.equal(r("hoose"), null);                          // as close to horse as to house
+  assert.equal(r("bat"), null);                            // short: no typos
   assert.equal(r("camel"), null);
-  assert.equal(lookup(d, "q2", "dolphin"), null);
-  learn(d, "q1", "Orcas", 60);
-  assert.equal(r("orca").rarity, 60);
-  assert.equal(r("orcaa").rarity, 60);            // learned entries match fuzzily too
+  assert.equal(lookup(data, "q2", "dolphin"), null);       // question without a list
+
+  learn(data, "q1", "Camel", { valid: false });
+  assert.deepEqual(r("camels"), { valid: false, rarity: 0, canonical: null, source: "learned" });
+  assert.equal(r("cmael"), null);                          // typos never fuzzy-match an invalid answer
+  learn(data, "q1", "vaquitas", { valid: true, canonical: "Vaquita", rarity: 95 });
+  assert.equal(r("vaquita").source, "learned");
+  assert.equal(r("vakuita").canonical, "vaquita");         // fuzzy on learned answers too
+  learn(data, "q1", "grampus", { valid: true, canonical: "orca", rarity: 70 });
+  assert.equal(r("grampus").rarity, 40);                   // joins the existing group, keeps its rarity
+  learn(data, "q1", "blackfish", { valid: true, canonical: "killer whale", rarity: 70 });
+  assert.equal(r("blackfish").canonical, "orca");          // canonical given as a variant -> orca group
+  assert.equal(data.questions.q1.groups["killer whale"], undefined);
+  learn(data, "q2", "dolphin", { valid: true, canonical: "dolphin", rarity: 8 });
+  assert.equal(lookup(data, "q2", "Dolphins").rarity, 8);  // works without a precomputed list
   console.log("precomputed.js ok");
 }

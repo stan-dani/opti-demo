@@ -1,162 +1,162 @@
-# One game = 7 lines. Format: question | common answer | rare-but-valid answer | invalid answer
+# One game = 7 lines. Format: question | common answer | rare-but-valid answer | invalid answer | synonym of the common answer (or -)
 # Games are separated by a line starting with "## ".
 ## Game 1
-Name an animal that lives in the ocean | dolphin | nudibranch | camel
-Name a fruit that is red | apple | lingonberry | banana
-Name something you find in a kitchen | fridge | mandoline | snowplow
-Name a European capital city | Paris | Vaduz | Toronto
-Name a musical instrument | guitar | theremin | hammer
-Name a sport played with a ball | football | sepak takraw | chess
-Name something that is cold | ice | liquid nitrogen | sun
+Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín
+Name a fruit that is red | apple | lingonberry | banana | jablko
+Name something you find in a kitchen | fridge | mandoline | snowplow | refrigerator
+Name a European capital city | Paris | Vaduz | Toronto | Paříž
+Name a musical instrument | guitar | theremin | hammer | kytara
+Name a sport played with a ball | football | sepak takraw | chess | soccer
+Name something that is cold | ice | liquid nitrogen | sun | led
 ## Game 2
-Name a color | blue | vermilion | loud
-Name a vegetable | carrot | kohlrabi | salmon
-Name a job that requires a uniform | police officer | beekeeper | freelancer
-Name a bird that can't fly | penguin | kakapo | eagle
-Name a dog breed | labrador | xoloitzcuintli | persian
-Name something with wheels | car | rollator | canoe
-Name a type of cheese | cheddar | olomoucke tvaruzky | tofu
+Name a color | blue | vermilion | loud | modrá
+Name a vegetable | carrot | kohlrabi | salmon | mrkev
+Name a job that requires a uniform | police officer | beekeeper | freelancer | cop
+Name a bird that can't fly | penguin | kakapo | eagle | tučňák
+Name a dog breed | labrador | xoloitzcuintli | persian | lab
+Name something with wheels | car | rollator | canoe | automobile
+Name a type of cheese | cheddar | olomoucke tvaruzky | tofu | čedar
 ## Game 3
-Name a planet or moon in our solar system | Mars | Enceladus | Sirius
-Name a board game | Monopoly | hnefatafl | Tetris
-Name something people collect | stamps | matchbox labels | rain
-Name a country in Africa | Egypt | Eswatini | Peru
-Name a tool | hammer | spokeshave | cloud
-Name a famous painter | Picasso | Artemisia Gentileschi | Mozart
-Name something that smells good | coffee | petrichor | garbage
+Name a planet or moon in our solar system | Mars | Enceladus | Sirius | red planet
+Name a board game | Monopoly | hnefatafl | Tetris | Monopol
+Name something people collect | stamps | matchbox labels | rain | postage stamps
+Name a country in Africa | Egypt | Eswatini | Peru | Misr
+Name a tool | hammer | spokeshave | cloud | kladivo
+Name a famous painter | Picasso | Artemisia Gentileschi | Mozart | Pablo Picasso
+Name something that smells good | coffee | petrichor | garbage | káva
 ## Game 4
-Name a mammal that lives in trees | monkey | tree kangaroo | cow
-Name a type of weather | rain | graupel | Tuesday
-Name something you take on a camping trip | tent | ferro rod | piano
-Name a programming language | Python | Forth | Photoshop
-Name a dessert | ice cream | pavlova | soup
-Name a body part | hand | philtrum | wallet
-Name a gemstone | diamond | tanzanite | granite
+Name a mammal that lives in trees | monkey | tree kangaroo | cow | opice
+Name a type of weather | rain | graupel | Tuesday | déšť
+Name something you take on a camping trip | tent | ferro rod | piano | stan
+Name a programming language | Python | Forth | Photoshop | -
+Name a dessert | ice cream | pavlova | soup | zmrzlina
+Name a body part | hand | philtrum | wallet | ruka
+Name a gemstone | diamond | tanzanite | granite | diamant
 ## Game 5
-Name a reason to be late for work | traffic | goose attack | blue
-Name a fish people eat | salmon | lamprey | whale
-Name a hobby | reading | bonsai | taxes
-Name a word that rhymes with cat | hat | cravat | dog
-Name a type of tree | oak | ginkgo | tulip
-Name something that is yellow | banana | saffron | grass
-Name a car brand | Toyota | Koenigsegg | Nike
+Name a reason to be late for work | traffic | goose attack | blue | traffic jam
+Name a fish people eat | salmon | lamprey | whale | losos
+Name a hobby | reading | bonsai | taxes | čtení
+Name a word that rhymes with cat | hat | cravat | dog | -
+Name a type of tree | oak | ginkgo | tulip | dub
+Name something that is yellow | banana | saffron | grass | banán
+Name a car brand | Toyota | Koenigsegg | Nike | Toyota Motor
 ## Game 6
-Name a superpower | flying | echolocation | lunch
-Name an insect | ant | mantisfly | spider
-Name something in a bathroom | toothbrush | bidet | lawnmower
-Name a spice | pepper | sumac | flour
-Name a mythological creature | dragon | bunyip | giraffe
-Name a language | English | Basque | Brazilian
-Name something that can be broken | glass | world record | air
+Name a superpower | flying | echolocation | lunch | flight
+Name an insect | ant | mantisfly | spider | mravenec
+Name something in a bathroom | toothbrush | bidet | lawnmower | kartáček
+Name a spice | pepper | sumac | flour | black pepper
+Name a mythological creature | dragon | bunyip | giraffe | drak
+Name a language | English | Basque | Brazilian | angličtina
+Name something that can be broken | glass | world record | air | sklo
 ## Game 7
-Name a breakfast food | eggs | shakshuka | cement
-Name a famous scientist | Einstein | Lise Meitner | Beyonce
-Name something with stripes | zebra | okapi | polka dot
-Name a dance style | salsa | kathak | karate
-Name a farm animal | cow | alpaca | lion
-Name a thing you plug in | phone charger | soldering iron | candle
-Name an Olympic sport | swimming | modern pentathlon | darts
+Name a breakfast food | eggs | shakshuka | cement | vejce
+Name a famous scientist | Einstein | Lise Meitner | Beyonce | Albert Einstein
+Name something with stripes | zebra | okapi | polka dot | -
+Name a dance style | salsa | kathak | karate | -
+Name a farm animal | cow | alpaca | lion | kráva
+Name a thing you plug in | phone charger | soldering iron | candle | charger
+Name an Olympic sport | swimming | modern pentathlon | darts | plavání
 ## Game 8
-Name a nut | almond | pili nut | grape
-Name something round | ball | oculus | cube
-Name a river | Nile | Vltava | Sahara
-Name a pasta shape | spaghetti | orecchiette | risotto
-Name a reptile | snake | tuatara | frog
-Name something you do on a rainy day | watch movies | jigsaw puzzle | sunbathe
-Name a profession in a hospital | nurse | perfusionist | pilot
+Name a nut | almond | pili nut | grape | mandle
+Name something round | ball | oculus | cube | míč
+Name a river | Nile | Vltava | Sahara | Nil
+Name a pasta shape | spaghetti | orecchiette | risotto | špagety
+Name a reptile | snake | tuatara | frog | had
+Name something you do on a rainy day | watch movies | jigsaw puzzle | sunbathe | watching films
+Name a profession in a hospital | nurse | perfusionist | pilot | sestra
 ## Game 9
-Name a holiday | Christmas | Diwali | Monday
-Name something sticky | honey | pine resin | glass
-Name a mountain | Everest | Snezka | Danube
-Name a fabric | cotton | seersucker | wood
-Name a citrus fruit | orange | yuzu | apple
-Name a thing in space | star | pulsar | cloud
-Name a kind of hat | baseball cap | fez | scarf
+Name a holiday | Christmas | Diwali | Monday | Vánoce
+Name something sticky | honey | pine resin | glass | med
+Name a mountain | Everest | Snezka | Danube | Mount Everest
+Name a fabric | cotton | seersucker | wood | bavlna
+Name a citrus fruit | orange | yuzu | apple | pomeranč
+Name a thing in space | star | pulsar | cloud | hvězda
+Name a kind of hat | baseball cap | fez | scarf | kšiltovka
 ## Game 10
-Name a drink | water | kvass | bread
-Name a sea creature with tentacles | octopus | man o war | shark
-Name an item in an office | stapler | franking machine | tractor
-Name an animal with a long neck | giraffe | gerenuk | pig
-Name a famous ship | Titanic | Endurance | Concorde
-Name a word meaning happy | joyful | jocund | sad
-Name a vehicle that flies | airplane | autogyro | submarine
+Name a drink | water | kvass | bread | voda
+Name a sea creature with tentacles | octopus | man o war | shark | chobotnice
+Name an item in an office | stapler | franking machine | tractor | sešívačka
+Name an animal with a long neck | giraffe | gerenuk | pig | žirafa
+Name a famous ship | Titanic | Endurance | Concorde | RMS Titanic
+Name a word meaning happy | joyful | jocund | sad | -
+Name a vehicle that flies | airplane | autogyro | submarine | aeroplane
 ## Game 11
-Name a type of bread | baguette | injera | rice
-Name something you see at a wedding | cake | unity candle | tax form
-Name a nocturnal animal | owl | aye-aye | butterfly
-Name a shape | circle | deltoid | red
-Name a card game | poker | marias | chess
-Name a kitchen appliance | microwave | sous vide | sofa
-Name something made of wood | table | clothespin | window glass
+Name a type of bread | baguette | injera | rice | bageta
+Name something you see at a wedding | cake | unity candle | tax form | wedding cake
+Name a nocturnal animal | owl | aye-aye | butterfly | sova
+Name a shape | circle | deltoid | red | kruh
+Name a card game | poker | marias | chess | -
+Name a kitchen appliance | microwave | sous vide | sofa | mikrovlnka
+Name something made of wood | table | clothespin | window glass | stůl
 ## Game 12
-Name a winter sport | skiing | skeleton | surfing
-Name a sauce | ketchup | romesco | salt
-Name a famous composer | Beethoven | Hildegard von Bingen | Van Gogh
-Name a desert | Sahara | Atacama | Amazon
-Name a thing in a classroom | whiteboard | overhead projector | bathtub
-Name an animal that hibernates | bear | dormouse | dolphin
-Name a metal | iron | gallium | glass
+Name a winter sport | skiing | skeleton | surfing | lyžování
+Name a sauce | ketchup | romesco | salt | catsup
+Name a famous composer | Beethoven | Hildegard von Bingen | Van Gogh | Ludwig Beethoven
+Name a desert | Sahara | Atacama | Amazon | Sahara desert
+Name a thing in a classroom | whiteboard | overhead projector | bathtub | tabule
+Name an animal that hibernates | bear | dormouse | dolphin | medvěd
+Name a metal | iron | gallium | glass | železo
 ## Game 13
-Name something that buzzes | bee | transformer | feather
-Name a soup | tomato soup | kulajda | lasagna
-Name a type of boat | sailboat | coracle | train
-Name a fruit with seeds inside | apple | feijoa | potato
-Name an emotion | happiness | schadenfreude | table
-Name something in a garden | flowers | sundial | escalator
-Name an island | Hawaii | Tristan da Cunha | Prague
+Name something that buzzes | bee | transformer | feather | včela
+Name a soup | tomato soup | kulajda | lasagna | rajská polévka
+Name a type of boat | sailboat | coracle | train | plachetnice
+Name a fruit with seeds inside | apple | feijoa | potato | jablko
+Name an emotion | happiness | schadenfreude | table | štěstí
+Name something in a garden | flowers | sundial | escalator | květiny
+Name an island | Hawaii | Tristan da Cunha | Prague | Havaj
 ## Game 14
-Name a big cat | lion | clouded leopard | wolf
-Name a musical genre | rock | zydeco | orange
-Name something you put on a pizza | cheese | pistachio | soap
-Name a famous bridge | Golden Gate | Rakotzbrucke | Eiffel Tower
-Name an occupation that works at night | baker | lamplighter | kindergarten teacher
-Name a toy | Lego | kendama | tax
-Name something that melts | ice | solder | cloud
+Name a big cat | lion | clouded leopard | wolf | lev
+Name a musical genre | rock | zydeco | orange | rock music
+Name something you put on a pizza | cheese | pistachio | soap | sýr
+Name a famous bridge | Golden Gate | Rakotzbrucke | Eiffel Tower | Golden Gate Bridge
+Name an occupation that works at night | baker | lamplighter | kindergarten teacher | pekař
+Name a toy | Lego | kendama | tax | lego bricks
+Name something that melts | ice | solder | cloud | led
 ## Game 15
-Name a flower | rose | corpse flower | oak
-Name a primate | chimpanzee | tarsier | koala
-Name something you can fold | paper | fitted sheet | brick
-Name a cooking method | frying | confit | singing
-Name a currency | dollar | ngultrum | Visa
-Name a game played outdoors | tag | kubb | Tetris
-Name something with a shell | turtle | nautilus | worm
+Name a flower | rose | corpse flower | oak | růže
+Name a primate | chimpanzee | tarsier | koala | šimpanz
+Name something you can fold | paper | fitted sheet | brick | papír
+Name a cooking method | frying | confit | singing | smažení
+Name a currency | dollar | ngultrum | Visa | US dollar
+Name a game played outdoors | tag | kubb | Tetris | honička
+Name something with a shell | turtle | nautilus | worm | želva
 ## Game 16
-Name something you find at the beach | sand | sea glass | radiator
-Name a type of pastry | croissant | kouign-amann | steak
-Name an extinct animal | dinosaur | quagga | elephant
-Name a household chore | dishes | grout cleaning | skydiving
-Name a famous detective | Sherlock Holmes | Brother Cadfael | Darth Vader
-Name something hot | fire | magma | snow
-Name an instrument with strings | guitar | hurdy-gurdy | trumpet
+Name something you find at the beach | sand | sea glass | radiator | písek
+Name a type of pastry | croissant | kouign-amann | steak | kruasan
+Name an extinct animal | dinosaur | quagga | elephant | dino
+Name a household chore | dishes | grout cleaning | skydiving | washing up
+Name a famous detective | Sherlock Holmes | Brother Cadfael | Darth Vader | Sherlock
+Name something hot | fire | magma | snow | oheň
+Name an instrument with strings | guitar | hurdy-gurdy | trumpet | kytara
 ## Game 17
-Name a Czech dish | knedliky | skubanky | sushi
-Name a word that starts with Z | zebra | zeugma | apple
-Name something that ticks | clock | Geiger counter | feather
-Name a sea or ocean | Pacific | Sargasso Sea | Lake Como
-Name a camping food | hot dogs | pemmican | sushi
-Name a type of footwear | sneakers | espadrilles | gloves
-Name a snake | cobra | boomslang | lizard
+Name a Czech dish | knedliky | skubanky | sushi | bread dumplings
+Name a word that starts with Z | zebra | zeugma | apple | -
+Name something that ticks | clock | Geiger counter | feather | hodiny
+Name a sea or ocean | Pacific | Sargasso Sea | Lake Como | Pacific Ocean
+Name a camping food | hot dogs | pemmican | sushi | párky
+Name a type of footwear | sneakers | espadrilles | gloves | trainers
+Name a snake | cobra | boomslang | lizard | kobra
 ## Game 18
-Name something you would find in a toolbox | screwdriver | feeler gauge | sandwich
-Name a berry | blueberry | cloudberry | plum
-Name a famous tower | Eiffel Tower | Tower of Hercules | Statue of Liberty
-Name something people are afraid of | spiders | clowns | puppies
-Name a breed of horse | Arabian | Akhal-Teke | Siamese
-Name a type of cloud | cumulus | mammatus | smoke
-Name a computer part | keyboard | northbridge | printer paper
+Name something you would find in a toolbox | screwdriver | feeler gauge | sandwich | šroubovák
+Name a berry | blueberry | cloudberry | plum | borůvka
+Name a famous tower | Eiffel Tower | Tower of Hercules | Statue of Liberty | Eiffelovka
+Name something people are afraid of | spiders | clowns | puppies | pavouci
+Name a breed of horse | Arabian | Akhal-Teke | Siamese | Arabian horse
+Name a type of cloud | cumulus | mammatus | smoke | kupa
+Name a computer part | keyboard | northbridge | printer paper | klávesnice
 ## Game 19
-Name a famous castle | Neuschwanstein | Bouzov | Colosseum
-Name something orange | carrot | persimmon | lime
-Name an animal with spots | leopard | whale shark | zebra
-Name a winter clothing item | scarf | balaclava | flip-flops
-Name a game console | PlayStation | Vectrex | iPod
-Name something that bounces | ball | pogo stick | brick
-Name a herb | basil | lovage | salt
+Name a famous castle | Neuschwanstein | Bouzov | Colosseum | Neuschwanstein castle
+Name something orange | carrot | persimmon | lime | mrkev
+Name an animal with spots | leopard | whale shark | zebra | levhart
+Name a winter clothing item | scarf | balaclava | flip-flops | šála
+Name a game console | PlayStation | Vectrex | iPod | PS5
+Name something that bounces | ball | pogo stick | brick | míč
+Name a herb | basil | lovage | salt | bazalka
 ## Game 20
-Name a famous inventor | Edison | Hedy Lamarr | Shakespeare
-Name a thing you'd find in a library | books | microfiche | swimming pool
-Name an animal that lays eggs | chicken | platypus | dog
-Name something purple | grape | amethyst | lemon
-Name a type of knot | reef knot | sheepshank | zipper
-Name a famous festival | Oktoberfest | Up Helly Aa | Wimbledon
-Name a party game | charades | sardines | tax return
+Name a famous inventor | Edison | Hedy Lamarr | Shakespeare | Thomas Edison
+Name a thing you'd find in a library | books | microfiche | swimming pool | knihy
+Name an animal that lays eggs | chicken | platypus | dog | slepice
+Name something purple | grape | amethyst | lemon | hrozny
+Name a type of knot | reef knot | sheepshank | zipper | square knot
+Name a famous festival | Oktoberfest | Up Helly Aa | Wimbledon | -
+Name a party game | charades | sardines | tax return | -

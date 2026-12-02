@@ -1,57 +1,110 @@
 # opti-demo
 
-POC for a word game: the player answers a question with 1–3 words, and Claude scores the answer by how **rare but still correct** it is. The point of the POC is to measure **real token usage and cost per answer** before scaling to ~20,000 players/day × 7 questions = **140,000 answers/day**.
+POC for a word game: the player answers a question with 1–3 words and gets points for answers that are **correct but rare**. The goal is to score ~20,000 players/day × 7 questions = **140,000 answers/day** for about **$1/day** instead of paying an LLM call per answer.
 
-No dependencies: just Node 18+.
+No dependencies: Node 21.7+.
+
+## How an answer is scored
+
+Once a day, Opus builds an answer table per question. During the day, most answers are resolved in code for $0; only answers nobody has typed before go to a cheap model, and its verdict is remembered.
+
+```
+DAILY, per question (Opus 5.5, ~$0.09/question)
+  npm run precompute  ->  groups: every valid answer with its variants and a rarity (max 150 groups)
+                          orca;killer whale,kosatka,grampus;40
+                          dolphin;delfin,bottlenose dolphin;5
+                      ->  alias table: every name and variant -> its group
+
+PER ANSWER
+  player answer "Kosatky "
+    │
+    1. normalize (code, $0)            lowercase, no accents/punctuation, no leading the/a/an, plural "s" off -> "kosatka"
+    │
+    2. alias table (code, $0, ~1 ms)
+    │    exact alias (list or learned)  -> group "orca", rarity 40              source: list / learned
+    │    fuzzy: 1 typo (5–7 letters),     "kosatak" -> "kosatka" -> orca         source: fuzzy
+    │           2 typos (8+), none (1–4); ambiguous (two groups equally close) -> no match
+    │
+    │  not found
+    3. same answer already being judged?  wait for that call instead of a new one   source: waited
+    │
+    4. cheap LLM (Haiku 5.5, ~$0.00008)  gets the question, the canonical names (not variants) and the answer
+    │    {"match": "orca"}                                         -> joins that group, rarity from the list
+    │    {"match": null, "valid": true, "canonical": "vaquita", "rarity": 95}  -> new group
+    │    {"match": null, "valid": false}                           -> invalid
+    │                                                                                      source: llm
+    5. learn: save the answer as an alias (valid or invalid)
+             -> the next player with this answer, or a typo of it, is resolved at step 2 for $0
+```
+
+Points = the group's rarity (0–100). All variants of one answer get the same score, set by Opus, which sees the whole list at once. Haiku only matches answers to that list, and judges answers that are not on it.
+
+### Cost at 140,000 answers/day
+
+Estimated, not measured. `npm run precompute` and `npm run test:price` print the real numbers.
+
+| | Calculation | Per day |
+|---|---|---|
+| Opus lists, 7 questions | 7 × (400 in × $4/M + ~4,250 out × $20/M) | ~$0.61 |
+| Haiku on unknown answers, 5% of answers | 7,000 × (~700 in × $0.10/M + ~20 out × $0.50/M) | ~$0.56 |
+| **Total** | | **~$1.17 (~$35/month)** |
+
+The unknown share (miss rate) is the big unknown: 2% gives ~$0.83/day, 15% gives ~$2.29/day, 30% (first day, nothing learned yet) gives ~$3.97/day. For comparison, Haiku scoring every answer costs ~$5.74/day and Opus ~$230/day.
+
+### Players at the same time
+
+Players typing the **same** new answer at the same moment cause one LLM call (step 3). Batching **different** new answers into one call would only save the repeated prompt prefix. At ~7,000 calls/day (~0.1/s on average) a batch window rarely catches more than one answer, so it is not built. Prompt caching of the question + list prefix gives the same saving without the added latency, once the list is long enough to be cached.
+
+### Not done yet
+
+- **Persistence**: learned aliases live in memory and are lost on restart. Production needs a DB or Redis (`question, alias -> group | invalid`).
+- **Real rarity**: blend the Opus rarity with how many players actually gave each answer, once a question has enough answers.
+- Fuzzy matching can confuse two real words one letter apart when only one is known (`moose` -> `mouse`).
 
 ## Run
 
 ```bash
-cp .env.example .env        # put your ANTHROPIC_API_KEY in .env
+cp .env.example .env        # ANTHROPIC_API_KEY, or PROVIDER=vertex + GCP_PROJECT
+npm run precompute          # Opus answer groups -> data/precomputed.json (all 140 questions ≈ $10, once)
 npm start                   # http://localhost:3000
+npm test                    # self-checks: normalize, fuzzy, learning, verdict parsing
 ```
 
-Without an API key the server runs in **mock mode** (random scores, estimated tokens), so you can try the UI and the pipeline for free.
+Without an API key the server runs in **mock mode** (random verdicts, estimated tokens), so you can try the UI and the pipeline for free.
 
-## Price test
+```bash
+npm run precompute -- --only g01q1          # one question first, check the groups by eye
+npm run precompute -- --max 50 --effort low # fewer groups, cheaper
+```
+
+The precompute prints its cost, groups per question (and how many hit the max), and coverage: how many of the dataset's common, rare and synonym answers are on the lists, and invalid ones that wrongly are.
+
+## Price and accuracy test
 
 With the server running:
 
 ```bash
-npm run test:price                                 # all models, side-by-side table
-npm run test:price -- --model haiku,sonnet
-npm run test:price -- --per-day 200000             # different daily volume
-npm run test:price -- --cache-rate 0.5             # projection if 50% of answers hit the answer cache
-npm run test:price -- --model opus --limit 60      # cheaper partial run
-npm run test:price -- --samples rare               # only one sample type
+npm run test:price                          # haiku, sonnet, opus as the judge of unknown answers
+npm run test:price -- --model haiku --miss-rate 0.10
+npm run test:price -- --per-day 200000 --questions-per-day 7
+npm run test:price -- --samples synonym     # only one sample type
 ```
 
-The test sends every sample answer from the dataset (140 questions × 3 = 420 calls) through `POST /api/answer` and prints:
+It sends every sample answer (5 types × 140 questions) through `POST /api/answer`, resets the learned aliases before each model, and prints:
 
-- judging accuracy (are common/rare answers valid and invalid answers rejected?) and average rarity per sample type
-- the misjudged answers
-- the real tokens, cost and latency
-- a projection to 140,000 answers/day for Haiku, Sonnet and Opus, based on the **measured** average tokens
+- per sample type: how many were judged correctly, average rarity, and where they were resolved (list / fuzzy / learned / llm)
+- misjudged answers
+- real tokens, cost per LLM call, latency
+- a projection: measured cost per LLM call × `--miss-rate` × `--per-day`, plus the measured precompute cost × `--questions-per-day`
 
-A full run of 420 answers costs roughly $0.01 on Haiku, $0.25 on Sonnet and $0.50 on Opus.
-
-## Precomputed answer lists
-
-Instead of one Claude call per answer, ask Claude **once per question** for ~150 valid answers with a rarity each:
-
-```bash
-npm run precompute                          # Opus 5.5, effort medium, all questions -> data/precomputed.json
-npm run precompute -- --only g01q1 --count 50   # try one question first
-```
-
-The server scores answers found on the list locally for $0 (`"precomputed": true` in the response). An answer not on the list goes to a cheap model (the request's model, default Haiku) as a **classification**: which list entry does it mean (typo, plural, synonym, other language)? A match takes the rarity from the list; no match → the model judges validity and rarity itself. The test's `typo` sample (common answer with two letters swapped) exercises this path. Matching ignores case, diacritics, extra spaces and a trailing plural "s". The script prints its own cost and how many of the dataset's common/rare sample answers are on the lists (invalid ones should not be). `npm run test:price` then shows how many answers were `listed` and the resulting cost per answer. Set `PRECOMPUTED=off` to compare without it.
+The test can't measure the production miss rate: test answers are all distinct, real players repeat each other. Measure it from real traffic (`llmRate` in `/api/stats`) and pass it as `--miss-rate`.
 
 ## Dataset
 
-`data/questions.txt`: 20 games × 7 questions. Each question has 3 sample answers: a **common** one, a **rare but valid** one, and an **invalid** one.
+`data/questions.txt`: 20 games × 7 questions, each with sample answers: **common**, **rare but valid**, **invalid**, and a **synonym** of the common answer (other word or Czech translation, `-` if none). The test also generates a **typo** sample (common answer with two letters swapped).
 
 ```
-Name an animal that lives in the ocean | dolphin | nudibranch | camel
+Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín
 ```
 
 ## API
@@ -60,24 +113,26 @@ Name an animal that lives in the ocean | dolphin | nudibranch | camel
 |---|---|---|
 | GET | `/api/game` | random game (7 questions) |
 | GET | `/api/questions` | full dataset |
-| POST | `/api/answer` | `{ questionId, answer, model? }` → `{ valid, rarity, points, reason, usage, costUSD, latencyMs, cached }` |
-| GET | `/api/stats` | totals since start/reset + projection to 140k/day |
-| POST | `/api/stats/reset` | reset totals and answer cache |
+| POST | `/api/answer` | `{ questionId, answer, model? }` → `{ valid, rarity, points, canonical, source, costUSD, usage?, latencyMs? }` |
+| GET | `/api/stats` | answers by source, LLM calls, tokens, cost, `llmRate` |
+| POST | `/api/stats/reset` | reset stats, reload `precomputed.json`, drop learned aliases |
 
 ## Config (`.env`)
 
-- `PROVIDER`: `anthropic` (default, needs `ANTHROPIC_API_KEY`) | `vertex` (Google Cloud Vertex AI, needs `GCP_PROJECT`, `gcloud auth login` and the Claude models enabled in Model Garden). `GCP_REGION`: `global` (same price as Anthropic) or a region like `europe-west1` (+10%).
-- `MODEL`: `haiku` (default) | `sonnet` | `opus`
-- `ANSWER_CACHE`: `on` (default) | `off`. Reuses the score when the same answer (normalized: case, diacritics, spaces) to the same question was already ranked. Repeated answers cost $0. This is the main cost saver in production.
-- Prices live in `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20).
+- `PROVIDER`: `anthropic` (default, needs `ANTHROPIC_API_KEY`) or `vertex` (Google Cloud Vertex AI: needs `GCP_PROJECT`, `gcloud auth login` and the Claude models enabled in Model Garden). `GCP_REGION`: `global` (same price as Anthropic) or a region like `europe-west1` (+10%).
+- `MODEL`: model that judges unknown answers: `haiku` (default), `sonnet`, `opus`.
+- `PRECOMPUTED`: `on` (default) or `off` (every question starts with an empty table, to compare).
+- Prices: `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20).
 
 ## Files
 
 ```
-server.js            HTTP server + API
-src/ranker.js        prompt + Claude call (one call per answer)
-src/pricing.js       prices and the 140k/day projection
-src/dataset.js       loads data/questions.txt
-public/index.html    game UI
-scripts/run-test.js  price/accuracy test
+server.js               HTTP server, the per-answer flow, stats
+src/precomputed.js      alias tables: normalize, fuzzy lookup, learning (+ self-check)
+src/ranker.js           LLM verdict prompt and parsing, Claude API call (Anthropic or Vertex) (+ self-check)
+src/pricing.js          model ids, prices
+src/dataset.js          loads data/questions.txt
+scripts/precompute.js   Opus answer groups -> data/precomputed.json
+scripts/run-test.js     price/accuracy test
+public/index.html       game UI
 ```

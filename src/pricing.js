@@ -16,16 +16,4 @@ function costUSD(model, inputTokens, outputTokens) {
   return ((inputTokens * p.input + outputTokens * p.output) / 1e6) * regionalMarkup();
 }
 
-// Project the measured average tokens per call to N calls/day for every model.
-function project(avgIn, avgOut, callsPerDay = 140000) {
-  const out = {};
-  for (const m of Object.keys(MODELS)) {
-    const day = costUSD(m, avgIn * callsPerDay, avgOut * callsPerDay);
-    out[m] = { perDay: round(day), perMonth: round(day * 30) };
-  }
-  return out;
-}
-
-const round = (n) => Math.round(n * 100) / 100;
-
-module.exports = { MODELS, costUSD, project };
+module.exports = { MODELS, costUSD };
