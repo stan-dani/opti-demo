@@ -1,6 +1,6 @@
 # opti-demo
 
-POC for a word game: the player answers a question with 1–3 words and gets points for answers that are **correct but rare**. The goal is to score ~20,000 players/day × 7 questions = **140,000 answers/day** for about **$1/day** instead of paying an LLM call per answer.
+POC for a word game: the player answers a question with 1–3 words and gets points for answers that are **correct but rare**. The goal is to score ≈20,000 players/day × 7 questions = **140,000 answers/day** for about **$1/day** instead of paying an LLM call per answer.
 
 No dependencies: Node 21.7+.
 
@@ -45,15 +45,15 @@ Estimated, not measured. `npm run precompute` and `npm run test:price` print the
 
 | | Calculation | Per day |
 |---|---|---|
-| Opus lists, 7 questions | 7 × (400 in × $4/M + ~4,250 out × $20/M) | ~$0.61 |
-| Haiku on unknown answers, 5% of answers | 7,000 × (~700 in × $0.10/M + ~20 out × $0.50/M) | ~$0.56 |
-| **Total** | | **~$1.17 (~$35/month)** |
+| Opus lists, 7 questions | 7 × (400 in × $4/M + ≈4,250 out × $20/M) | ≈$0.61 |
+| Haiku on unknown answers, 5% of answers | 7,000 × (≈700 in × $0.10/M + ≈20 out × $0.50/M) | ≈$0.56 |
+| **Total** | | **≈$1.17 (≈$35/month)** |
 
-The unknown share (miss rate) is the big unknown: 2% gives ~$0.83/day, 15% gives ~$2.29/day, 30% (first day, nothing learned yet) gives ~$3.97/day. For comparison, Haiku scoring every answer costs ~$5.74/day and Opus ~$230/day.
+The unknown share (miss rate) is the big unknown: 2% gives ≈$0.83/day, 15% gives ≈$2.29/day, 30% (first day, nothing learned yet) gives ≈$3.97/day. For comparison, Haiku scoring every answer costs ≈$5.74/day and Opus ≈$230/day.
 
 ### Players at the same time
 
-Players typing the **same** new answer at the same moment cause one LLM call (step 3). Batching **different** new answers into one call would only save the repeated prompt prefix. At ~7,000 calls/day (~0.1/s on average) a batch window rarely catches more than one answer, so it is not built. Prompt caching of the question + list prefix gives the same saving without the added latency, once the list is long enough to be cached.
+Players typing the **same** new answer at the same moment cause one LLM call (step 3). Batching **different** new answers into one call would only save the repeated prompt prefix. At ≈7,000 calls/day (≈0.1/s on average) a batch window rarely catches more than one answer, so it is not built. Prompt caching of the question + list prefix gives the same saving without the added latency, once the list is long enough to be cached.
 
 ### Not done yet
 
@@ -63,7 +63,7 @@ Players typing the **same** new answer at the same moment cause one LLM call (st
 
 ### Backlog
 
-- **Second game: distance between answers** (hot/cold). Show how close a typed word is to a target, e.g. the rarest group. Use embeddings rather than Opus: Opus can't give all ~11,000 pairwise distances between 150 groups consistently, and it has no distance for words that aren't on the list. Plan: embed the groups once a day (Vertex text embeddings, ~$0.000025 per 1,000 characters), embed each guess, cosine similarity in memory (~1 ms). Opus could optionally add sub-categories (orca -> toothed whales -> marine mammals) or a hot/warm/cold scale for the daily target. Open question: game A (find one daily target by hot/cold hints) or game B (after each answer, show how close it was to the rarest answers).
+- **Second game: distance between answers** (hot/cold). Show how close a typed word is to a target, e.g. the rarest group. Use embeddings rather than Opus: Opus can't give all ≈11,000 pairwise distances between 150 groups consistently, and it has no distance for words that aren't on the list. Plan: embed the groups once a day (Vertex text embeddings, ≈$0.000025 per 1,000 characters), embed each guess, cosine similarity in memory (≈1 ms). Opus could optionally add sub-categories (orca -> toothed whales -> marine mammals) or a hot/warm/cold scale for the daily target. Open question: game A (find one daily target by hot/cold hints) or game B (after each answer, show how close it was to the rarest answers).
 
 ## Run
 
