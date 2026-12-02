@@ -88,7 +88,8 @@ async function judge(q, answer, model) {
     return { ...out, result: { valid: false, rarity: 0, canonical: null, source: "llm", reason: v.error } };
   }
   pre.learn(tables, q.id, answer, v);
-  return { ...out, result: { ...pre.lookup(tables, q.id, answer), source: "llm" } }; // rarity from the group
+  // rarity from the group; reason = the model's few words on why (shown in the UI, not stored)
+  return { ...out, result: { ...pre.lookup(tables, q.id, answer), source: "llm", ...(v.reason && { reason: v.reason }) } };
 }
 
 // Games whose 7 questions all have a precomputed list; all games if none do (or PRECOMPUTED=off).
