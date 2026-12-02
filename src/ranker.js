@@ -50,10 +50,13 @@ const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
 async function callModel({ retries = 2, timeoutMs = 60000, ...opts }) {
   const call = MODELS[opts.model].api === "gemini" ? callGemini : callClaude;
   for (let attempt = 1; ; attempt++) {
+    const t0 = Date.now();
     try {
       return { ...(await call({ ...opts, signal: AbortSignal.timeout(timeoutMs) })), attempts: attempt };
     } catch (e) {
-      if (attempt > retries || !retryable(e)) throw e;
+      const final = attempt > retries || !retryable(e);
+      console.warn(`[${opts.model}] attempt ${attempt} failed after ${Date.now() - t0} ms${final ? " (giving up)" : ", retrying"}: ${String(e.message).split("\n")[0].slice(0, 160)}`);
+      if (final) throw e;
       await new Promise((r) => setTimeout(r, 500 * 3 ** (attempt - 1) + Math.random() * 250));
     }
   }

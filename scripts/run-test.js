@@ -64,7 +64,10 @@ async function runModel(model, todo) {
   const misjudged = ok.filter((x) => x.r.valid !== (x.kind !== "invalid"));
   for (const x of misjudged.slice(0, 10))
     console.log(`  misjudged [${x.kind}] ${x.q.text} → "${x.answer}" (${x.r.source}${x.r.canonical ? `, as "${x.r.canonical}"` : ""})`);
-  if (errors.length) console.log(`  ${errors.length} errors, first: ${errors[0].r.error}`);
+  if (errors.length) {
+    console.log(`  ${errors.length} errors, first: ${errors[0].r.error.split("\n")[0]}`);
+    for (const x of errors) console.log(`    error [${x.kind}] ${x.q.text} → "${x.answer}"`);
+  }
 
   const s = await (await fetch(`${URL_}/api/stats`)).json();
   const lat = ok.filter((x) => x.r.source === "llm").map((x) => x.r.latencyMs).sort((a, b) => a - b);
