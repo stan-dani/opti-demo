@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opti-demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 20px; } .muted { color: #888; font-size: 13px; }
+  .q { font-size: 22px; margin: 24px 0 12px; }
+  input, select, button { font-size: 16px; padding: 8px 10px; }
+  input[type=text] { width: 60%; }
+  .result { margin-top: 16px; padding: 12px; border-radius: 8px; background: #f4f4f4; }
+  .ok { background: #e7f6ea; } .bad { background: #fbe9e9; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 12px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>opti-demo <span class="muted">· rare-but-right answers</span></h1>
+<div class="muted">Model:
+  <select id="model"><option>haiku</option><option>sonnet</option><option>opus</option></select>
+  · <span id="progress"></span> · Score: <b id="score">0</b>
+</div>
+
+<div id="play">
+  <div class="q" id="question">Loading…</div>
+  <form id="form">
+    <input type="text" id="answer" maxlength="40" placeholder="1–3 words" autocomplete="off" autofocus>
+    <button>Answer</button>
+  </form>
+  <div id="result"></div>
+</div>
+
+<div id="summary" hidden>
+  <h2>Game over: <span id="final"></span> points</h2>
+  <table id="table"></table>
+  <p><button id="again">Play again</button></p>
+</div>
+
+<p class="muted" id="stats"></p>
+
+<script>
+let game, idx = 0, score = 0, rows = [];
+const $ = (id) => document.getElementById(id);
+
+async function newGame() {
+  game = await (await fetch("/api/game")).json();
+  idx = 0; score = 0; rows = [];
+  $("score").textContent = 0; $("play").hidden = false; $("summary").hidden = true;
+  show();
+}
+function show() {
+  $("progress").textContent = `Game ${game.game}, question ${idx + 1}/7`;
+  $("question").textContent = game.questions[idx].text;
+  $("answer").value = ""; $("answer").focus();
+}
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const answer = $("answer").value.trim();
+  if (!answer) return;
+  $("result").innerHTML = '<div class="result">Scoring…</div>';
+  const r = await (await fetch("/api/answer", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ questionId: game.questions[idx].id, answer, model: $("model").value }),
+  })).json();
+  if (r.error) { $("result").innerHTML = `<div class="result bad">${esc(r.error)}</div>`; return; }
+  score += r.points; $("score").textContent = score;
+  rows.push({ q: game.questions[idx].text, ...r });
+  $("result").innerHTML = `<div class="result ${r.valid ? "ok" : "bad"}">
+    <b>${r.valid ? "+" + r.points + " points" : "Not valid"}</b> — ${esc(r.reason)}<br>
+    <span class="muted">${r.cached ? "cached, $0" : `${r.usage.input} in / ${r.usage.output} out tokens · $${r.costUSD.toFixed(6)} · ${r.latencyMs} ms`}${r.mock ? " · MOCK" : ""}</span></div>`;
+  refreshStats();
+  idx++;
+  if (idx < 7) setTimeout(show, 1200); else setTimeout(summary, 1200);
+};
+function summary() {
+  $("play").hidden = true; $("summary").hidden = false; $("final").textContent = score;
+  $("table").innerHTML = "<tr><th>Question</th><th>Answer</th><th>Points</th></tr>" +
+    rows.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.answer)}</td><td>${r.valid ? r.points : "✗"}</td></tr>`).join("");
+}
+async function refreshStats() {
+  const s = await (await fetch("/api/stats")).json();
+  const p = s.projection140kPerDay;
+  $("stats").textContent = `Session: ${s.llmCalls} LLM calls, $${s.costUSD.toFixed(4)}, avg ${s.avgInputTokens} in / ${s.avgOutputTokens} out tokens` +
+    (p ? ` · at 140k/day → haiku $${p.haiku.perDay}, sonnet $${p.sonnet.perDay}, opus $${p.opus.perDay}` : "");
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+$("again").onclick = newGame;
+newGame(); refreshStats();
+</script>
+</body>
+</html>

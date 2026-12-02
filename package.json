@@ -1,0 +1,11 @@
+{
+  "name": "opti-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POC: rank 1-3 word answers by rarity + relevance with Claude, and measure cost",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test:price": "node scripts/run-test.js"
+  }
+}
