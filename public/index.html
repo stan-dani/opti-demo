@@ -19,7 +19,7 @@
 <body>
 <h1>opti-demo <span class="muted">· rare-but-right answers</span></h1>
 <div class="muted">Model:
-  <select id="model"><option>haiku</option><option>sonnet</option><option>opus</option></select>
+  <select id="model"></select>
   · <span id="progress"></span> · Score: <b id="score">0</b>
 </div>
 
@@ -86,6 +86,10 @@ async function refreshStats() {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("again").onclick = newGame;
+// Model list and default come from the server (MODEL in .env)
+fetch("/api/models").then((r) => r.json()).then(({ models, default: def }) => {
+  $("model").innerHTML = models.map((m) => `<option${m === def ? " selected" : ""}>${m}</option>`).join("");
+});
 newGame(); refreshStats();
 </script>
 </body>

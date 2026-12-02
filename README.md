@@ -118,8 +118,9 @@ Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín 
 
 | Method | Path | |
 |---|---|---|
-| GET | `/api/game` | random game (7 questions) |
+| GET | `/api/game` | random game (7 questions); only fully precomputed games when there are any |
 | GET | `/api/questions` | full dataset |
+| GET | `/api/models` | model names + default (`MODEL` in `.env`), used by the UI's model picker |
 | POST | `/api/answer` | `{ questionId, answer, model? }` → `{ valid, rarity, points, canonical, source, costUSD, usage?, latencyMs? }` |
 | GET | `/api/stats` | answers by source, LLM calls, tokens, cost, `llmRate` |
 | POST | `/api/stats/reset` | reset stats, reload `precomputed.json`, drop learned aliases |

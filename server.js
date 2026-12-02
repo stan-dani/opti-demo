@@ -1,6 +1,7 @@
 // Minimal POC server: no dependencies, Node 18+.
 // GET  /api/game            -> random game of 7 questions
 // POST /api/answer          -> { questionId, answer, model? } => score + tokens + cost
+// GET  /api/models          -> model names + default (MODEL in .env)
 // GET  /api/stats           -> answers by source, LLM calls, tokens, cost
 // POST /api/stats/reset     -> reset totals
 const http = require("http");
@@ -122,6 +123,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { game: g[0].game, questions: g.map(({ id, text }) => ({ id, text })) });
     }
     if (req.method === "GET" && url.pathname === "/api/questions") return send(res, 200, games);
+    if (req.method === "GET" && url.pathname === "/api/models") return send(res, 200, { models: Object.keys(MODELS), default: DEFAULT_MODEL });
     if (req.method === "POST" && url.pathname === "/api/answer") {
       const [code, body] = await handleAnswer(await readJson(req));
       return send(res, code, body);
