@@ -51,6 +51,38 @@ Estimated, not measured. `npm run precompute` and `npm run test:price` print the
 
 The unknown share (miss rate) is the big unknown: 2% gives ≈$0.83/day, 15% gives ≈$2.29/day, 30% (first day, nothing learned yet) gives ≈$3.97/day. For comparison, Haiku scoring every answer costs ≈$5.74/day and Opus ≈$230/day.
 
+### Measured: Gemini on Vertex AI (2026-12-02)
+
+Lists by Gemini 3.1 Pro (`npm run precompute -- --model gemini-pro`), unknown answers judged by Gemini 3.1 Flash-Lite. Game 1 (7 questions), strict rule, 42 sample answers: `npm run test:price -- --model gemini-flash-lite --limit 42`.
+
+| Sample | Judged correctly | Avg rarity | Resolved by |
+|---|---|---|---|
+| common | 7/7 valid | 0.7 | list 7 |
+| rare | 7/7 valid | 73.6 | list 4, llm 3 |
+| invalid | 7/7 invalid | 0.0 | llm 7 |
+| typo | 7/7 valid | 0.7 | fuzzy 3, list 3, llm 1 |
+| synonym (Czech or other word) | 7/7 valid | 0.7 | list 7 |
+| unlisted (valid, not on the list) | 6/6 valid | 87.5 | llm 4, list 2 |
+
+1 answer (`kemari`) timed out after 3 attempts, so 41 of 42 got a verdict, all correct.
+
+| | Measured |
+|---|---|
+| Lists (Gemini 3.1 Pro) | $0.038 per question, **$0.27/day** for 7 questions |
+| Judging call (Gemini 3.1 Flash-Lite) | 660 in / 31 out tokens, **$0.000211 per call** |
+| Latency of a judging call | p50 1.4 s, p95 6.7 s (answers from the list: instant) |
+| **Projection, 140,000 answers/day, 5% reach the LLM** | **$1.48 judging + $0.27 lists = $1.74/day ≈ $52/month** |
+
+How the cost per call moved while tuning the judging prompt:
+
+| Judging prompt | Tokens in / out | Cost per call | Per month (5% miss rate) |
+|---|---|---|---|
+| Known answer names only | 554 / 11 | $0.000155 | ≈$42 |
+| Names + every rarity (reverted) | 1,225 / 23 | $0.000341 | ≈$81 |
+| Names + English/Czech rule + strict rule + `reason` (current) | 660 / 31 | $0.000211 | ≈$52 |
+
+The `reason` field adds ≈20 output tokens per call (≈$6/month); drop it once the verdicts are trusted. The 5% miss rate is an assumption until real players are measured (`llmRate` in `/api/stats`).
+
 ### Players at the same time
 
 Players typing the **same** new answer at the same moment cause one LLM call (step 3). Batching **different** new answers into one call would only save the repeated prompt prefix. At ≈7,000 calls/day (≈0.1/s on average) a batch window rarely catches more than one answer, so it is not built. Prompt caching of the question + list prefix gives the same saving without the added latency, once the list is long enough to be cached.
