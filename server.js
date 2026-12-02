@@ -69,8 +69,7 @@ async function handleAnswer(body) {
 
 async function judge(q, answer, model) {
   const t0 = Date.now();
-  // "name | rarity", most common first; variants are matched in code. Rarities anchor the model's scale for new answers.
-  const known = Object.values(pre.table(tables, q.id).groups).sort((a, b) => a.rarity - b.rarity).map((g) => `${g.name} | ${g.rarity}`);
+  const known = Object.values(pre.table(tables, q.id).groups).map((g) => g.name); // names only; variants are matched in code
   const v = MOCK ? classifyMock({ question: q.text, answer, known }) : await classify({ question: q.text, answer, known, model });
   const cost = costUSD(model, v.usage.input, v.usage.output);
 
