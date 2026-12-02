@@ -13,7 +13,9 @@ const args = Object.fromEntries(
 );
 const URL_ = args.url || "http://localhost:3000";
 const RUN_MODELS = !args.model || args.model === "all" ? Object.keys(MODELS) : args.model.split(",");
-const SAMPLES = (args.samples || "common,rare,invalid").split(",");
+// "typo" = the common answer with two letters swapped: misses the precomputed list, should still be valid
+const SAMPLES = (args.samples || "common,rare,invalid,typo").split(",");
+const typo = (s) => (s.length < 4 ? s : s.slice(0, 1) + s[2] + s[1] + s.slice(3));
 const LIMIT = Number(args.limit || Infinity);
 const CONC = Number(args.concurrency || 5);
 const PER_DAY = Number(args["per-day"] || 140000);
@@ -59,7 +61,7 @@ async function runModel(model, todo) {
   const lat = ok.map((x) => x.r.latencyMs).filter(Boolean).sort((a, b) => a - b);
   const correct = ok.length - misjudged.length;
   return {
-    model, mock: s.mock, calls: s.llmCalls, errors: errors.length,
+    model, mock: s.mock, answers: ok.length, calls: s.llmCalls, listed: s.precomputedHits, errors: errors.length,
     accuracy: ok.length ? correct / ok.length : 0, accuracyDetail: accuracy,
     inputTokens: s.inputTokens, outputTokens: s.outputTokens, costUSD: s.costUSD,
     avgIn: s.inputTokens / (s.llmCalls || 1), avgOut: s.outputTokens / (s.llmCalls || 1),
@@ -71,7 +73,8 @@ async function runModel(model, todo) {
   for (const m of RUN_MODELS) if (!MODELS[m]) throw new Error(`unknown model "${m}", use ${Object.keys(MODELS)}`);
   const games = await (await fetch(`${URL_}/api/questions`)).json();
   const jobs = [];
-  for (const q of games.flat()) for (const kind of SAMPLES) jobs.push({ q, kind, answer: q.samples[kind] });
+  for (const q of games.flat()) for (const kind of SAMPLES)
+    jobs.push({ q, kind, answer: kind === "typo" ? typo(q.samples.common) : q.samples[kind] });
   const todo = jobs.slice(0, LIMIT);
 
   const rows = [];
@@ -79,12 +82,13 @@ async function runModel(model, todo) {
 
   if (rows.some((r) => r.mock)) console.log("\n⚠ MOCK MODE: token counts are estimates, set ANTHROPIC_API_KEY for real numbers");
   const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  console.log(`\nModel    calls  accuracy  avg in/out tok   test cost   cost/answer    p50/p95 ms    ${PER_DAY.toLocaleString("en-US")}/day   per month (30d)`);
+  console.log(`\nModel    listed  calls  accuracy  avg in/out tok   test cost   cost/answer    p50/p95 ms    ${PER_DAY.toLocaleString("en-US")}/day   per month (30d)`);
   for (const r of rows) {
-    const perAnswer = r.costUSD / (r.calls || 1); // measured, includes regional Vertex markup
+    // measured cost spread over ALL answers (listed ones cost $0); includes regional Vertex markup
+    const perAnswer = r.costUSD / (r.answers || 1);
     const day = perAnswer * PER_DAY * (1 - CACHE_RATE);
     console.log(
-      `${r.model.padEnd(8)} ${String(r.calls).padStart(5)}  ${(r.accuracy * 100).toFixed(1).padStart(7)}%  ` +
+      `${r.model.padEnd(8)} ${String(r.listed).padStart(6)}  ${String(r.calls).padStart(5)}  ${(r.accuracy * 100).toFixed(1).padStart(7)}%  ` +
       `${`${Math.round(r.avgIn)}/${Math.round(r.avgOut)}`.padStart(14)}   ${("$" + r.costUSD.toFixed(4)).padStart(9)}   ` +
       `${("$" + perAnswer.toFixed(6)).padStart(11)}   ${`${r.p50 ?? "-"}/${r.p95 ?? "-"}`.padStart(11)}   ` +
       `${fmt(day).padStart(11)}   ${fmt(day * 30).padStart(14)}` + (r.errors ? `   (${r.errors} errors)` : "")

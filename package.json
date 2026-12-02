@@ -6,6 +6,8 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node server.js",
-    "test:price": "node scripts/run-test.js"
+    "test:price": "node scripts/run-test.js",
+    "precompute": "node scripts/precompute.js",
+    "test": "node src/precomputed.js"
   }
 }

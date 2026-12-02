@@ -8,7 +8,8 @@ const fs = require("fs");
 const path = require("path");
 const { loadDataset } = require("./src/dataset");
 const { MODELS, costUSD, project } = require("./src/pricing");
-const { rankWithClaude, rankMock } = require("./src/ranker");
+const { rankWithClaude, classifyAgainstList, rankMock } = require("./src/ranker");
+const pre = require("./src/precomputed");
 
 loadEnv();
 const PORT = Number(process.env.PORT || 3000);
@@ -17,6 +18,8 @@ const VERTEX = process.env.PROVIDER === "vertex";
 if (VERTEX && !process.env.GCP_PROJECT) throw new Error("PROVIDER=vertex needs GCP_PROJECT in .env");
 const MOCK = !VERTEX && !process.env.ANTHROPIC_API_KEY;
 const USE_CACHE = process.env.ANSWER_CACHE !== "off";
+const USE_PRECOMPUTED = process.env.PRECOMPUTED !== "off";
+let precomputed = pre.load(); // reloaded on /api/stats/reset, so a fresh precompute needs no restart
 
 const games = loadDataset();
 const questions = new Map(games.flat().map((q) => [q.id, q]));
@@ -24,10 +27,8 @@ const cache = new Map(); // `${model}|${questionId}|${normalized answer}` -> res
 let stats = freshStats();
 
 function freshStats() {
-  return { answers: 0, llmCalls: 0, cacheHits: 0, inputTokens: 0, outputTokens: 0, costUSD: 0, byModel: {} };
+  return { answers: 0, llmCalls: 0, cacheHits: 0, precomputedHits: 0, inputTokens: 0, outputTokens: 0, costUSD: 0, byModel: {} };
 }
-
-const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 
 async function handleAnswer(body) {
   const q = questions.get(body.questionId);
@@ -39,14 +40,29 @@ async function handleAnswer(body) {
   if (!MODELS[model]) return [400, { error: `model must be one of ${Object.keys(MODELS)}` }];
 
   stats.answers++;
-  const key = `${model}|${q.id}|${normalize(answer)}`;
+  const hit = USE_PRECOMPUTED ? pre.lookup(precomputed, q.id, answer) : null;
+  if (hit) {
+    stats.precomputedHits++;
+    return [200, { questionId: q.id, answer, model, valid: true, rarity: hit.rarity, points: hit.rarity,
+      reason: hit.fuzzy ? `close to "${hit.entry}"` : "on precomputed list", matched: hit.entry,
+      precomputed: true, cached: false, costUSD: 0 }];
+  }
+
+  // Same key as the list (case, accents, punctuation, article, plural "s" ignored). Mostly catches
+  // repeated invalid answers now: valid ones get learned into the list below and match fuzzily.
+  const key = `${model}|${q.id}|${pre.key(answer)}`;
   if (USE_CACHE && cache.has(key)) {
     stats.cacheHits++;
     return [200, { ...cache.get(key), cached: true, costUSD: 0 }];
   }
 
   const t0 = Date.now();
-  const r = MOCK ? rankMock({ question: q.text, answer }) : await rankWithClaude({ question: q.text, answer, model });
+  // Question has a precomputed list: the model only classifies the answer against it (typo/synonym/new answer).
+  // No list: the model scores the answer from scratch.
+  const list = USE_PRECOMPUTED && precomputed.questions[q.id]?.answers;
+  const r = MOCK ? rankMock({ question: q.text, answer })
+    : list ? await classifyAgainstList({ question: q.text, answer, list, model })
+    : await rankWithClaude({ question: q.text, answer, model });
   const cost = costUSD(model, r.usage.input, r.usage.output);
 
   stats.llmCalls++;
@@ -56,8 +72,10 @@ async function handleAnswer(body) {
   const bm = (stats.byModel[model] ||= { calls: 0, inputTokens: 0, outputTokens: 0, costUSD: 0 });
   bm.calls++; bm.inputTokens += r.usage.input; bm.outputTokens += r.usage.output; bm.costUSD += cost;
 
-  const result = { questionId: q.id, answer, model, mock: MOCK, valid: r.valid, rarity: r.rarity, points: r.rarity, reason: r.reason, usage: r.usage };
+  const result = { questionId: q.id, answer, model, mock: MOCK, valid: r.valid, rarity: r.rarity, points: r.rarity, reason: r.reason, matched: r.matched, usage: r.usage };
   if (USE_CACHE) cache.set(key, result);
+  // ponytail: learned answers live in memory only, lost on restart. Persist (DB/Redis or precomputed.json) for production.
+  if (list && r.valid) pre.learn(precomputed, q.id, answer, r.rarity);
   return [200, { ...result, cached: false, costUSD: cost, latencyMs: Date.now() - t0 }];
 }
 
@@ -87,7 +105,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, code, body);
     }
     if (req.method === "GET" && url.pathname === "/api/stats") return send(res, 200, statsView());
-    if (req.method === "POST" && url.pathname === "/api/stats/reset") { stats = freshStats(); cache.clear(); return send(res, 200, { ok: true }); }
+    if (req.method === "POST" && url.pathname === "/api/stats/reset") { stats = freshStats(); cache.clear(); precomputed = pre.load(); return send(res, 200, { ok: true }); }
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(fs.readFileSync(path.join(__dirname, "public", "index.html")));
@@ -122,5 +140,5 @@ function loadEnv() {
 }
 
 server.listen(PORT, () => {
-  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY)" : VERTEX ? `Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : "live Claude API"}  cache=${USE_CACHE ? "on" : "off"}`);
+  console.log(`opti-demo on http://localhost:${PORT}  model=${DEFAULT_MODEL}  ${MOCK ? "MOCK MODE (no ANTHROPIC_API_KEY)" : VERTEX ? `Vertex AI (${process.env.GCP_PROJECT}, ${process.env.GCP_REGION || "global"})` : "live Claude API"}  cache=${USE_CACHE ? "on" : "off"}  precomputed=${USE_PRECOMPUTED ? `${Object.keys(precomputed.questions).length} questions` : "off"}`);
 });

@@ -35,6 +35,17 @@ The test sends every sample answer from the dataset (140 questions × 3 = 420 ca
 
 A full run of 420 answers costs roughly $0.01 on Haiku, $0.25 on Sonnet and $0.50 on Opus.
 
+## Precomputed answer lists
+
+Instead of one Claude call per answer, ask Claude **once per question** for ~150 valid answers with a rarity each:
+
+```bash
+npm run precompute                          # Opus 5.5, effort medium, all questions -> data/precomputed.json
+npm run precompute -- --only g01q1 --count 50   # try one question first
+```
+
+The server scores answers found on the list locally for $0 (`"precomputed": true` in the response). An answer not on the list goes to a cheap model (the request's model, default Haiku) as a **classification**: which list entry does it mean (typo, plural, synonym, other language)? A match takes the rarity from the list; no match → the model judges validity and rarity itself. The test's `typo` sample (common answer with two letters swapped) exercises this path. Matching ignores case, diacritics, extra spaces and a trailing plural "s". The script prints its own cost and how many of the dataset's common/rare sample answers are on the lists (invalid ones should not be). `npm run test:price` then shows how many answers were `listed` and the resulting cost per answer. Set `PRECOMPUTED=off` to compare without it.
+
 ## Dataset
 
 `data/questions.txt`: 20 games × 7 questions. Each question has 3 sample answers: a **common** one, a **rare but valid** one, and an **invalid** one.
