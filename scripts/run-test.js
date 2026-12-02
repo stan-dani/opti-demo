@@ -3,7 +3,7 @@
 // where each answer was resolved (list / fuzzy / LLM), judging accuracy, real tokens and cost, and a
 // projection to N answers/day.
 //
-// Usage: node scripts/run-test.js [--model claude|all|haiku|sonnet|opus|gemini-flash-lite|gemini-flash|gemini-pro[,…]] [--samples common,rare,invalid,typo,synonym]
+// Usage: node scripts/run-test.js [--model claude|all|haiku|sonnet|opus|gemini-flash-lite|gemini-flash|gemini-pro[,…]] [--samples common,rare,invalid,typo,synonym,unlisted]
 //                                 [--limit N] [--concurrency 5] [--per-day 140000] [--questions-per-day 7]
 //                                 [--miss-rate 0.05] [--url http://localhost:3000]
 const fs = require("fs");
@@ -16,8 +16,9 @@ const args = Object.fromEntries(
 const URL_ = args.url || "http://localhost:3000";
 // default "claude" = haiku, sonnet, opus; "all" adds the Gemini models (need GCP_PROJECT on the server)
 const RUN_MODELS = !args.model || args.model === "claude" ? CLAUDE_MODELS : args.model === "all" ? Object.keys(MODELS) : args.model.split(",");
-// typo = common answer with two letters swapped (should hit fuzzy); synonym = other word/language (should need the LLM)
-const SAMPLES = (args.samples || "common,rare,invalid,typo,synonym").split(",");
+// typo = common answer with two letters swapped (should hit fuzzy); synonym = other word/language;
+// unlisted = valid but unusual answer, meant to miss the precomputed list so the LLM has to accept it
+const SAMPLES = (args.samples || "common,rare,invalid,typo,synonym,unlisted").split(",");
 const typo = (s) => (s.length < 4 ? s : s.slice(0, 1) + s[2] + s[1] + s.slice(3));
 const LIMIT = Number(args.limit || Infinity);
 const CONC = Number(args.concurrency || 5);

@@ -97,7 +97,7 @@ npm run test:price -- --per-day 200000 --questions-per-day 7
 npm run test:price -- --samples synonym     # only one sample type
 ```
 
-It sends every sample answer (5 types × 140 questions) through `POST /api/answer`, resets the learned aliases before each model, and prints:
+It sends every sample answer (6 types × 140 questions; `--limit 42` = the first 7 questions) through `POST /api/answer`, resets the learned aliases before each model, and prints:
 
 - per sample type: how many were judged correctly, average rarity, and where they were resolved (list / fuzzy / learned / llm)
 - misjudged answers
@@ -108,10 +108,10 @@ The test can't measure the production miss rate: test answers are all distinct, 
 
 ## Dataset
 
-`data/questions.txt`: 20 games × 7 questions, each with sample answers: **common**, **rare but valid**, **invalid**, and a **synonym** of the common answer (other word or Czech translation, `-` if none). The test also generates a **typo** sample (common answer with two letters swapped).
+`data/questions.txt`: 20 games × 7 questions, each with sample answers: **common**, **rare but valid**, **invalid**, a **synonym** of the common answer (other word or Czech translation, `-` if none), and an **unlisted** answer: valid but unusual, meant to miss the precomputed list so the LLM has to accept it (the riskiest case: a correct answer rejected). The test also generates a **typo** sample (common answer with two letters swapped).
 
 ```
-Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín
+Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín | sea pig
 ```
 
 ## API
@@ -130,6 +130,7 @@ Name an animal that lives in the ocean | dolphin | nudibranch | camel | delfín
 - `MODEL`: model that judges unknown answers: `haiku` (default), `sonnet`, `opus`, `gemini-flash-lite`, `gemini-flash`, `gemini-pro`.
 - **Gemini models** always run on Vertex AI with `GCP_PROJECT` and `gcloud auth login`, whatever `PROVIDER` says. They need no access form (Claude on Vertex does). Thinking is billed as output; defaults: Flash-Lite `MINIMAL`, Flash and Pro `LOW`, overridden by precompute `--effort`.
 - `PRECOMPUTED`: `on` (default) or `off` (every question starts with an empty table, to compare).
+- `CLASSIFY_TIMEOUT_MS`: per-attempt timeout when judging an answer, default `5000`. Every model call retries twice on 429 (rate limit), 5xx, timeouts and network errors (0.5 s, then 1.5 s). `/api/stats` counts the retries.
 - Prices: `src/pricing.js` (USD per 1M tokens: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Gemini 3.1 Flash-Lite $0.25/$1.50, Gemini 3.8 Flash $0.75/$3.75 until 2026-12-31 then $1.50/$7.50, Gemini 3.1 Pro Preview $2/$12).
 
 ## Files

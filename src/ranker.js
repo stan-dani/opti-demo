@@ -23,8 +23,10 @@ async function classify({ question, answer, known, model }) {
     // answer last: question + known list is a stable prefix per question (prompt-cacheable once it is long enough)
     user: `Question: ${question}\nKnown answers:\n${known.length ? known.join("\n") : "(none yet)"}\n\nPlayer answer: <answer>${answer}</answer>`,
     maxTokens: 2000, // room for Opus thinking if Opus is used; the JSON itself is ~20 tokens
+    // a player is waiting: give up on a slow attempt and retry (p95 was ~6.5 s on Gemini Flash-Lite)
+    timeoutMs: Number(process.env.CLASSIFY_TIMEOUT_MS || 5000),
   });
-  return { ...parseVerdict(r.text), usage: r.usage };
+  return { ...parseVerdict(r.text), usage: r.usage, attempts: r.attempts };
 }
 
 // A "match" that isn't really on the list still means the model found it valid: it becomes a new group
@@ -42,13 +44,29 @@ function parseVerdict(text) {
 const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
 
 // One model call: system prompt + one user message. `effort` (low/medium/high) overrides the model's
-// default thinking. Returns { text, usage: { input, output (incl. thinking) }, stopReason }.
-function callModel(opts) {
-  return MODELS[opts.model].api === "gemini" ? callGemini(opts) : callClaude(opts);
+// default thinking. Retries 429 / 5xx / timeouts / network errors (`retries` times, 0.5 s then 1.5 s + jitter).
+// Returns { text, usage: { input, output (incl. thinking) }, stopReason, attempts }.
+// ponytail: tokens of failed or timed-out attempts aren't counted in usage (unknown); they may still be billed.
+async function callModel({ retries = 2, timeoutMs = 60000, ...opts }) {
+  const call = MODELS[opts.model].api === "gemini" ? callGemini : callClaude;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return { ...(await call({ ...opts, signal: AbortSignal.timeout(timeoutMs) })), attempts: attempt };
+    } catch (e) {
+      if (attempt > retries || !retryable(e)) throw e;
+      await new Promise((r) => setTimeout(r, 500 * 3 ** (attempt - 1) + Math.random() * 250));
+    }
+  }
 }
 
+// Rate limit (429), overloaded (529) or server error (5xx), timeout, or the request never got an answer.
+const retryable = (e) =>
+  e.status === 429 || e.status >= 500 || e.name === "TimeoutError" || e.name === "AbortError" || (e instanceof TypeError && !e.status);
+
+const httpError = async (label, res) => Object.assign(new Error(`${label} ${res.status}: ${await res.text()}`), { status: res.status });
+
 // Claude Messages API, via Anthropic or Vertex AI (PROVIDER=vertex).
-async function callClaude({ model, system, user, maxTokens, effort }) {
+async function callClaude({ model, system, user, maxTokens, effort, signal }) {
   const body = {
     max_tokens: maxTokens,
     ...MODELS[model].params,
@@ -61,6 +79,7 @@ async function callClaude({ model, system, user, maxTokens, effort }) {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${gcloudToken()}` },
         body: JSON.stringify({ anthropic_version: "vertex-2023-10-16", ...body }), // Vertex: model goes in the URL
+        signal,
       })
     : await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -70,8 +89,9 @@ async function callClaude({ model, system, user, maxTokens, effort }) {
           "anthropic-version": "2023-06-01",
         },
         body: JSON.stringify({ model: MODELS[model].id, ...body }),
+        signal,
       });
-  if (!res.ok) throw new Error(`${process.env.PROVIDER === "vertex" ? "Vertex AI" : "Anthropic API"} ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw await httpError(process.env.PROVIDER === "vertex" ? "Vertex AI" : "Anthropic API", res);
   const data = await res.json();
   return {
     text: data.content.filter((c) => c.type === "text").map((c) => c.text).join(""),
@@ -82,7 +102,7 @@ async function callClaude({ model, system, user, maxTokens, effort }) {
 
 // Gemini generateContent on Vertex AI. Thought parts (thought: true) are dropped from the text;
 // thinking tokens are billed as output, so they're added to usage.output.
-async function callGemini({ model, system, user, maxTokens, effort }) {
+async function callGemini({ model, system, user, maxTokens, effort, signal }) {
   if (!process.env.GCP_PROJECT) throw new Error("Gemini models run on Vertex AI: set GCP_PROJECT in .env");
   const m = MODELS[model];
   const res = await fetch(vertexUrl("google", m.id, "generateContent"), {
@@ -96,8 +116,9 @@ async function callGemini({ model, system, user, maxTokens, effort }) {
         thinkingConfig: { thinkingLevel: effort ? effort.toUpperCase() : m.thinkingLevel },
       },
     }),
+    signal,
   });
-  if (!res.ok) throw new Error(`Vertex AI (Gemini) ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw await httpError("Vertex AI (Gemini)", res);
   return parseGemini(await res.json());
 }
 
@@ -136,7 +157,7 @@ function classifyMock({ question, answer, known }) {
   return { ...(valid ? { valid, canonical: key(answer), rarity: h % 101 } : { valid }), usage: { input: inTok, output: 20 } };
 }
 
-module.exports = { classify, classifyMock, parseVerdict, parseGemini, callModel };
+module.exports = { classify, classifyMock, parseVerdict, parseGemini, callModel, retryable };
 
 if (require.main === module) {
   const assert = require("assert");
@@ -151,5 +172,9 @@ if (require.main === module) {
     usageMetadata: { promptTokenCount: 700, candidatesTokenCount: 12, thoughtsTokenCount: 30 },
   }), { text: '{"match": "orca"}', usage: { input: 700, output: 42 }, stopReason: "STOP" });
   assert.equal(parseGemini({ candidates: [{ finishReason: "MAX_TOKENS" }] }).stopReason, "max_tokens");
+  const err = (props) => Object.assign(new Error("x"), props);
+  assert.ok(retryable(err({ status: 429 })) && retryable(err({ status: 503 })) && retryable(err({ name: "TimeoutError" })));
+  assert.ok(retryable(new TypeError("fetch failed")));
+  assert.ok(!retryable(err({ status: 400 })) && !retryable(err({ status: 401 })));
   console.log("ranker.js ok");
 }

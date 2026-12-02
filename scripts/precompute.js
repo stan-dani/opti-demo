@@ -64,7 +64,7 @@ async function main() {
       const q = todo[next++];
       try {
         const r = await callModel({
-          model: MODEL, system: SYSTEM, user: `Question: ${q.text}`, maxTokens: 16000, effort: EFFORT,
+          model: MODEL, system: SYSTEM, user: `Question: ${q.text}`, maxTokens: 16000, effort: EFFORT, timeoutMs: 300000,
         });
         const c = costUSD(MODEL, r.usage.input, r.usage.output);
         cost += c; tokIn += r.usage.input; tokOut += r.usage.output;
@@ -92,7 +92,7 @@ function report(all, data) {
   console.log(`\nGroups per question: min ${sizes[0]}, avg ${Math.round(sizes.reduce((a, b) => a + b, 0) / sizes.length)}, max ${sizes.at(-1)}` +
     `   (${sizes.filter((n) => n >= MAX).length} questions hit the max of ${MAX})`);
   console.log(`Aliases per question (names + variants): avg ${Math.round(aliases.reduce((a, b) => a + b, 0) / aliases.length)}`);
-  for (const kind of ["common", "rare", "synonym", "invalid"]) {
+  for (const kind of ["common", "rare", "synonym", "unlisted", "invalid"]) {
     const withSample = done.filter((q) => q.samples[kind]);
     if (!withSample.length) continue;
     const hits = withSample.filter((q) => pre.lookup(data, q.id, q.samples[kind])?.valid);

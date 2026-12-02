@@ -33,7 +33,7 @@ let stats = freshStats();
 function freshStats() {
   return {
     answers: 0, bySource: { list: 0, fuzzy: 0, learned: 0, waited: 0, llm: 0 },
-    llmCalls: 0, errors: 0, inputTokens: 0, outputTokens: 0, costUSD: 0, byModel: {},
+    llmCalls: 0, retries: 0, errors: 0, inputTokens: 0, outputTokens: 0, costUSD: 0, byModel: {},
   };
 }
 
@@ -74,6 +74,7 @@ async function judge(q, answer, model) {
 
   stats.bySource.llm++;
   stats.llmCalls++;
+  stats.retries += (v.attempts || 1) - 1;
   stats.inputTokens += v.usage.input;
   stats.outputTokens += v.usage.output;
   stats.costUSD += cost;
